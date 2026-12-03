@@ -1,16 +1,16 @@
-/* MO OS — Weekly Menu. THIS IS THE ONLY FILE TO EDIT EACH WEEK.
- * PUBLIC: Anything here appears on your shareable GitHub Pages menu.
- * Edit weekLabel, note, and the 7 days below. Index 0=Sunday, 1=Monday, ... 6=Saturday.
- * Use recipe IDs defined under recipes. Add new recipes there when needed.
- * Keep your private Q1 routine in its separate private JSON: do not paste it here.
+/* MO OS / Weekly Menu v2.2 — Edit only this file for each week.
+ * PUBLIC: These meals and recipes are shareable. Do not include private routines.
+ * days: Sunday (0), Monday (1), Tuesday (2), Wednesday (3), Thursday (4), Friday (5), Saturday (6).
+ * Breakfast + lunch: designed for meal prep. Leftovers are an unlisted lunch backup.
+ * Photos are bundled locally in images/meals so every meal has an image.
  */
 window.MO_WEEKLY_MENU = {
-  "weekLabel": "STARTER MENU · SAMPLE WEEK",
-  "note": "These are starter meal ideas, not this week’s confirmed grocery plan. Replace them with your actual choices.",
+  "weekLabel": "STARTER MENU · PREP-AHEAD WEEK",
+  "note": "Breakfast and lunch are prepared ahead for easy grab-and-go. Office mornings stay simple. Lunch leftovers are an unlisted backup.",
   "days": [
     {
       "breakfast": "waffles",
-      "lunch": "turkey-wrap",
+      "lunch": "chicken-caesar-salad",
       "dinner": "order-out"
     },
     {
@@ -20,27 +20,27 @@ window.MO_WEEKLY_MENU = {
     },
     {
       "breakfast": "breakfast-burrito",
-      "lunch": "turkey-wrap",
+      "lunch": "chickpea-salad",
       "dinner": "pizza"
     },
     {
       "breakfast": "yogurt-bowl",
-      "lunch": "leftover-pasta",
+      "lunch": "chicken-caesar-salad",
       "dinner": "spaghetti"
     },
     {
       "breakfast": "egg-sandwich",
-      "lunch": "chicken-rice-bowl",
+      "lunch": "chicken-salad-wrap",
       "dinner": "sheet-pan-chicken"
     },
     {
-      "breakfast": "waffles",
-      "lunch": "leftover-pasta",
+      "breakfast": "breakfast-burrito",
+      "lunch": "veggie-hummus-wrap",
       "dinner": "chicken-rice-dinner"
     },
     {
       "breakfast": "full-breakfast",
-      "lunch": "chicken-salad-wrap",
+      "lunch": "chickpea-salad",
       "dinner": "leftovers"
     }
   ],
@@ -51,20 +51,21 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🥪",
       "minutes": 10,
       "servings": "1",
-      "image": "https://images.unsplash.com/photo-1780130779205-7b809c225a83?auto=format&fit=crop&w=1000&q=82",
-      "description": "Quick, hot, and dependable.",
+      "image": "../images/meals/egg-sandwich.webp",
+      "description": "Prep a few ahead and heat one when you need it.",
       "ingredients": [
         "1 egg",
         "1 slice cheese",
         "1 English muffin or 2 slices bread",
-        "Butter or cooking oil"
+        "Butter or cooking oil",
+        "Cooked bacon (optional)"
       ],
       "steps": [
         "Toast the bread or English muffin.",
         "Cook the egg in a lightly buttered skillet to your liking.",
         "Add cheese, sandwich the egg between the bread, and serve."
       ],
-      "easy": "Use microwave eggs and a toaster muffin."
+      "easy": "Make and refrigerate for 3–4 days, or freeze individual sandwiches and reheat."
     },
     "breakfast-burrito": {
       "name": "Breakfast Burrito",
@@ -72,8 +73,8 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🌯",
       "minutes": 15,
       "servings": "1",
-      "image": "https://images.unsplash.com/photo-1662478839359-751ffc3cbbd8?auto=format&fit=crop&w=1000&q=82",
-      "description": "Protein and carbs wrapped up and ready.",
+      "image": "../images/meals/breakfast-burrito.webp",
+      "description": "Batch-prep and freeze; reheat for a quick weekday breakfast.",
       "ingredients": [
         "2 eggs",
         "1 large tortilla",
@@ -89,7 +90,7 @@ window.MO_WEEKLY_MENU = {
         "Add eggs, cheese, and cooked meat, then roll up.",
         "Toast seam-side down in a skillet until golden."
       ],
-      "easy": "Eggs, cheese, and a tortilla. Done."
+      "easy": "Freeze individually. Reheat until hot throughout."
     },
     "waffles": {
       "name": "Waffles & Fruit",
@@ -97,7 +98,7 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🧇",
       "minutes": 5,
       "servings": "1",
-      "image": "https://images.unsplash.com/photo-1641924675534-bec33d867137?auto=format&fit=crop&w=1000&q=82",
+      "image": "../images/meals/waffles.webp",
       "description": "A five-minute breakfast for low-energy mornings.",
       "ingredients": [
         "2 frozen waffles",
@@ -116,7 +117,7 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🍳",
       "minutes": 30,
       "servings": "1",
-      "image": "https://images.unsplash.com/photo-1764607265784-16b612151ee2?auto=format&fit=crop&w=1000&q=82",
+      "image": "../images/meals/full-breakfast.webp",
       "description": "For the mornings when you have more time.",
       "ingredients": [
         "2 eggs",
@@ -140,8 +141,8 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🫐",
       "minutes": 5,
       "servings": "1",
-      "image": "",
-      "description": "No stove. A simple grab-and-go breakfast.",
+      "image": "../images/meals/yogurt-bowl.webp",
+      "description": "Assemble individual cups ahead for office mornings; keep granola separate.",
       "ingredients": [
         "1 cup yogurt",
         "½ cup berries",
@@ -153,90 +154,30 @@ window.MO_WEEKLY_MENU = {
         "Add berries and granola.",
         "Drizzle with honey if you like."
       ],
-      "easy": "Yogurt straight from the cup."
-    },
-    "turkey-wrap": {
-      "name": "Turkey & Cheese Wrap",
-      "category": "lunch",
-      "emoji": "🌯",
-      "minutes": 10,
-      "servings": "1",
-      "image": "https://images.unsplash.com/photo-1754652327590-634bfebc7cf0?auto=format&fit=crop&w=1000&q=82",
-      "description": "Simple lunch, easy to pack.",
-      "ingredients": [
-        "1 large tortilla",
-        "3–4 slices deli turkey",
-        "1 slice cheese",
-        "Lettuce",
-        "Mustard or mayonnaise"
-      ],
-      "steps": [
-        "Spread mustard or mayonnaise on the tortilla.",
-        "Add turkey, cheese, and lettuce.",
-        "Roll tightly and slice in half."
-      ],
-      "easy": "Make a turkey and cheese sandwich instead."
+      "easy": "Pack yogurt and berries in a lidded cup; add granola when eating."
     },
     "chicken-salad-wrap": {
-      "name": "Chicken Salad Wrap",
+      "name": "Chicken Ranch Wrap",
       "category": "lunch",
       "emoji": "🥙",
-      "minutes": 15,
+      "minutes": 10,
       "servings": "2",
-      "image": "https://images.unsplash.com/photo-1754652327590-634bfebc7cf0?auto=format&fit=crop&w=1000&q=82",
-      "description": "Great for using already-cooked chicken.",
+      "image": "../images/meals/chicken-salad-wrap.webp",
+      "description": "A packed wrap with precooked chicken, lettuce and ranch.",
       "ingredients": [
-        "1 cup cooked, cooled chicken",
-        "2 tablespoons mayonnaise",
-        "1 teaspoon mustard",
-        "Diced celery (optional)",
-        "2 tortillas",
-        "Salt and pepper"
+        "2 large tortillas",
+        "1 cup cooked and cooled chicken, shredded or diced",
+        "2 handfuls lettuce",
+        "1 small tomato, diced",
+        "¼ cup shredded cheddar (optional)",
+        "2 tablespoons ranch dressing"
       ],
       "steps": [
-        "Shred the cooked chicken.",
-        "Mix with mayo, mustard, celery, salt and pepper.",
-        "Divide into tortillas and roll tightly."
+        "Use thoroughly cooked and cooled chicken.",
+        "Layer lettuce, chicken, tomato and cheese on each tortilla.",
+        "Add a small amount of ranch, roll tightly and pack chilled."
       ],
-      "easy": "Use a rotisserie chicken and bagged greens."
-    },
-    "leftover-pasta": {
-      "name": "Leftover Pasta",
-      "category": "lunch",
-      "emoji": "🍝",
-      "minutes": 5,
-      "servings": "1",
-      "image": "https://images.unsplash.com/photo-1760390952355-a6b9cf50a7a2?auto=format&fit=crop&w=1000&q=82",
-      "description": "One less meal to think about.",
-      "ingredients": [
-        "A refrigerated portion of previously cooked pasta"
-      ],
-      "steps": [
-        "Reheat refrigerated pasta until steaming hot throughout."
-      ],
-      "easy": "Microwave in a covered bowl with a splash of water."
-    },
-    "chicken-rice-bowl": {
-      "name": "Chicken & Rice Bowl",
-      "category": "lunch",
-      "emoji": "🍚",
-      "minutes": 25,
-      "servings": "2",
-      "image": "https://images.unsplash.com/photo-1762631383378-115f2d4cbe07?auto=format&fit=crop&w=1000&q=82",
-      "description": "A filling bowl with easy leftover potential.",
-      "ingredients": [
-        "2 cooked chicken portions",
-        "2 cups cooked rice",
-        "2 cups vegetables",
-        "Seasoning or sauce of choice"
-      ],
-      "steps": [
-        "Cook rice according to the package.",
-        "Cook chicken thoroughly if starting from raw.",
-        "Heat or roast vegetables.",
-        "Serve chicken and vegetables over rice, then add sauce."
-      ],
-      "easy": "Use microwavable rice and precooked chicken."
+      "easy": "Prep chicken separately; roll each wrap the night before so it stays crisp."
     },
     "chili": {
       "name": "Slow Cooker Chili",
@@ -244,10 +185,10 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🥣",
       "minutes": 260,
       "servings": "4–6",
-      "image": "",
+      "image": "../images/meals/chili.webp",
       "description": "Monday soup/chili night. Make enough for leftovers.",
       "ingredients": [
-        "1 lb ground beef or turkey",
+        "1 lb ground beef (or ground chicken if preferred)",
         "1 small onion, diced",
         "1 can kidney beans, drained",
         "1 can black beans, drained",
@@ -269,7 +210,7 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🍕",
       "minutes": 20,
       "servings": "2–3",
-      "image": "https://images.unsplash.com/photo-1774806189229-ed02b4f77de1?auto=format&fit=crop&w=1000&q=82",
+      "image": "../images/meals/pizza.webp",
       "description": "Tuesday pizza without a lot of work.",
       "ingredients": [
         "1 frozen pizza or ready-made pizza crust",
@@ -289,12 +230,12 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🍝",
       "minutes": 30,
       "servings": "4",
-      "image": "https://images.unsplash.com/photo-1760390952355-a6b9cf50a7a2?auto=format&fit=crop&w=1000&q=82",
+      "image": "../images/meals/spaghetti.webp",
       "description": "A familiar weeknight dinner.",
       "ingredients": [
         "12 oz spaghetti",
         "1 jar pasta sauce",
-        "1 lb ground turkey or beef (optional)",
+        "1 lb ground beef or chicken (optional)",
         "1 teaspoon Italian seasoning",
         "Parmesan (optional)"
       ],
@@ -312,7 +253,7 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🍗",
       "minutes": 40,
       "servings": "3–4",
-      "image": "",
+      "image": "../images/meals/sheet-pan-chicken.webp",
       "description": "One tray, less cleanup.",
       "ingredients": [
         "1½ lb boneless chicken pieces",
@@ -334,7 +275,7 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🍛",
       "minutes": 30,
       "servings": "4",
-      "image": "https://images.unsplash.com/photo-1762631383378-115f2d4cbe07?auto=format&fit=crop&w=1000&q=82",
+      "image": "../images/meals/chicken-rice-dinner.webp",
       "description": "Friday rice-bowl night; customize toppings.",
       "ingredients": [
         "1½ lb boneless chicken",
@@ -356,8 +297,8 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🥡",
       "minutes": 10,
       "servings": "Varies",
-      "image": "",
-      "description": "A planned low-effort night is still a plan.",
+      "image": "../images/meals/leftovers.webp",
+      "description": "Planned Saturday dinner: choose from safe refrigerated leftovers.",
       "ingredients": [
         "Prepared leftovers or a ready-to-heat meal"
       ],
@@ -373,11 +314,82 @@ window.MO_WEEKLY_MENU = {
       "emoji": "🍽️",
       "minutes": 0,
       "servings": "Varies",
-      "image": "",
-      "description": "Enjoy a no-cook dinner.",
+      "image": "../images/meals/order-out.webp",
+      "description": "Sunday is a no-cook dinner. Pick a favorite.",
       "ingredients": [],
       "steps": [],
       "easy": "Pick a familiar favorite and keep it easy."
+    },
+    "chicken-caesar-salad": {
+      "name": "Chicken Caesar Salad",
+      "category": "lunch",
+      "emoji": "🥗",
+      "minutes": 10,
+      "servings": "2",
+      "description": "Prepped chicken and greens. Add dressing and croutons at lunch.",
+      "ingredients": [
+        "2 cups cooked, chilled chicken pieces",
+        "4 cups chopped romaine",
+        "½ cup croutons",
+        "¼ cup grated Parmesan",
+        "Caesar dressing to taste"
+      ],
+      "steps": [
+        "Divide romaine and chilled cooked chicken between two meal-prep containers.",
+        "Pack Parmesan, croutons and dressing separately.",
+        "Combine just before eating."
+      ],
+      "easy": "Use prewashed romaine and precooked chicken.",
+      "image": "../images/meals/chicken-caesar-salad.webp"
+    },
+    "chickpea-salad": {
+      "name": "Mediterranean Chickpea Salad",
+      "category": "lunch",
+      "emoji": "🥗",
+      "minutes": 12,
+      "servings": "2–3",
+      "description": "A make-ahead cold salad that packs well.",
+      "ingredients": [
+        "1 can chickpeas, rinsed and drained",
+        "1 cucumber, chopped",
+        "1 cup cherry tomatoes, halved",
+        "¼ red onion, finely diced",
+        "¼ cup crumbled feta (optional)",
+        "1–2 tablespoons olive oil",
+        "1 tablespoon lemon juice",
+        "Dried oregano, salt and pepper"
+      ],
+      "steps": [
+        "Combine chickpeas, cucumber, tomatoes, onion and feta.",
+        "Whisk oil, lemon juice and seasonings.",
+        "Toss together, refrigerate promptly and portion into containers."
+      ],
+      "easy": "Use a bagged chopped salad mix and a can of rinsed chickpeas.",
+      "image": "../images/meals/chickpea-salad.webp"
+    },
+    "veggie-hummus-wrap": {
+      "name": "Veggie & Hummus Wrap",
+      "category": "lunch",
+      "emoji": "🌯",
+      "minutes": 10,
+      "servings": "2",
+      "description": "Crunchy vegetables in a portable wrap. Prep veggies ahead.",
+      "ingredients": [
+        "2 tortillas",
+        "½ cup hummus",
+        "1 cucumber, cut into strips",
+        "1 bell pepper, sliced",
+        "1 cup baby spinach",
+        "¼ red onion, thinly sliced",
+        "Feta cheese (optional)"
+      ],
+      "steps": [
+        "Spread hummus over each tortilla.",
+        "Add spinach, cucumber, bell pepper and onion.",
+        "Roll tightly and pack chilled."
+      ],
+      "easy": "Pre-cut the vegetables and assemble the wrap in the morning.",
+      "image": "../images/meals/veggie-hummus-wrap.webp"
     }
   }
 };
