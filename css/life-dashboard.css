@@ -1,0 +1,36 @@
+/* MO OS 2.3 / Life dashboard. Applied only to Today; leaves Q1 routine and legacy modules alone. */
+html{scroll-behavior:smooth}
+#apple-connections{border-top:1px solid #34342d;padding-top:14px}
+#apple-connections p,#apple-connections li{font-size:13px;line-height:1.6;color:var(--gray)}
+#apple-connections strong{color:var(--cream)}
+#apple-connections ol{padding-left:20px}
+#apple-connections summary{color:var(--gold)}
+/* Everyday essentials */
+.system-tile{border-color:#5a572d;background:linear-gradient(145deg,#27271e,#1b1b19)}
+.system-tile .system-hint{display:block;color:#aaa58c;font-size:11px;margin-top:9px}
+.system-tile:hover{background:#303021}
+.day-note{border:1px solid #2e2e29;min-height:94px;display:flex;flex-direction:column;gap:7px}
+.day-note small{color:var(--gray);letter-spacing:.02em}
+.day-note strong,.system-tile strong{font-size:15px;line-height:1.35;font-weight:750}
+/* Smart app hub */
+.life-hub{margin-top:39px;padding-top:18px;border-top:1px solid #33332e;scroll-margin-top:22px}
+.life-hub-intro{margin:2px 0 22px}
+.life-hub-intro h2{font-size:29px;letter-spacing:-.9px;line-height:1.12;margin:0 0 8px;color:var(--cream)}
+.life-hub-intro p:not(.eyebrow){font-size:13px;color:var(--gray);line-height:1.5;margin:0}
+.hub-gold{color:var(--gold)}
+.hub-group{margin-bottom:24px}
+.hub-group h3{font-size:11px;color:var(--gold);letter-spacing:1.7px;font-weight:800;margin:0 0 11px}
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hub-card{display:flex;flex-direction:column;min-height:144px;gap:10px;position:relative;text-decoration:none;color:var(--cream);background:#1b1b19;border:1px solid #31312b;border-radius:17px;padding:15px 13px;transition:background .15s,border-color .15s,transform .15s}
+.hub-card:hover{border-color:#8c7d36;background:#23221c}
+.hub-card:active{transform:scale(.985)}
+.hub-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hub-icon{font-size:25px;line-height:1.25}
+.hub-copy{display:flex;flex-direction:column;gap:5px;padding-right:6px;margin-top:auto}
+.hub-copy strong{font-size:14px;line-height:1.25;letter-spacing:-.2px}
+.hub-copy small{font-size:11px;color:#b3b0a7;line-height:1.45}
+.hub-arrow{position:absolute;right:13px;top:13px;font-size:14px;color:var(--gold)}
+.hub-foot{border-top:1px solid #30302d;margin-top:7px;padding-top:16px;color:var(--gray);font-size:12px;line-height:1.6}
+.hub-foot a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:360px){.hub-card{min-height:140px;padding:12px 10px}.hub-copy strong{font-size:13px}.hub-copy small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hub-card{transition:none}}

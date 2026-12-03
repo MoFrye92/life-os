@@ -50,4 +50,12 @@
 <p class="suggestion-label">YOUR SPACE</p>
 <p>We're getting this one ready. More good stuff coming.</p>
 </div>
-</section><footer>Built by Mo. For real life.</footer></main></body></html>
+</section><footer>Built by Mo. For real life.</footer></main><script>
+// Let MO OS 2.3 link directly into the existing I'm Bored module.
+window.addEventListener('load', () => {
+  if (new URLSearchParams(window.location.search).get('screen') === 'bored') {
+    const bored = typeof moMenus !== 'undefined' && moMenus.find(m => m.id === 'bored');
+    if (bored && typeof openMenu === 'function') openMenu(bored);
+  }
+});
+</script></body></html>

@@ -1,13 +1,13 @@
 /* ==========================================
-   MO OS | MENU CATALOG | Version 0.8
-   Keep your existing pages + connect the seven new ones.
+   MO OS | MENU CATALOG | Version 2.3
+   Today-first navigation. Legacy pages remain intact but are not all featured.
    Only edit a path if you rename its page file.
 ========================================== */
 
 const moMenus = [
   // EAT
-  { id: "food", title: "What's to Eat?", icon: "🍳", group: "EAT",
-    description: "Breakfast, lunch, dinner. What's on the menu?", path: "pages/food.html" },
+  { id: "weekly-menu", title: "Weekly Menu", icon: "🥣", group: "EAT",
+    description: "This week’s breakfast, lunch, dinner and recipes.", path: "pages/weekly-menu.html" },
   { id: "eating-out", title: "Where We Eating?", icon: "🍜", group: "EAT",
     description: "Pick a cuisine and find something good.", path: "pages/eating-out.html" },
 
@@ -28,10 +28,6 @@ const moMenus = [
   // LIFE
   { id: "outfit", title: "Fit Check", icon: "👟", group: "LIFE",
     description: "Pick a fit without the closet crisis.", path: "pages/outfit.html" },
-  { id: "cleaning", title: "Reset My Space", icon: "🧹", group: "LIFE",
-    description: "A little cleaning goes a long way.", path: "pages/cleaning.html" },
-  { id: "daily-reset", title: "The Daily Reset", icon: "🧠", group: "LIFE",
-    description: "Get unstuck. Find your next move.", path: "pages/reset.html" },
   { id: "admin", title: "Handle Your Business", icon: "📋", group: "LIFE",
     description: "Bills, paperwork, and grown-up stuff.", path: "pages/admin.html" }
 ];
