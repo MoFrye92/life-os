@@ -1,0 +1,53 @@
+/* MO OS / WEEKLY MENU — matches the approved black, olive, cream & gold routine preview. */
+:root{color-scheme:dark;--bg:#0d0d0d;--panel:#1b1b19;--panel2:#24241e;--olive:#7d7905;--cream:#f9e9d2;--gold:#e6a300;--gray:#acacac;--line:#373630}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--cream);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.menu-shell{max-width:600px;padding:24px 18px calc(35px + env(safe-area-inset-bottom));margin:auto}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button{font:inherit;cursor:pointer;min-height:44px}
+.site-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px;gap:15px}
+.wordmark{font-size:23px;font-weight:850;letter-spacing:-1px;text-decoration:none;color:var(--cream)}.wordmark span{color:var(--gold)}
+.back-link{text-decoration:none;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.5px}
+.intro{margin:26px 0 22px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.6px;margin:0 0 8px;text-transform:uppercase}.eyebrow-light{color:white}
+h1{font-size:clamp(36px,9vw,45px);letter-spacing:-1.8px;line-height:1.05;margin:0 0 9px}h1 span{color:var(--gold)}
+.subheading{color:var(--gray);font-size:14px;margin:0}
+h2{font-size:23px;line-height:1.15;letter-spacing:-.6px;margin:0}h3{margin:0}
+.weekly-hero{background:var(--olive);color:white;border-radius:20px;padding:22px;margin:0 0 25px;display:flex;align-items:flex-start;flex-direction:column}
+.weekly-hero h2{font-size:26px;letter-spacing:-.6px}.weekly-hero p{color:white;opacity:.93;font-size:13px;line-height:1.55;max-width:420px;margin:9px 0 16px}
+.cream-button{background:var(--cream);color:#0d0d0d;border:0;border-radius:10px;font-weight:800;font-size:13px;padding:11px 16px}
+.section-topline{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}.section-topline h2{font-size:21px}
+.fine-print{color:var(--gold);font-size:9px;letter-spacing:1.2px;font-weight:800;white-space:nowrap}
+.day-strip{display:flex;overflow-x:auto;gap:8px;margin:0 -18px;padding:0 18px 10px;scrollbar-width:thin;scrollbar-color:#48463c transparent}
+.day-tab{flex:none;width:69px;background:var(--panel);color:var(--gray);border:1px solid #38372e;border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;font-weight:750}
+.day-tab .day-sub{display:block;margin-top:2px;color:#888780;font-size:10px;font-weight:500}
+.day-tab[aria-pressed="true"]{background:var(--olive);color:white;border-color:var(--olive)}.day-tab[aria-pressed="true"] .day-sub{color:white}
+.detail-heading{margin:24px 0 13px}
+.meal-cards{display:grid;gap:13px}
+.meal-card{display:grid;grid-template-columns:minmax(0,133px) minmax(0,1fr);align-items:stretch;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0;min-height:130px;overflow:hidden;color:var(--cream);text-align:left;width:100%}
+.meal-card:hover{border-color:#a5a06d}
+.meal-photo{background:linear-gradient(150deg,#48432c,#24241e);position:relative;display:grid;place-items:center;overflow:hidden;width:100%;min-height:100%}
+.meal-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block}
+.meal-photo .emoji{font-size:44px;line-height:1;opacity:.85}
+.meal-info{padding:14px 13px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.meal-type{font-size:9px;color:var(--gold);font-weight:800;letter-spacing:1.7px}
+.meal-name{font-size:17px;font-weight:760;letter-spacing:-.25px;line-height:1.25}
+.meal-desc{font-size:12px;color:var(--gray);line-height:1.5}
+.meal-time{font-size:11px;color:var(--cream);font-weight:700;margin-top:2px}
+.week-heading{margin-top:32px}
+.week-overview{background:var(--panel);padding:3px 16px;border-radius:16px}
+.week-row{display:block;text-decoration:none;color:var(--cream);padding:14px 0;border-bottom:1px solid var(--line)}.week-row:last-child{border-bottom:0}
+.week-row:hover .week-day{color:var(--gold)}.week-day{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.week-row-summary{color:var(--gray);font-size:12px;margin-top:5px;line-height:1.5}
+.back-recipe{background:transparent;border:1px solid #47453c;border-radius:10px;padding:10px 14px;color:var(--cream);font-size:13px;font-weight:750;margin:4px 0 17px}
+.recipe-hero{border-radius:18px;overflow:hidden;background:var(--panel);margin-bottom:22px}.recipe-hero .meal-photo{height:230px}
+.recipe-hero-text{padding:20px}.recipe-hero-text h2{font-size:31px;line-height:1.12;letter-spacing:-1px;margin:7px 0}.recipe-hero-text p{color:var(--gray);font-size:14px;line-height:1.6;margin:9px 0}
+.recipe-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.recipe-chip{font-size:11px;border:1px solid #575145;color:var(--cream);padding:6px 10px;border-radius:99px}
+.recipe-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}.recipe-actions button{flex:1;min-width:125px;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:750;border:1px solid #554e38;color:var(--cream);background:var(--panel)}.recipe-actions .share-main{background:var(--gold);color:#0d0d0d;border-color:var(--gold)}
+.recipe-panel{background:var(--panel);border-radius:16px;padding:20px;margin:12px 0}.recipe-panel h3{font-size:19px;letter-spacing:-.4px;margin-bottom:14px}
+.recipe-panel ul,.recipe-panel ol{margin:0;padding-left:23px;font-size:14px;line-height:1.7}.recipe-panel li{padding-left:3px;margin:8px 0}.recipe-panel li::marker{color:var(--gold)}
+.recipe-easy{background:#29271c;border:1px solid #615535;color:var(--cream);border-radius:13px;padding:16px;font-size:13px;line-height:1.55;margin-top:14px}.recipe-easy strong{display:block;color:var(--gold);margin-bottom:3px}
+.feedback{min-height:18px;color:var(--gold);font-size:12px;margin:16px 0 0}footer{color:#888780;font-size:11px;text-align:center;margin-top:46px}
+[hidden]{display:none!important}
+@media(max-width:360px){.meal-card{grid-template-columns:106px 1fr;min-height:120px}.meal-info{padding:11px}.meal-name{font-size:15px}.meal-desc{font-size:11px}.recipe-hero .meal-photo{height:180px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
