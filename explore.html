@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121312"><title>MO OS | Explore</title>
+<link rel="stylesheet" href="./css/style.css">
+<script src="./js/activities.js" defer></script>
+<script src="./js/menus.js" defer></script>
+<script src="./js/app.js" defer></script></head>
+<body><main class="app"><header class="topbar"><div class="brand"><span class="brand-mark"></span><span class="brand-text">MO OS</span></div><a class="back-button" href="./index.html" style="margin-top:0;text-decoration:none">← Today</a></header>
+<section id="home-screen" class="screen"><div id="explore-panel">
+<section class="hero">
+<p class="eyebrow">LESS DECISIONS. MORE VIBES.</p>
+<h1>What's the move<span class="accent">?</span></h1>
+<p class="subtitle">Your life. Your pace. Your little corner of organized chaos.</p>
+</section>
+<section class="module-section">
+<h2>Pick your lane.</h2>
+<p class="section-description">What are we getting into today?</p>
+<div id="extra-menus"></div>
+</section>
+<button hidden="" id="open-bored" type="button">Open I'm Bored</button>
+</div></section><section class="screen" hidden="" id="bored-screen">
+<button class="back-button" id="back-home" type="button">← Main Menu</button>
+<section class="hero hero-compact">
+<p class="eyebrow">NO OVERTHINKING. JUST PICK A VIBE.</p>
+<h1>I'm Bored<span class="accent">.</span></h1>
+<p class="subtitle">Pick your energy and let's find something worth doing.</p>
+</section>
+<section class="energy-section">
+<h2>How we feeling?</h2>
+<p class="section-description">Be honest. Low is valid.</p>
+<div class="energy-grid">
+<button aria-pressed="false" class="energy-card low" data-energy="Low" type="button"><span class="emoji">🪫</span><span class="energy-name">Low</span><span class="energy-note">soft mode</span></button>
+<button aria-pressed="false" class="energy-card medium" data-energy="Medium" type="button"><span class="emoji">🔋</span><span class="energy-name">Medium</span><span class="energy-note">steady mode</span></button>
+<button aria-pressed="false" class="energy-card high" data-energy="High" type="button"><span class="emoji">⚡</span><span class="energy-name">High</span><span class="energy-note">let's do stuff</span></button>
+</div>
+<div class="suggestion-card">
+<p class="suggestion-label">TODAY'S MOVE</p>
+<p class="selection" id="selection" role="status">Choose an energy level to begin.</p>
+<button class="reroll-button" hidden="" id="reroll-button" type="button">🎲 Try another</button>
+</div>
+</section>
+</section><section class="screen" hidden="" id="module-screen">
+<button class="back-button" id="module-back" type="button">← Main Menu</button>
+<section class="hero hero-compact">
+<p class="eyebrow" id="module-label">MO OS</p>
+<h1 id="module-title">Your Menu</h1>
+<p class="subtitle" id="module-description"></p>
+</section>
+<div class="module-landing" id="module-content">
+<p class="suggestion-label">YOUR SPACE</p>
+<p>We're getting this one ready. More good stuff coming.</p>
+</div>
+</section><footer>Built by Mo. For real life.</footer></main></body></html>
