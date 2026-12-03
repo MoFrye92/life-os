@@ -1,0 +1,91 @@
+/* =========================================================
+   MO OS 2.0 — Today layer only
+   Adds to css/style.css. Existing menu/module design untouched.
+========================================================= */
+:root {--today-moss:#8fa47d;--today-pale:#f4efe7;--today-cream:#d9d0bf;--today-line:rgba(228,229,204,.13)}
+#home-screen .mo-view-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:29px;padding:5px;background:#1d241f;border:1px solid var(--line);border-radius:15px}
+.mo-view-button{border:0;border-radius:11px;background:transparent;color:#aeb7aa;padding:11px 10px;min-height:42px;font-size:13px;font-weight:750;cursor:pointer}
+.mo-view-button.is-active{background:linear-gradient(130deg,#64795d,#3a5346);color:#fcf7ee;box-shadow:0 3px 12px rgba(0,0,0,.22)}
+.mo-view-button:focus-visible,.today-mode-button:focus-visible,.today-action:focus-visible,.today-more-link:focus-visible,.today-quick a:focus-visible{outline:2px solid #d3c696;outline-offset:3px}
+#today-panel{padding-top:28px}
+.today-intro{margin-bottom:25px}
+.today-intro .eyebrow{line-height:1.6;margin-bottom:11px;font-size:10px;color:#c1b993;letter-spacing:1.4px}
+.today-intro h1{font-size:clamp(34px,8vw,47px);letter-spacing:-1.9px;line-height:1.05;margin-bottom:11px}
+.today-intro-copy{font-size:14px;color:#b3bbaf;line-height:1.55;margin:0}
+.today-topline{display:flex;justify-content:space-between;align-items:center;gap:13px;margin-bottom:13px}
+.today-progress-block{flex:1;min-width:0}
+.today-progress-label{font-size:11px;color:#b9c3b4;font-weight:650;display:block;margin-bottom:9px}
+.today-progress-track{height:5px;background:#2b342e;border-radius:10px;overflow:hidden}
+.today-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#748b67,#b9bea0);border-radius:10px;transition:width .25s}
+.today-mode-button{flex:none;background:#2e3830;border:1px solid #53684f;color:#e6e7db;border-radius:99px;padding:10px 12px;min-height:42px;font-size:11px;font-weight:760;cursor:pointer;max-width:142px}
+.today-focus{background:linear-gradient(135deg,rgba(114,138,101,.26),rgba(56,91,74,.18)),#202922;border:1px solid rgba(185,200,166,.27);border-radius:25px;padding:22px 19px 20px;box-shadow:0 16px 38px rgba(0,0,0,.17)}
+.today-focus-kicker{display:flex;align-items:center;gap:9px;color:#c7d5b5;font-size:11px;letter-spacing:1.8px;font-weight:850;margin-bottom:21px}
+.today-live-dot{width:8px;height:8px;border-radius:50%;background:#a9c896;box-shadow:0 0 0 4px rgba(169,200,150,.10)}
+.today-focus-time{font-size:12px;color:#d1cfb5;display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px;font-weight:600}
+.today-kind{font-size:9px;font-weight:850;letter-spacing:1.1px;color:#cadbbd;background:#2c4738;border:1px solid #48674d;padding:5px 7px;border-radius:99px}
+.today-focus h2{font-size:clamp(24px,6vw,31px);line-height:1.13;letter-spacing:-.9px;margin:0 0 11px;color:#f5f3e8}
+.today-focus-description{font-size:14px;line-height:1.55;color:#cfdbcd;margin:0 0 18px}
+.today-focus-next{font-size:12px;color:#b7c1b0;margin-top:-7px}
+.today-wait-note{font-size:12px;line-height:1.5;color:#b8c5b6;margin:13px 0 0}
+.today-linked-module{display:inline-flex;margin:0 0 15px;color:#e6d8b3;text-decoration:underline;text-underline-offset:3px;font-size:12px;font-weight:700}
+.today-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.today-action{min-width:0;min-height:43px;padding:10px 8px;border-radius:12px;border:1px solid #58705c;background:#334839;color:#f2f1e6;font-size:12px;font-weight:750;cursor:pointer}
+.today-action.primary{background:#93a784;border-color:#a9b999;color:#172018}
+.today-action.quiet{color:#c1cabb;background:#2d3730;border-color:#48574a}
+.today-action.outline{background:transparent;border-color:#9dae8f;color:#dbe9ce}
+.today-timer{margin-top:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px;border:1px solid #63755d;background:#263a2d;border-radius:15px}
+.today-timer[hidden]{display:none}
+.today-timer-label{color:#d2d9cb;font-size:11px;font-weight:700;flex:1;min-width:108px}
+.today-timer strong{font-size:22px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.today-timer button{font:inherit;font-size:11px;min-height:34px;color:#f1e9dd;background:#445a48;border:1px solid #778c77;border-radius:9px;padding:6px 10px;cursor:pointer}
+.today-section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:31px 0 14px}
+.today-section-heading h2{font-size:20px;font-weight:800;margin:0;letter-spacing:-.5px}
+.today-section-heading span{font-size:10px;color:#afb9ab;text-align:right;white-space:nowrap}
+.today-schedule{display:grid;gap:17px}
+.today-period{background:#1b211e;border:1px solid var(--today-line);border-radius:20px;padding:15px 13px 6px}
+.today-period h3{margin:0 0 12px;padding-left:4px;font-size:10px;letter-spacing:2px;color:#c8b997;font-weight:850}
+.today-task{padding:13px 10px 14px;border-top:1px solid rgba(255,255,255,.075);border-left:3px solid transparent;transition:background .15s}
+.today-task.is-now{background:#2c392f;border-left-color:#a5bc97;border-radius:0 11px 11px 0}
+.today-task.is-done h4{text-decoration:line-through;opacity:.65}
+.today-task.is-passed{opacity:.65}
+.today-task-line{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}
+.today-task-time{font-size:11px;color:#d3c6a8;font-weight:750;font-variant-numeric:tabular-nums}
+.today-task-status{border:1px solid rgba(255,255,255,.11);border-radius:99px;color:#c3c7bd;padding:4px 7px;font-size:10px;white-space:nowrap}
+.status-now{border-color:#63846a;color:#c9e7c0;background:#364a3a}
+.status-done{border-color:#526753;color:#aacaaa}
+.status-skipped,.status-passed{color:#9fa79c}
+.today-task h4{font-size:14px;color:#eeeae0;line-height:1.4;margin:0 0 5px;font-weight:770}
+.today-task p{font-size:12px;line-height:1.45;color:#aeb8ad;margin:0}
+.today-actions.today-tiny{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;gap:6px}
+.today-tiny .today-action{font-size:10px;padding:9px 5px;min-height:37px}
+.today-row-buttons{display:flex;gap:8px;margin-top:10px}
+.today-row-buttons button,.today-undo{background:transparent;border:1px solid #485a49;border-radius:9px;color:#b5c3b5;font-size:11px;padding:7px 9px;cursor:pointer;min-height:34px}
+.today-undo{margin-top:10px}
+.today-small-note{color:#9fa99d;font-size:11px;line-height:1.6;margin:15px 3px 0}
+.today-small-note code{color:#dbcda8;font-size:11px}
+.today-quick{margin-bottom:9px}
+.today-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.today-quick-grid a{display:flex;flex-direction:column;gap:8px;color:#f5f0e7;text-decoration:none;font-size:22px;font-weight:700;background:#222b24;border:1px solid var(--today-line);border-radius:16px;padding:15px 13px;min-height:86px}
+.today-quick-grid a span{font-size:12px;line-height:1.3}
+.today-more-link{display:flex;justify-content:center;gap:10px;align-items:center;width:100%;margin:14px auto 0;padding:13px;border:1px solid #54664e;border-radius:13px;color:#d9e1d5;background:#2e3a30;min-height:45px;font-weight:750;font-size:13px;cursor:pointer}
+#explore-panel>.hero{margin-top:35px}
+#explore-panel .module-section{margin-top:43px}
+#today-panel.is-overwhelmed .today-focus{margin-bottom:6px;padding:29px 20px}
+#today-panel.is-overwhelmed .today-focus h2{font-size:32px}
+#today-panel.is-overwhelmed .today-quick{margin-top:35px}
+#today-panel.is-overwhelmed .today-progress-block{opacity:.75}
+@media(max-width:380px){.today-mode-button{font-size:10px;padding:8px}.today-actions{grid-template-columns:1fr 1fr}.today-focus{padding:18px 15px}.today-section-heading span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.today-progress-fill,.today-task{transition:none}}
+/* Single-task mode intentionally hides other choices. */
+#today-panel.is-overwhelmed .today-quick{display:none}
+#today-panel.is-overwhelmed .today-progress-block{visibility:hidden}
+.today-import-panel{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:11px;margin:14px 0 12px;padding:13px 14px;border-radius:16px;border:1px solid rgba(228,229,204,.11);background:#1f2821}
+.today-import-panel>div:first-child{display:flex;flex-direction:column;gap:5px;flex:1;min-width:185px}
+.today-import-panel strong{font-size:12px;color:#e0decf}
+.today-import-panel span{font-size:11px;color:#9daa9b;line-height:1.45}
+.today-import-actions{display:flex;gap:8px;flex-wrap:wrap}
+.today-import-actions button{min-height:35px;border-radius:10px;border:1px solid #617256;background:#374637;color:#e4ecdf;font-weight:700;font-size:11px;padding:8px 10px;cursor:pointer}
+.today-import-actions button[hidden]{display:none!important}
+.today-import-feedback{font-size:11px;color:#d8c897;line-height:1.45;margin:0;width:100%}
+.today-import-feedback:empty{display:none}
+#today-panel.is-overwhelmed .today-import-panel{display:none}

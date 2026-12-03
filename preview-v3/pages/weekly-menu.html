@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta name="description" content="A simple weekly meal menu, recipes and ingredients, made with MO OS.">
+  <title>What's Cooking? | MO OS</title>
+  <link rel="stylesheet" href="../css/weekly-menu.css?v=1.0.0">
+  <script>document.write('<script src="../js/weekly-menu-data.js?v=' + Date.now() + '"><\/script>');</script>
+  <script src="../js/weekly-menu.js?v=1.0.0" defer></script>
+</head>
+<body>
+  <main class="menu-shell">
+    <header class="site-header">
+      <a href="../index.html" class="wordmark" aria-label="Back to MO OS Today">MO OS<span>.</span></a>
+      <a href="../index.html" class="back-link">← TODAY</a>
+    </header>
+
+    <div class="intro">
+      <p class="eyebrow">MO OS / EAT</p>
+      <h1>What's cooking<span>?</span></h1>
+      <p class="subheading">Three meals. One less decision.</p>
+    </div>
+
+    <section id="week-view">
+      <section class="weekly-hero" aria-labelledby="week-title">
+        <div class="eyebrow eyebrow-light">THIS WEEK'S MENU</div>
+        <h2 id="week-title">Your weekly table.</h2>
+        <p id="week-note">Breakfast, lunch, and dinner for every day.</p>
+        <button id="share-week" class="cream-button" type="button">Share this week's menu ↗</button>
+      </section>
+      <div class="section-topline">
+        <h2>Pick a day.</h2>
+        <span class="fine-print">TAP TO SWITCH</span>
+      </div>
+      <div class="day-strip" id="day-strip" aria-label="Choose a day of the week"></div>
+      <div class="section-topline detail-heading">
+        <h2 id="selected-day-heading">Today's meals.</h2>
+        <span class="fine-print">TAP FOR RECIPE</span>
+      </div>
+      <div id="meal-cards" class="meal-cards"></div>
+      <div class="section-topline week-heading">
+        <h2>At a glance.</h2>
+        <span class="fine-print">ALL 7 DAYS</span>
+      </div>
+      <div id="week-overview" class="week-overview"></div>
+    </section>
+
+    <section id="recipe-view" hidden aria-labelledby="recipe-title">
+      <button type="button" id="back-to-week" class="back-recipe">← Back to weekly menu</button>
+      <div id="recipe-content"></div>
+    </section>
+    <p id="share-feedback" class="feedback" role="status" aria-live="polite"></p>
+    <footer>Made for real life. Shared with love.</footer>
+  </main>
+</body>
+</html>
