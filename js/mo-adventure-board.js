@@ -42,7 +42,7 @@ function choose(c){
 function dateField(id){return board.querySelector('[data-date="'+CSS.escape(id)+'"]')?.value||''}
 function schedule(c){const date=dateField(c.id);if(!date){message('Select a date first, or leave this adventure chosen for later.');return}
  const old=record(c);if(!old)return;L.upsert('experiences',{...old,date,status:'planned'});render();}
-function complete(c){const old=record(c);if(!old)return;let date=dateField(c.id)||old.date||L.date();
+function complete(c){const old=record(c);if(!old)return;if(c.month>L.date().slice(0,7)&&!dateField(c.id)&&!old.date){message('This is a future-month adventure. Save a date when you go, then mark it complete.');return}let date=dateField(c.id)||old.date||L.date();
  if(date>L.date()){message('Completion dates cannot be in the future. Save it as scheduled instead.');return}
  L.upsert('experiences',{...old,status:'completed',date});render();}
 function message(t){let a=document.getElementById('notice');if(a){a.textContent=t;a.hidden=false;}else window.alert(t)}
