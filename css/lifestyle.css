@@ -96,3 +96,8 @@ body:has(.tail-idea-section) .life-hero{display:none}
 @media(max-width:350px){.tail-idea-grid .tail-idea:first-child{grid-template-columns:105px minmax(0,1fr)}}
 
 .tail-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;border:0!important}
+
+/* v4.1 navigation repair: SVG icons previously had no size and expanded to container width. */
+.life-nav a>svg,.life-nav svg{display:block;width:20px;height:20px;max-width:20px;max-height:20px;min-width:20px;flex:0 0 20px;stroke-width:1.8}
+.life-nav a{justify-content:center;gap:5px;line-height:1.15;min-width:0}
+.life-nav a svg+span{font-size:10px;line-height:1.15}
