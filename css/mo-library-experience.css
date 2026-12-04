@@ -120,3 +120,12 @@
 .mo-today-show .mo-mini-poster{width:78px;flex-basis:78px}
 .mo-today-film .mo-mini-media,.mo-today-book .mo-today-reading{align-items:flex-start}
 @media(max-width:365px){.mo-mini-poster{width:50px;flex-basis:50px}.mo-home-poster{width:47px;flex-basis:47px}}
+
+.mo-reading-preview{display:flex;align-items:center;gap:14px;border-radius:14px;padding:14px;margin:12px 0 17px;border:1px solid #7d845f;background:linear-gradient(130deg,#3a4030,#222922)}
+.mo-reading-preview>.books-cover{width:86px;min-width:86px;font-size:25px}
+.mo-reading-preview>div:last-child{min-width:0;flex:1}
+.mo-reading-preview h3{font-size:19px;line-height:1.2;margin:6px 0 4px}
+.mo-reading-preview p{font-size:12px;color:#d8dbc8}
+.mo-reading-preview .life-btn{margin-top:9px}
+#book-panel .life-muted{font-size:12px}
+@media(max-width:370px){.mo-reading-preview{gap:10px;padding:11px}.mo-reading-preview>.books-cover{min-width:70px;width:70px}}
