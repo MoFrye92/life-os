@@ -26,7 +26,8 @@ function book(){
   const active=all.find(x=>x.status==='active');
   const date=new Date(),monthIndex=date.getFullYear()<2027?0:date.getFullYear()>2027?11:date.getMonth();
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const picks=state?.challenge?.length?state.challenge:seed.filter(x=>['Why Am I Like This?','The Wedding People','Welcome to AuDHD',"How Y'all Doing?",'Finlay Donovan Is Killing It','Finding Me','Worthy','Black Girls Must Die Exhausted','Think Faster, Talk Smarter','10 Rules for the Perfect Murder','Black AF History','I Will Teach You to Be Rich'].includes(x.title)).map(x=>x.id);
+  const monthly=['Why Am I Like This?','The Wedding People','Welcome to AuDHD',"How Y'all Doing?",'Finlay Donovan Is Killing It','Finding Me','Worthy','Black Girls Must Die Exhausted','Think Faster, Talk Smarter','10 Rules for the Perfect Murder','Black AF History','I Will Teach You to Be Rich'];
+  const picks=state?.challenge?.length?state.challenge:monthly.map(t=>seed.find(x=>x.title===t)?.id).filter(Boolean);
   const month=all.find(x=>x.id===picks[monthIndex])||null;
   return {current:active||month,active:!!active,month,monthName:months[monthIndex]};
  }catch{return {current:null,active:false,month:null,monthName:'January'}}
