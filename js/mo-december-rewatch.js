@@ -58,42 +58,40 @@
   return {selected:selectedMovie,count:rows.length,rows};
  }
  const decemberShows=[
-  {title:'Game of Thrones',rewatch:true},
-  {title:"The Handmaid's Tale",rewatch:true},
-  {title:'Matlock',rewatch:true},
-  {title:'Will Trent',rewatch:false},
-  {title:"It's Always Sunny in Philadelphia",rewatch:false},
-  {title:'Tracker',rewatch:false},
-  {title:'Paradise',rewatch:false}
+  {title:'The Good Doctor',rewatch:false},
+  {title:'The Blacklist',rewatch:false},
+  {title:'Law & Order: Special Victims Unit',rewatch:false},
+  {title:'How to Get Away with Murder',rewatch:false},
+  {title:'Scandal',rewatch:false},
+  {title:'The Hunting Wives',rewatch:false},
+  {title:'The Resident',rewatch:false}
  ];
- const days=[1,2,3,4,5,6,0]; // Monday through Sunday as in the saved choices file
+ // User-confirmed December lineup, Monday through Sunday, carrying into January.
+ // Only the one-time first installation changes weekday assignments; all future edits are respected.
+ const days=[1,2,3,4,5,6,0];
  function ensureShows(){
   const L=window.MOLife;if(!L)return;
-  const db=L.load(),rotation=db.tvRotation||{},entries=Object.entries(rotation);
-  const existing=db.library.filter(x=>x.type==='show');
-  const found=new Set(existing.map(x=>normalize(x.title)));
-  const missing=decemberShows.filter(x=>!found.has(normalize(x.title)));
-  const isOldAuto=!localStorage.getItem('moos_december_tv_order_checked_v1')&&entries.length===7&&
-   decemberShows.every((show,i)=>{
-    const assigned=existing.find(x=>x.id===rotation[String(i)]);
-    return assigned&&normalize(assigned.title)===normalize(show.title);
-   });
-  const empty=!entries.some(([,id])=>!!id);
-  if(missing.length||empty||isOldAuto){
+  const MIGRATION='moos_confirmed_december_tv_2026_v1';
+  const normalizeTitle=s=>normalize(s).replace(/and/g,'');
+  const db=L.load(),saved=db.library.filter(x=>x.type==='show');
+  const missing=decemberShows.filter(x=>!saved.some(y=>normalize(y.title)===normalize(x.title)));
+  let installed=false;
+  try{installed=localStorage.getItem(MIGRATION)==='done'}catch{}
+  if(missing.length||!installed){
    L.change(state=>{
-    for(const show of missing){
-     state.library.push({id:L.uid(),title:show.title,type:'show',status:'queue',season:1,episode:1,
-      watchedEpisodes:0,newToMe:!show.rewatch,rewatch:show.rewatch});
+    for(const entry of missing){
+     if(state.library.some(x=>x.type==='show'&&normalize(x.title)===normalize(entry.title)))continue;
+     state.library.push({id:L.uid(),title:entry.title,type:'show',status:'queue',season:1,episode:1,watchedEpisodes:0,newToMe:false});
     }
-    if(empty||isOldAuto){
+    if(!installed){
      for(let i=0;i<decemberShows.length;i++){
-      const show=state.library.find(x=>x.type==='show'&&normalize(x.title)===normalize(decemberShows[i].title));
-      if(show)state.tvRotation[String(days[i])]=show.id;
+      const target=state.library.find(x=>x.type==='show'&&normalize(x.title)===normalize(decemberShows[i].title));
+      if(target)state.tvRotation[String(days[i])]=target.id;
      }
     }
    });
+   if(!installed){try{localStorage.setItem(MIGRATION,'done')}catch{}}
   }
-  try{localStorage.setItem('moos_december_tv_order_checked_v1','done')}catch{}
  }
  ensureShows();
  function importExplicitWatched(){
