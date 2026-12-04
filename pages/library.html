@@ -2,12 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171717"><title>My Library | MO OS</title>
 <link rel="stylesheet" href="../css/lifestyle.css?v=3.1.0">
 <link rel="stylesheet" href="../css/mo-crest.css?v=4.0.0">
+<link rel="stylesheet" href="../css/bookshelf.css?v=1.0.0">
 <script src="../js/life-core.js?v=3.0.0-six" defer></script>
 <script src="../js/life-curated.js?v=3.1.0" defer></script>
 <script src="../js/life-private-import.js?v=3.1.0" defer></script>
 <script src="../js/life-tailored.js?v=3.1.0" defer></script>
 <script src="../js/watch-data.js" defer></script>
-<script src="../js/life-library.js?v=3.1.0" defer></script>
+<script src="../js/life-library.js?v=4.0.0" defer></script>
+<script src="../js/books-data.js?v=4.0.0" defer></script>
+<script src="../js/book-covers.js?v=4.0.0" defer></script>
+<script src="../js/mo-library-today.js?v=4.0.0" defer></script>
 <script src="../js/mo-shell.js?v=4.0.0" defer></script>
 </head><body><main class="life-shell">
 <header class="life-top"><a href="../index.html" class="wordmark">MO OS<span>.</span></a><a class="back" href="../vibe.html">← VIBE</a></header><p class="life-eyebrow">MO OS / VIBE</p><h1 class="life-title">My Library<em>.</em></h1><p class="life-lead">Your books, shows, movies, music and games.</p>
@@ -25,7 +29,7 @@
 <div class="life-field"><label for="l-genre">Movie category (optional)</label><select name="genre" id="l-genre"></select></div><div class="life-field"><label for="l-rating">Rating (optional)</label><select id="l-rating" name="rating"><option value="">Not rated</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
 <label class="life-checkbox wide"><input type="checkbox" id="l-new-to-me"> New to me (for movie discovery goal)</label>
 <div class="life-field"><label for="l-progress">Reading progress (%, optional)</label><input type="number" min="0" max="100" name="progress" id="l-progress"></div><div class="life-field"><label for="l-artist">Artist / author (optional)</label><input id="l-artist" name="artist" maxlength="150"></div><div class="life-field"><label for="l-season">Season (TV)</label><input type="number" id="l-season" name="season" min="1"></div><div class="life-field"><label for="l-episode">Next episode (TV)</label><input type="number" id="l-episode" name="episode" min="1"></div>
-<div class="life-field"><label for="l-watchedEpisodes">Episodes watched (TV)</label><input type="number" id="l-watchedEpisodes" name="watchedEpisodes" min="0"></div><div class="life-field"><label for="l-totalEpisodes">Total episodes (optional)</label><input type="number" id="l-totalEpisodes" name="totalEpisodes" min="0"></div>
+<div class="life-field"><label for="l-seasonLength">Episodes this season (optional)</label><input type="number" id="l-seasonLength" name="seasonLength" min="0" placeholder="For season rollover"></div><div class="life-field"><label for="l-watchedEpisodes">Episodes watched (TV)</label><input type="number" id="l-watchedEpisodes" name="watchedEpisodes" min="0"></div><div class="life-field"><label for="l-totalEpisodes">Total episodes (optional)</label><input type="number" id="l-totalEpisodes" name="totalEpisodes" min="0"></div>
 <div class="life-field"><label for="l-completedDate">Completion date</label><input type="date" id="l-completedDate" name="completedDate"></div><div class="life-field wide"><label for="l-url">Audible / streaming / Apple Music / game link</label><input id="l-url" name="url" type="url" placeholder="https://..."></div>
 <div class="life-field wide"><label for="l-cover">Optional cover image URL</label><input id="l-cover" name="cover" type="url" placeholder="https://..."></div><div class="life-field wide"><label for="l-notes">Notes (optional)</label><textarea id="l-notes" name="notes" maxlength="2500"></textarea></div><button class="life-btn primary" type="submit">Save title</button></form></dialog>
 
