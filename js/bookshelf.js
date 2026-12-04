@@ -25,22 +25,28 @@ const categoryNames={
  'Parenting':'Parenting & family','Audio Drama':'Audio originals & drama','Other':'Other books'
 };
 const categoryOrder=['Fiction','Thriller','Fantasy','Romance','Memoir','Growth','History','Money','Career','Parenting','Audio Drama','Other'];
-function monthTitle(){
- const now=new Date(),yr=now.getFullYear(),idx=yr<2027?0:yr>2027?11:now.getMonth();
- const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
- return {month:months[idx],index:idx,prefix:yr<2027?'UP NEXT · JANUARY 2027':yr>2027?'2027 READING YEAR · DECEMBER':months[idx].toUpperCase()+' 2027'};
-}
+const MONTHS=[{id:'2026-12',name:'December 2026'},...Array.from({length:12},(_,i)=>({id:'2027-'+String(i+1).padStart(2,'0'),name:['January','February','March','April','May','June','July','August','September','October','November','December'][i]+' 2027'}))];
+const nowDate=new Date();
+let monthView=nowDate.getFullYear()===2026&&nowDate.getMonth()===11?'2026-12':nowDate.getFullYear()===2027?'2027-'+String(nowDate.getMonth()+1).padStart(2,'0'):'2026-12';
+const DECEMBER_BOOK='moos_bookshelf_december_2026_v1';
+function decemberBookId(){try{return localStorage.getItem(DECEMBER_BOOK)||''}catch{return ''}}
 function monthHero(){
- const date=monthTitle(),chosen=db.challenge.map(id=>books().find(x=>x.id===id)).filter(Boolean);
- const current=chosen[date.index]||chosen[0],section=$('books-month-hero');
- if(!current){section.innerHTML='<span class="books-eyebrow">BOOK OF THE MONTH</span><h2>Your reading year</h2><p>Choose a 2027 book to feature here.</p>';return}
- const done=current.status==='completed',active=current.status==='active';
- section.innerHTML='<div class="books-month-head"><div><span class="books-eyebrow">'+date.prefix+'</span><h2>Book of the Month<span>.</span></h2></div><span class="books-month-number">'+String(date.index+1).padStart(2,'0')+' / 12</span></div>'+
- '<div class="books-month-main">'+cover(current)+'<div class="books-month-info"><span class="books-month-category">'+escape(categoryNames[current.genre]||current.genre||'Your next read')+'</span><h3>'+escape(current.title)+'</h3><p>'+escape(current.author||'')+'</p>'+
- '<p class="books-month-status">'+(done?'✓ Finished':active?'Currently reading':'Not started · Available in your collection')+'</p>'+
- '<div class="books-month-actions">'+(done?'':active?'<button type="button" class="life-btn gold" data-action="chapter" data-id="'+escape(current.id)+'">✓ Finished a chapter</button>':'<button type="button" class="life-btn primary" data-action="start" data-id="'+escape(current.id)+'">Start this book</button>')+
- '<button type="button" class="life-btn" data-action="edit" data-id="'+escape(current.id)+'">Book details</button></div></div></div>'+
- '<p class="books-month-foot">One featured book each month. The date is a suggestion, not a deadline. Starting a new book pauses the previous one.</p>';
+ const section=$('books-month-hero'),isDecember=monthView==='2026-12',monthNumber=Number(monthView.slice(5,7));
+ const all=books(),chosen=db.challenge.map(id=>all.find(x=>x.id===id));
+ const decemberId=decemberBookId();
+ const current=isDecember?(all.find(x=>x.id===decemberId)||all.find(x=>x.status==='active')||null):(chosen[monthNumber-1]||null);
+ const monthLabel=MONTHS.find(x=>x.id===monthView)?.name||'December 2026';
+ const controls='<label class="books-month-view-label" for="books-month-select">Featured month</label><select id="books-month-select" aria-label="Featured book month">'+MONTHS.map(m=>'<option value="'+m.id+'" '+(m.id===monthView?'selected':'')+'>'+m.name+'</option>').join('')+'</select>';
+ const choices=isDecember?'<label class="books-month-view-label" for="books-december-choice">Choose your December book</label><select id="books-december-choice" aria-label="December 2026 book"><option value="">Choose a book</option>'+all.filter(x=>x.owned).sort((a,b)=>a.title.localeCompare(b.title)).map(x=>'<option value="'+escape(x.id)+'" '+(decemberId===x.id?'selected':'')+'>'+escape(x.title)+'</option>').join('')+'</select>':'';
+ section.innerHTML='<div class="books-month-head"><div><span class="books-eyebrow">'+monthLabel.toUpperCase()+'</span><h2>Book of the Month<span>.</span></h2></div><span class="books-month-number">'+(isDecember?'DEC 2026':String(monthNumber).padStart(2,'0')+' / 12')+'</span></div>'+
+ '<div class="books-month-controls">'+controls+choices+'</div>'+
+ (current?'<div class="books-month-main">'+cover(current)+'<div class="books-month-info"><span class="books-month-category">'+escape(categoryNames[current.genre]||current.genre||'Your next read')+'</span><h3>'+escape(current.title)+'</h3><p>'+escape(current.author||'')+'</p>'+
+ '<p class="books-month-status">'+(current.status==='completed'?'✓ Finished':current.status==='active'?'Currently reading':'Not started')+'</p>'+
+ '<div class="books-month-actions">'+(current.status==='completed'?'':current.status==='active'?'<button type="button" class="life-btn gold" data-action="chapter" data-id="'+escape(current.id)+'">✓ Finished a chapter</button>':'<button type="button" class="life-btn primary" data-action="start" data-id="'+escape(current.id)+'">Start this book</button>')+
+ '<button type="button" class="life-btn" data-action="edit" data-id="'+escape(current.id)+'">Book details</button></div></div></div>':
+ '<div class="books-month-placeholder"><div class="books-cover">✦</div><div><h3>Your December book</h3><p>Pick any owned book for December above. Your 12-book 2027 lineup stays as planned.</p></div></div>')+
+ '<p class="books-month-foot">Your monthly book is a guide, not a deadline. Starting a new title pauses the previous active book.</p>';
+ window.MOBookCovers?.enhance(section);
 }
 function categoryCard(x){
  return '<article class="books-shelf-book">'+cover(x)+'<div class="books-shelf-copy"><strong>'+escape(x.title)+'</strong><small>'+escape(x.author||'')+'</small>'+
@@ -81,6 +87,14 @@ const genres=['Growth','Fiction','Fantasy','Thriller','Romance','Memoir','Histor
 function edit(id){const x=books().find(x=>x.id===id)||{id:'',title:'',author:'',genre:'Fiction',series:'',number:null,owned:true,status:'queue',chapter:0,total:0,notes:'',url:'',cover:''};$('edit-id').value=x.id;$('edit-title').value=x.title;$('edit-author').value=x.author||'';$('edit-genre').value=x.genre||'Other';$('edit-status').value=x.status||'queue';$('edit-series').value=x.series||'';$('edit-number').value=x.number??'';$('edit-owned').checked=!!x.owned;$('edit-challenge').checked=db.challenge.includes(id);$('edit-chapter').value=x.chapter||0;$('edit-total').value=x.total||0;$('edit-notes').value=x.notes||'';$('edit-url').value=x.url||'';$('edit-cover').value=x.cover||'';$('book-dialog-title').textContent=id?'Book details':'Add a book';$('book-dialog').showModal();}
 function syncLegacy(x){if(!L||!x)return;try{const exists=oldBooks().find(y=>norm(y.title)===norm(x.title));let completed=x.status==='completed',previouslyRead=!!x.readBefore2027,data={...exists,title:x.title,type:'book',artist:x.author,status:x.status,progress:x.total?Math.min(100,Math.round((Number(x.chapter)||0)/x.total*100)):completed?100:0,notes:x.notes||'',url:x.url||'',cover:x.cover||'',completedDate:completed&&!previouslyRead?(x.completedDate||new Date().toISOString().slice(0,10)):''};let id=L.upsert('library',data);if(previouslyRead){L.change(db=>{db.experiences=db.experiences.filter(e=>!(e.source==='library'&&e.sourceId===id));});}else{L.syncLibrary({...data,id});}}catch(e){notice('Book saved here. Could not update Chapter 35 automatically.')}}
 $('book-form').addEventListener('submit',e=>{e.preventDefault();const id=$('edit-id').value||'custom-'+Date.now(),old=books().find(x=>x.id===id),v={title:$('edit-title').value.trim(),author:$('edit-author').value.trim(),genre:$('edit-genre').value,series:$('edit-series').value.trim(),number:$('edit-number').value===''?null:Math.max(0,Number($('edit-number').value)||0),owned:$('edit-owned').checked,status:$('edit-status').value,chapter:Math.max(0,Number($('edit-chapter').value)||0),total:Math.max(0,Number($('edit-total').value)||0),notes:$('edit-notes').value.trim(),url:safeUrl($('edit-url').value.trim()),cover:safeUrl($('edit-cover').value.trim())};if(!v.title)return;if(v.total)v.chapter=Math.min(v.chapter,v.total);if(v.status==='completed'){v.completedDate=old?.readBefore2027?'':(old?.completedDate||new Date().toISOString().slice(0,10));v.readBefore2027=!!old?.readBefore2027;}else {v.completedDate='';v.readBefore2027=false;}if(!old)db.extras.push({id,...v});if(v.status==='active')for(const b of books())if(b.id!==id&&b.status==='active')db.overrides[b.id]={...(db.overrides[b.id]||{}),status:'paused'};db.overrides[id]={...(db.overrides[id]||{}),...v};db.challenge=db.challenge.filter(z=>z!==id);if($('edit-challenge').checked)db.challenge.push(id);if(save()){syncLegacy({...old,...v,id});$('book-dialog').close();render();notice('Saved '+v.title);}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='books-month-select'){monthView=e.target.value;render();return}
+ if(e.target.id==='books-december-choice'){
+  try{if(e.target.value)localStorage.setItem(DECEMBER_BOOK,e.target.value);else localStorage.removeItem(DECEMBER_BOOK)}
+  catch{return notice('Unable to save the December book on this device.')}
+  render();return
+ }
+});
 document.addEventListener('click',e=>{let tab=e.target.closest('[data-view]');if(tab){view=tab.dataset.view;visible=40;render();return}let jump=e.target.closest('[data-jump]');if(jump){view=jump.dataset.jump;render();return}let b=e.target.closest('[data-action]');if(!b)return;let id=b.dataset.id,x=books().find(z=>z.id===id);if(!x)return;if(b.dataset.action==='edit')edit(id);if(b.dataset.action==='start')setActive(id);if(b.dataset.action==='own')update(id,{owned:true});if(b.dataset.action==='read'){db.overrides[id]={...(db.overrides[id]||{}),status:'completed',completedDate:'',readBefore2027:true};if(save()){render();notice('Added to Finished: '+x.title+' · not counted toward 2027');}}if(b.dataset.action==='chapter'){let n=(Number(x.chapter)||0)+1;update(id,{chapter:x.total?Math.min(n,x.total):n});}});
 $('books-result').addEventListener('click',e=>{if(e.target.id==='more-books'){visible+=40;render()}});$('book-close').onclick=()=>$('book-dialog').close();$('new-book').onclick=()=>edit('');$('book-search').oninput=()=>{visible=40;render()};$('book-genre').onchange=()=>{visible=40;render()};$('book-status-filter').onchange=()=>{visible=40;render()};
 $('books-export').onclick=()=>{let blob=new Blob([JSON.stringify({kind:'MO OS bookshelf backup',version:1,data:db},null,2)],{type:'application/json'});let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='mo-os-bookshelf-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
