@@ -109,6 +109,20 @@ function showHTML(){
  return '<div class="mo-home-content"><div class="mo-home-media-row"><div class="mo-home-poster" data-mo-media="show" data-title="'+esc(assigned.title)+'">▣</div><div><h3>'+esc(assigned.title)+'</h3><p>Next: Season '+season+' · Episode '+episode+'</p></div></div></div>'+
  '<div class="mo-home-acts"><button type="button" class="mo-home-primary" data-home-action="next-episode" data-show="'+esc(assigned.id)+'">✓ Next episode</button><a class="mo-home-link" href="./pages/library.html?tab=tv">TV rotation</a></div>';
 }
+function decemberLineup(){
+ if(activeMonth()!=='2026-12')return '';
+ const db=L.load(),dayOrder=[1,2,3,4,5,6,0];
+ const starter=window.MORewatch?.decemberShows||[];
+ const items=dayOrder.map((day,index)=>{
+  const x=db.library.find(x=>x.id===db.tvRotation?.[String(day)]&&x.type==='show');
+  const label=weekdays[day];
+  const title=x?.title||starter[index]?.title||'Choose a show';
+  return '<a class="mo-december-show" href="./pages/library.html?tab=tv"><div class="mo-home-show-poster" data-mo-media="show" data-title="'+esc(title)+'">▣</div>'+
+   '<span class="mo-december-day">'+label+(new Date().getDay()===day?' · Today':'')+'</span><strong>'+esc(title)+'</strong></a>';
+ }).join('');
+ return '<section class="mo-december-week"><div class="mo-home-head"><div><span class="mo-home-eyebrow">DECEMBER 2026 · ALL SEVEN SHOWS</span><h2>One show each weekday.</h2></div><a href="./pages/library.html?tab=tv">Manage TV ↗</a></div>'+
+ '<div class="mo-december-show-rail">'+items+'</div></section>';
+}
 function mount(){
  if(!app.querySelector('#my-pages'))return; // Respect the intentionally minimal overwhelmed view.
  let section=$('mo-home-entertainment');
@@ -125,7 +139,7 @@ function mount(){
  '<article class="mo-home-media tv"><span class="mo-home-art-symbol">▣</span><span class="mo-home-category">TV · '+weekdays[new Date().getDay()]+'</span>'+showHTML()+'</article>'+
  '<article class="mo-home-media book"><span class="mo-home-art-symbol">✦</span><span class="mo-home-category">Book of the Month</span>'+bookHTML()+'</article>'+
  '<article class="mo-home-media movie"><span class="mo-home-art-symbol">▶</span><span class="mo-home-category">'+(activeMonth()==='2026-12'?'December · Rewatch Roulette':'Movie of the Month')+'</span>'+filmHTML()+'</article>'+
- '</div><p class="mo-home-note">These use your My Library and Bookshelf records. Nothing is marked watched or finished until you log it.</p>';
+ '</div>'+decemberLineup()+'<p class="mo-home-note">These use your My Library, original Watched collection and Bookshelf records. No completion is logged without your action.</p>';
  window.MOBookCovers?.enhance(section);window.MOMediaArt?.enhance(section);
 }
 function nextEpisode(id){
