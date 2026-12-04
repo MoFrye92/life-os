@@ -18,7 +18,7 @@ function validate(s){
  for(const k of ["days","plans","periods"])if(!obj(s[k]))fail("Missing "+k);
  for(const k of ["days","plans"])for(const [d,v] of Object.entries(s[k])){if(!date(d)||!obj(v))fail("Invalid dated "+k);for(const [key,val] of Object.entries(v)){if(key==="completed"){if(!Array.isArray(val)||!val.every(str))fail("Invalid completed activities.");}else if(!str(val)&&val!==null)fail("Invalid daily field.");}}
  for(const k of ["goals","achievements","adventures","rules","rewards"])if(!Array.isArray(s[k])||s[k].length>2000||s[k].some(x=>!obj(x)))fail("Invalid "+k);
- for(const g of s.goals)if(!str(g.title)||!Number.isFinite(g.current)||g.current<0||!Number.isFinite(g.target)||g.target<=0)fail("Invalid goal.");
+ for(const g of s.goals)if(!str(g.title)||(g.current!==null&&(!Number.isFinite(g.current)||g.current<0))||!Number.isFinite(g.target)||g.target<=0)fail("Invalid goal.");
  for(const r of s.rewards)if(!str(r.title)||!Number.isSafeInteger(r.cost)||r.cost<=0)fail("Invalid reward.");
  if(s.season!==null&&!obj(s.season))fail("Invalid season.");
  return s
