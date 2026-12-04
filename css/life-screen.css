@@ -100,3 +100,11 @@
 .mo-tracker-ready:has(.life-tab[data-tab="tv"][aria-selected="true"]) .life-panel:has(#library-list){display:none!important}
 
 .mo-tv-link-line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:7px}.mo-tv-link-line span{font-size:10px;color:#c1bda9}.mo-tv-link-line .mo-small-link{font-size:11px;margin-top:0}
+
+/* December 2026 sandbox: overlay only, 2027 screens remain untouched beneath it. */
+.mo-december-mode #mo-tv-tracker,.mo-december-mode #mo-movies-2027{display:none!important}
+.mo-december-mode .tv-starter-note,.mo-december-mode .tail-film-section{display:none!important}
+.mo-dec-intro{border:1px solid #8c7930;border-radius:14px;background:linear-gradient(135deg,#352e18,#201e17);padding:14px 15px;margin:0 0 18px}
+.mo-dec-intro strong{font-size:15px;color:#E6A300;letter-spacing:.15px}.mo-dec-intro p{font-size:12px;color:#d6d0b8;margin:7px 0 0;line-height:1.5}
+
+.mo-dec-return{display:inline-flex;margin-top:10px;font-size:12px;border:1px solid #817532;background:#2f2b17;color:#f9e9d2;padding:8px 12px;border-radius:8px;min-height:39px}
