@@ -2,7 +2,7 @@
 window.MO_ADVENTURE_CHOICES=[
  {
   "month": "2026-12",
-  "title": "December Test",
+  "title": "December",
   "items": [
    {
     "id": "2026-12-solo-A",
