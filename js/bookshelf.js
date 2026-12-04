@@ -17,6 +17,49 @@ function update(id,patch){const x=books().find(y=>y.id===id);if(!x)return;db.ove
 function setActive(id){for(const x of books())if(x.status==='active'&&x.id!==id)db.overrides[x.id]={...(db.overrides[x.id]||{}),status:'paused'};update(id,{status:'active'});}
 function notice(t){let e=$('books-message');e.textContent=t;e.hidden=false;clearTimeout(notice.t);notice.t=setTimeout(()=>e.hidden=true,5500);}
 function cover(x){const letters=(x.title||'Book').split(/\s+/).filter(z=>z.length>2).slice(0,2).map(z=>z[0]).join('').toUpperCase()||'BK';return '<div class="books-cover" data-title="'+escape(x.title)+'" data-author="'+escape(x.author||'')+'">'+(safeUrl(x.cover)?'<img src="'+escape(safeUrl(x.cover))+'" loading="lazy" alt="'+escape(x.title)+' book cover">':escape(letters))+'</div>'}
+
+const categoryNames={
+ 'Fiction':'Fiction & contemporary stories','Thriller':'Mystery & thrillers','Fantasy':'Fantasy & adventure',
+ 'Romance':'Romance','Memoir':'Memoirs & life stories','Growth':'Growth & self-discovery',
+ 'History':'History & culture','Career':'Career & leadership','Money':'Money & finances',
+ 'Parenting':'Parenting & family','Audio Drama':'Audio originals & drama','Other':'Other books'
+};
+const categoryOrder=['Fiction','Thriller','Fantasy','Romance','Memoir','Growth','History','Money','Career','Parenting','Audio Drama','Other'];
+function monthTitle(){
+ const now=new Date(),yr=now.getFullYear(),idx=yr<2027?0:yr>2027?11:now.getMonth();
+ const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ return {month:months[idx],index:idx,prefix:yr<2027?'UP NEXT · JANUARY 2027':yr>2027?'2027 READING YEAR · DECEMBER':months[idx].toUpperCase()+' 2027'};
+}
+function monthHero(){
+ const date=monthTitle(),chosen=db.challenge.map(id=>books().find(x=>x.id===id)).filter(Boolean);
+ const current=chosen[date.index]||chosen[0],section=$('books-month-hero');
+ if(!current){section.innerHTML='<span class="books-eyebrow">BOOK OF THE MONTH</span><h2>Your reading year</h2><p>Choose a 2027 book to feature here.</p>';return}
+ const done=current.status==='completed',active=current.status==='active';
+ section.innerHTML='<div class="books-month-head"><div><span class="books-eyebrow">'+date.prefix+'</span><h2>Book of the Month<span>.</span></h2></div><span class="books-month-number">'+String(date.index+1).padStart(2,'0')+' / 12</span></div>'+
+ '<div class="books-month-main">'+cover(current)+'<div class="books-month-info"><span class="books-month-category">'+escape(categoryNames[current.genre]||current.genre||'Your next read')+'</span><h3>'+escape(current.title)+'</h3><p>'+escape(current.author||'')+'</p>'+
+ '<p class="books-month-status">'+(done?'✓ Finished':active?'Currently reading':'Not started · Available in your collection')+'</p>'+
+ '<div class="books-month-actions">'+(done?'':active?'<button type="button" class="life-btn gold" data-action="chapter" data-id="'+escape(current.id)+'">✓ Finished a chapter</button>':'<button type="button" class="life-btn primary" data-action="start" data-id="'+escape(current.id)+'">Start this book</button>')+
+ '<button type="button" class="life-btn" data-action="edit" data-id="'+escape(current.id)+'">Book details</button></div></div></div>'+
+ '<p class="books-month-foot">One featured book each month. The date is a suggestion, not a deadline. Starting a new book pauses the previous one.</p>';
+}
+function categoryCard(x){
+ return '<article class="books-shelf-book">'+cover(x)+'<div class="books-shelf-copy"><strong>'+escape(x.title)+'</strong><small>'+escape(x.author||'')+'</small>'+
+ '<span class="books-shelf-tag">'+escape(x.status==='completed'?'✓ Finished':x.status==='active'?'Reading':x.owned?'In your collection':'To get')+'</span></div>'+
+ '<div class="books-shelf-actions">'+
+ (x.status==='completed'?'':x.status==='active'?'<button type="button" data-action="chapter" data-id="'+escape(x.id)+'">+ Chapter</button>':'<button type="button" data-action="start" data-id="'+escape(x.id)+'">Start</button>')+
+ '<button type="button" data-action="edit" data-id="'+escape(x.id)+'">Details</button>'+
+ (x.status!=='completed'?'<button type="button" data-action="read" data-id="'+escape(x.id)+'">Already read ✓</button>':'')+
+ '</div></article>';
+}
+function groupedBooks(arr){
+ const unique=[...new Set(arr.map(x=>x.genre||'Other'))];
+ const categories=categoryOrder.filter(k=>unique.includes(k)).concat(unique.filter(k=>!categoryOrder.includes(k)));
+ return categories.map(k=>{
+  const list=arr.filter(x=>(x.genre||'Other')===k).sort((a,b)=>a.title.localeCompare(b.title));
+  return '<section class="books-shelf-category"><div class="books-shelf-heading"><h3>'+escape(categoryNames[k]||k)+'</h3><span>'+list.length+' '+(list.length===1?'book':'books')+'</span></div>'+
+  '<div class="books-shelf-track" aria-label="'+escape(categoryNames[k]||k)+'">'+list.map(categoryCard).join('')+'</div></section>';
+ }).join('');
+}
 function stats(){let a=books(),owned=a.filter(x=>x.owned).length,finished=a.filter(x=>x.status==='completed').length,missing=a.filter(x=>!x.owned).length;let yearDone=a.filter(x=>db.challenge.includes(x.id)&&x.status==='completed'&&String(x.completedDate||'').startsWith('2027')).length;
 $('book-goal-count').textContent=yearDone+' / 12 · 2027';
 $('books-stats').innerHTML=[['In my collection',owned],['Finished',finished],['To get',missing]].map(x=>'<div class="books-stat"><b>'+x[1]+'</b><small>'+x[0]+'</small></div>').join('');
@@ -28,7 +71,8 @@ $('book-active').innerHTML='<div class="books-now">'+cover(current)+'<div><span 
 function item(x){let tag=x.series?escape(x.series)+(x.number!=null?' · #'+x.number:''):escape(x.genre);const month=view==='challenge'?['January','February','March','April','May','June','July','August','September','October','November','December'][db.challenge.indexOf(x.id)] :'';
 return '<article class="books-item">'+cover(x)+'<div class="books-info"><strong>'+escape(x.title)+'</strong><div class="books-meta">'+escape(x.author||'Author not yet added')+'</div><div class="books-chips"><span class="books-chip '+(x.owned?'':'missing')+'">'+(x.owned?'In collection':'To get')+'</span><span class="books-chip">'+escape(x.status==='active'?'Reading':x.status==='completed'?'Finished':x.status==='paused'?'Paused':'Not started')+'</span>'+(tag?'<span class="books-chip">'+tag+'</span>':'')+(db.challenge.includes(x.id)?'<span class="books-chip">2027 pick</span>':'')+'</div><div class="books-actions">'+(x.status!=='active'&&x.status!=='completed'?'<button class="books-action-main" data-action="start" data-id="'+escape(x.id)+'" type="button">Start</button>':'')+(x.status==='active'?'<button class="books-action-main" data-action="chapter" data-id="'+escape(x.id)+'" type="button">+ Chapter</button>':'')+'<button data-action="edit" data-id="'+escape(x.id)+'" type="button">Details</button>'+(x.status!=='completed'?'<button data-action="read" data-id="'+escape(x.id)+'" type="button">Already read ✓</button>':'')+(x.owned?'':'<button data-action="own" data-id="'+escape(x.id)+'" type="button">I got it</button>')+'</div></div></article>'}
 function filtered(){let arr=books();if(view==='missing')arr=arr.filter(x=>!x.owned);if(view==='finished')arr=arr.filter(x=>x.status==='completed');if(view==='challenge')arr=arr.filter(x=>db.challenge.includes(x.id));const q=norm($('book-search').value),cat=$('book-genre').value,s=$('book-status-filter').value;if(q)arr=arr.filter(x=>norm([x.title,x.author,x.series,x.genre].join(' ')).includes(q));if(cat)arr=arr.filter(x=>x.genre===cat);if(s)arr=arr.filter(x=>x.status===s);return arr;}
-function render(){stats();document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===view)));let arr=filtered(),heads={all:['My books','Everything visible in your Audible screenshots, plus your additions.'],series:['Series & connected worlds','Reading order, what you own, and what is missing.'],missing:['Books to get','Optional additions to complete series you already started collecting.'],challenge:['2027 reading picks','A suggested twelve, not a fixed schedule. Swap titles any time.'],finished:['Finished books','Nothing is considered completed until you mark it finished.']};$('books-heading').textContent=heads[view][0];$('books-subtitle').textContent=heads[view][1];
+function render(){stats();monthHero();document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===view)));let arr=filtered(),heads={all:['Browse by category','Your collection organized into shelves. Swipe sideways to browse each one.'],series:['Series & connected worlds','Reading order, what you own, and what is missing.'],missing:['Books to get','Optional additions to complete series you already started collecting.'],challenge:['2027 reading picks','A suggested twelve, not a fixed schedule. Swap titles any time.'],finished:['Finished books','Nothing is considered completed until you mark it finished.']};$('books-heading').textContent=heads[view][0];$('books-subtitle').textContent=heads[view][1];
+if(view==='all'&&!$('book-search').value.trim()&&!$('book-genre').value&&!$('book-status-filter').value){$('books-result').innerHTML=groupedBooks(arr);window.MOBookCovers?.enhance();return}
 if(view==='series'){let groups={};for(let b of arr)if(b.series)(groups[b.series]??=[]).push(b);let output=Object.keys(groups).sort().map(name=>{let list=groups[name].sort((a,b)=>(a.number??100)-(b.number??100));let owned=list.filter(x=>x.owned).length;return '<details class="books-series"><summary>'+escape(name)+'<small>'+owned+' in collection · '+(list.length-owned)+' to get · tap for reading order</small></summary><div class="books-series-content">'+list.map(item).join('')+'</div></details>'}).join('');$('books-result').innerHTML=output||'<div class="books-empty">No series match these filters.</div>';window.MOBookCovers?.enhance();return}
 if(view==='challenge')arr.sort((a,b)=>db.challenge.indexOf(a.id)-db.challenge.indexOf(b.id));else arr.sort((a,b)=>{if(a.status==='active'&&b.status!=='active')return -1;if(b.status==='active'&&a.status!=='active')return 1;return a.title.localeCompare(b.title)});
 $('books-result').innerHTML=arr.length?arr.slice(0,visible).map(item).join('')+(arr.length>visible?'<div class="books-pagination"><button class="life-btn" id="more-books" type="button">Show more · '+(arr.length-visible)+' remaining</button></div>':'') :'<div class="books-empty">No matching books yet. Clear a filter or add a title.</div>';window.MOBookCovers?.enhance();
