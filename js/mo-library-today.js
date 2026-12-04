@@ -9,6 +9,13 @@ const old=document.querySelector('.tail-library-start');if(old)old.remove();
  const starterShows=['Game of Thrones',"The Handmaid's Tale",'Matlock','Will Trent',"It's Always Sunny in Philadelphia",'Tracker','Paradise','The Big Bang Theory','Abbott Elementary','This Is Us'];
  const present=new Set(L.load().library.filter(x=>x.type==='show').map(x=>x.title.toLowerCase()));
  if(starterShows.some(t=>!present.has(t.toLowerCase())))L.change(db=>{for(const title of starterShows){if(present.has(title.toLowerCase()))continue;db.library.push({id:L.uid(),type:'show',title,status:'queue',season:1,episode:1,watchedEpisodes:0,newToMe:false});present.add(title.toLowerCase());}});
+ // Use seven named shows as a starting weekly lineup only when no days have been assigned.
+ // Any user-configured weekday choices remain untouched.
+ if(!Object.values(L.load().tvRotation||{}).some(Boolean)){
+  const seven=['Game of Thrones',"The Handmaid's Tale",'Matlock','Will Trent',"It's Always Sunny in Philadelphia",'Tracker','Paradise'];
+  L.change(db=>{for(let d=0;d<seven.length;d++){const show=db.library.find(x=>x.type==='show'&&x.title.toLowerCase()===seven[d].toLowerCase());if(show)db.tvRotation[String(d)]=show.id;}})
+ }
+
 const dock=document.createElement('section');dock.className='mo-today-library';
 const tabs=document.querySelector('.life-tabs');tabs?.before(dock);
 let chosenMovie='';try{chosenMovie=localStorage.getItem('moos_movie_pick_v1')||''}catch(e){}
@@ -25,20 +32,20 @@ function moviePool(){return L.load().library.filter(x=>x.type==='movie'&&x.statu
 function movieCard(){
  const db=L.load(),pick=db.library.find(x=>x.id===chosenMovie&&x.type==='movie'&&x.status==='queue');
  if(!pick)return '<div class="mo-today-body"><span class="mo-kicker">MOVIE PICK</span><h3>Something new tonight?</h3><p>A movie from your unwatched collection, picked without scrolling.</p><button class="life-btn primary" type="button" data-mo-movie="pick">Pick a movie ↗</button></div>';
- return '<div class="mo-today-body"><span class="mo-kicker">YOUR MOVIE PICK</span><h3>'+es(pick.title)+'</h3><p>'+es(pick.genre||'Film')+'</p><div class="mo-action-row"><button class="life-btn primary" data-mo-movie="watched" type="button">✓ Watched</button><button class="life-btn" data-mo-movie="seen" type="button">Seen before</button><button class="life-btn" data-mo-movie="pick" type="button">Reroll</button></div></div>';
+ return '<div class="mo-today-body"><span class="mo-kicker">YOUR MOVIE PICK</span><div class="mo-mini-media"><div class="mo-mini-poster" data-mo-media="movie" data-title="'+es(pick.title)+'" data-wiki="'+es(pick.wiki||'')+'" data-year="'+es(pick.year||'')+'">▶</div><div><h3>'+es(pick.title)+'</h3><p>'+es(pick.genre||'Film')+'</p></div></div><div class="mo-action-row"><button class="life-btn primary" data-mo-movie="watched" type="button">✓ Watched</button><button class="life-btn" data-mo-movie="seen" type="button">Seen before</button><button class="life-btn" data-mo-movie="pick" type="button">Reroll</button></div></div>';
 }
 function showCard(){
  const db=L.load(),day=new Date().getDay(),s=db.library.find(x=>x.id===db.tvRotation?.[String(day)]&&x.type==='show');
  if(!s)return '<div class="mo-today-body"><span class="mo-kicker">'+names[day].toUpperCase()+' · TV</span><h3>Make your lineup</h3><p>Assign one show to each day and keep it until the series is finished.</p><button type="button" data-mo-nav="tv" class="life-btn primary">Set today’s show ↗</button></div>';
  const done=s.status==='completed';
- return '<div class="mo-today-body"><span class="mo-kicker">'+names[day].toUpperCase()+' · TONIGHT’S SHOW</span><h3>'+es(s.title)+'</h3><p>'+(done?'Finished this show. Choose the next series.':'Next: Season '+(Number(s.season)||1)+' · Episode '+(Number(s.episode)||1))+'</p>'+
+ return '<div class="mo-today-body"><span class="mo-kicker">'+names[day].toUpperCase()+' · TONIGHT’S SHOW</span><div class="mo-mini-media"><div class="mo-mini-poster" data-mo-media="show" data-title="'+es(s.title)+'">▣</div><div><h3>'+es(s.title)+'</h3><p>'+(done?'Finished this show. Choose the next series.':'Next: Season '+(Number(s.season)||1)+' · Episode '+(Number(s.episode)||1))+'</p></div></div>'+
  (done?'<button type="button" data-mo-nav="tv" class="life-btn primary">Change rotation ↗</button>':'<button class="life-btn primary" type="button" data-action="episode" data-id="'+es(s.id)+'">✓ Watched · Next Episode</button>')+'</div>';
 }
 function render(){const day=names[new Date().getDay()];
  dock.innerHTML='<div class="mo-today-heading"><span class="mo-kicker">MY LIBRARY · '+day.toUpperCase()+'</span><h2>Something good, already picked.</h2><p>Your show, your book, and a movie if you feel like it. No endless browsing.</p></div>'+
  '<div class="mo-today-feature"><div class="mo-today-card mo-today-show"><div class="mo-card-emblem">▣</div>'+showCard()+'</div>'+
  '<div class="mo-today-card mo-today-book"><div class="mo-card-emblem">✧</div>'+booksHtml()+'</div>'+
- '<div class="mo-today-card mo-today-film"><div class="mo-card-emblem">▶</div>'+movieCard()+'</div></div>';window.MOBookCovers?.enhance(dock);
+ '<div class="mo-today-card mo-today-film"><div class="mo-card-emblem">▶</div>'+movieCard()+'</div></div>';window.MOBookCovers?.enhance(dock);window.MOMediaArt?.enhance(dock);
 }
 function changeMovie(action){
  const movie=L.load().library.find(x=>x.id===chosenMovie);
