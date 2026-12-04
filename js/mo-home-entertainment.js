@@ -7,7 +7,7 @@ const app=document.getElementById('app');
 if(!L||!app)return;
 const $=id=>document.getElementById(id),esc=L.esc;
 const MOVIE_KEY='moos_movie_pick_v1',SHELF_KEY='moos_bookshelf_v1';
-const SHOWS=['Game of Thrones',"The Handmaid's Tale",'Matlock','Will Trent',"It's Always Sunny in Philadelphia",'Tracker','Paradise','The Big Bang Theory','Abbott Elementary','This Is Us'];
+const SHOWS=['Game of Thrones',"The Handmaid's Tale",'Matlock','Will Trent',"It's Always Sunny in Philadelphia",'Tracker','Paradise','The Big Bang Theory','Abbott Elementary','This Is Us','The Rookie','9-1-1'];
 const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const norm=s=>String(s||'').toLowerCase().replace(/[’']/g,'').trim();
 let ready=false;
