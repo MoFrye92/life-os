@@ -73,7 +73,7 @@ function monthlyMovieId(){
 function selectedMovie(){
  const pool=movieList(),monthId=monthlyMovieId();let manual='';
  try{manual=localStorage.getItem(MOVIE_KEY)||''}catch{}
- return L.load().library.find(x=>x.type==='movie'&&x.id===monthId)||pool.find(x=>x.id===manual)||pool[0]||null;
+ return L.load().library.find(x=>x.type==='movie'&&x.id===monthId)||pool.find(x=>x.id===manual)||null;
 }
 function tvNow(){
  const db=L.load(),day=new Date().getDay(),assigned=db.library.find(x=>x.id===db.tvRotation?.[String(day)]&&x.type==='show');
