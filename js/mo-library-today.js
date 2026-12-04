@@ -5,6 +5,10 @@ if(!$('today-show')||!L)return;
 const es=L.esc;
 const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const old=document.querySelector('.tail-library-start');if(old)old.remove();
+ document.querySelector('.tail-book-shelf')?.remove();
+ const starterShows=['Game of Thrones',"The Handmaid's Tale",'Matlock','Will Trent',"It's Always Sunny in Philadelphia",'Tracker','Paradise','The Big Bang Theory','Abbott Elementary','This Is Us'];
+ const present=new Set(L.load().library.filter(x=>x.type==='show').map(x=>x.title.toLowerCase()));
+ if(starterShows.some(t=>!present.has(t.toLowerCase())))L.change(db=>{for(const title of starterShows){if(present.has(title.toLowerCase()))continue;db.library.push({id:L.uid(),type:'show',title,status:'queue',season:1,episode:1,watchedEpisodes:0,newToMe:false});present.add(title.toLowerCase());}});
 const dock=document.createElement('section');dock.className='mo-today-library';
 const tabs=document.querySelector('.life-tabs');tabs?.before(dock);
 let chosenMovie='';try{chosenMovie=localStorage.getItem('moos_movie_pick_v1')||''}catch(e){}
@@ -15,7 +19,7 @@ function book(){
 }
 function booksHtml(){
  const x=book();if(!x)return '<div class="mo-today-body"><span class="mo-kicker">CURRENT BOOK</span><h3>Your next chapter</h3><p>Choose one book to read or listen to, at your pace.</p><a href="./bookshelf.html" class="life-btn primary">Open Bookshelf ↗</a></div>';
- return '<div class="mo-today-body"><span class="mo-kicker">CURRENT BOOK</span><h3>'+es(x.title)+'</h3><p>'+es(x.author||'')+' · '+(Number(x.chapter)||0)+' chapters completed</p><a href="./bookshelf.html" class="life-btn primary">Continue reading ↗</a></div>';
+ return '<div class="mo-today-body"><span class="mo-kicker">CURRENT BOOK</span><div class="mo-today-reading"><div class="books-cover" data-title="'+es(x.title)+'" data-author="'+es(x.author||'')+'">'+es((x.title||'BK').slice(0,2).toUpperCase())+'</div><div><h3>'+es(x.title)+'</h3><p>'+es(x.author||'')+' · '+(Number(x.chapter)||0)+' chapters completed</p><a href="./bookshelf.html" class="life-btn primary">Continue reading ↗</a></div></div></div>';
 }
 function moviePool(){return L.load().library.filter(x=>x.type==='movie'&&x.status==='queue'&&(x.newToMe||x.fromCurated))}
 function movieCard(){
@@ -34,7 +38,7 @@ function render(){const day=names[new Date().getDay()];
  dock.innerHTML='<div class="mo-today-heading"><span class="mo-kicker">MY LIBRARY · '+day.toUpperCase()+'</span><h2>Something good, already picked.</h2><p>Your show, your book, and a movie if you feel like it. No endless browsing.</p></div>'+
  '<div class="mo-today-feature"><div class="mo-today-card mo-today-show"><div class="mo-card-emblem">▣</div>'+showCard()+'</div>'+
  '<div class="mo-today-card mo-today-book"><div class="mo-card-emblem">✧</div>'+booksHtml()+'</div>'+
- '<div class="mo-today-card mo-today-film"><div class="mo-card-emblem">▶</div>'+movieCard()+'</div></div>';
+ '<div class="mo-today-card mo-today-film"><div class="mo-card-emblem">▶</div>'+movieCard()+'</div></div>';window.MOBookCovers?.enhance(dock);
 }
 function changeMovie(action){
  const movie=L.load().library.find(x=>x.id===chosenMovie);
