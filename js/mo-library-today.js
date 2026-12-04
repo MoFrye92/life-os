@@ -94,6 +94,7 @@ function changeMovie(action){
 dock.addEventListener('click',e=>{const nav=e.target.closest('[data-mo-nav]');if(nav){document.querySelector('[data-tab="'+nav.dataset.moNav+'"]')?.click();$('today-show')?.scrollIntoView({block:'center',behavior:'smooth'});return}
  const action=e.target.closest('[data-mo-movie]');if(action)changeMovie(action.dataset.moMovie);});
 window.addEventListener('mo:change',()=>setTimeout(render,0));
+window.addEventListener('mo:monthly-change',render);
 document.addEventListener('click',e=>{if(e.target.closest('[data-tab]'))queueMicrotask(syncPage)});
 window.addEventListener('popstate',syncPage);
 render();
