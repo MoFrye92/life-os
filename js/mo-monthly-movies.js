@@ -60,14 +60,14 @@
   const section=document.getElementById('mo-monthly-movies');if(!section)return;
   const saved=load();const db=L.load();
   if(selected==='2026-12'){renderDecember(section);return;}
-  const all=db.library.filter(x=>x.type==='movie'&&x.fromCurated);
+  const all=db.library.filter(x=>x.type==='movie');
   const chosen=all.find(x=>x.id===saved[selected])||null;
   section.innerHTML='<div class="mo-monthly-head"><div><span class="mo-kicker">MOVIE OF THE MONTH</span><h3>A movie to look forward to.</h3><p>Pick a film for each month, starting December 2026. You can watch as many other movies as you want.</p></div></div>'+
   '<div class="mo-monthly-controls"><label>Month<select id="mo-movie-month">'+months.map(m=>'<option value="'+m.id+'" '+(m.id===selected?'selected':'')+'>'+m.name+'</option>').join('')+'</select></label>'+
   '<label>My movie pick<select id="mo-movie-choice"><option value="">Choose a film for this month</option>'+all.slice().sort((a,b)=>a.title.localeCompare(b.title)).map(x=>'<option value="'+esc(x.id)+'" '+(chosen?.id===x.id?'selected':'')+'>'+esc(x.title)+'</option>').join('')+'</select></label></div>'+
   (chosen?'<div class="mo-monthly-picked"><div class="mo-monthly-poster" data-mo-media="movie" data-title="'+esc(chosen.title)+'" data-wiki="'+esc(chosen.wiki||'')+'" data-year="'+esc(chosen.year||'')+'">▶</div><div><span class="mo-kicker">'+esc(chosen.genre||'Film')+'</span><h4>'+esc(chosen.title)+'</h4><p>'+esc(chosen.year||'')+' · '+(chosen.status==='completed'?'Watched ✓':chosen.status==='seen'?'Seen before':'Ready when you are')+'</p></div></div>':
    '<p class="mo-monthly-empty">No film selected yet. Pick one from your 50-film collection, including Black Film.</p>')+
-  '<button type="button" class="life-btn" data-mo-movie-genre="Black Film">Browse Black Films ('+all.filter(x=>x.genre==='Black Film').length+')</button>';
+  '<button type="button" class="life-btn" data-mo-movie-genre="Black Film">Browse Black Films ('+all.filter(x=>String(x.genre||'').toLowerCase()==='black film').length+')</button>';
   window.MOMediaArt?.enhance(section);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
