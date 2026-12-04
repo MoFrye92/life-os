@@ -73,7 +73,7 @@ function monthlyMovieId(){
 function selectedMovie(){
  const pool=movieList(),monthId=monthlyMovieId();let manual='';
  try{manual=localStorage.getItem(MOVIE_KEY)||''}catch{}
- return pool.find(x=>x.id===monthId)||pool.find(x=>x.id===manual)||pool[0]||null;
+ return L.load().library.find(x=>x.type==='movie'&&x.id===monthId)||pool.find(x=>x.id===manual)||pool[0]||null;
 }
 function tvNow(){
  const db=L.load(),day=new Date().getDay(),assigned=db.library.find(x=>x.id===db.tvRotation?.[String(day)]&&x.type==='show');
@@ -90,7 +90,7 @@ function filmHTML(){
  const m=selectedMovie();
  if(!m)return '<div class="mo-home-content"><h3>Choose your monthly movie</h3><p>Pick one film for '+monthLabel()+' from your 50-film collection.</p></div><div class="mo-home-acts"><a class="mo-home-link mo-home-primary" href="./pages/library.html?tab=movies">Choose monthly movie</a></div>';
  return '<div class="mo-home-content"><div class="mo-home-media-row"><div class="mo-home-poster" data-mo-media="movie" data-title="'+esc(m.title)+'" data-wiki="'+esc(m.wiki||'')+'" data-year="'+esc(m.year||'')+'">▶</div><div><h3>'+esc(m.title)+'</h3><p>'+esc(m.genre||'Movie')+(m.year?' · '+esc(m.year):'')+'</p></div></div></div>'+
- '<div class="mo-home-acts"><button type="button" class="mo-home-primary" data-home-action="pick-movie">Pick for this month</button><a class="mo-home-link" href="./pages/library.html?tab=movies">Monthly movies</a></div>';
+ '<div class="mo-home-acts">'+(m.status==='completed'?'<span class="mo-home-status">✓ Watched this month</span>':'')+'<button type="button" class="mo-home-primary" data-home-action="pick-movie">Choose another</button><a class="mo-home-link" href="./pages/library.html?tab=movies">Monthly movies</a></div>';
 }
 function bookHTML(){
  const {book,active}=bookNow();
