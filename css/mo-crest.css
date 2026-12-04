@@ -199,3 +199,11 @@ body[data-mo-page="maintenance"] .tail-maintenance-start{display:none!important}
 .mo-today-reading .books-cover{width:63px;min-width:63px}
 .mo-today-reading h3{font-size:18px}
 .mo-today-reading .life-btn{font-size:11px;padding:8px;min-height:40px}
+
+/* Apple Shortcuts handoffs, surfaced on Maintenance */
+#mo-apple-shortcuts .mo-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:13px 0 8px}
+#mo-apple-shortcuts .mo-shortcut-card{display:flex;flex-direction:column;text-decoration:none;color:#f2ede3;min-height:100px;justify-content:center;gap:4px}
+#mo-apple-shortcuts .mo-shortcut-card strong{font-size:13px}
+#mo-apple-shortcuts .mo-shortcut-card small{font-size:11px;color:#d5c5a0;margin:0}
+#mo-apple-shortcuts .mo-shortcut-card:hover{border-color:#d4b97e}
+@media(max-width:385px){#mo-apple-shortcuts .mo-feature-grid{grid-template-columns:1fr 1fr}#mo-apple-shortcuts .mo-shortcut-card{min-height:85px}}
