@@ -18,7 +18,7 @@ function primeCatalog(){
  const existingMovies=new Set(db.library.filter(x=>x.type==='movie').map(x=>norm(x.title)));
  const existingShows=new Set(db.library.filter(x=>x.type==='show').map(x=>norm(x.title)));
  const films=Array.isArray(C?.movies)?C.movies:[];
- const addMovies=films.filter(x=>!existingMovies.has(norm(x.title)));
+ const addMovies=db.settings?.curatedFiftyInstalled?[]:films.filter(x=>!existingMovies.has(norm(x.title)));
  const addShows=SHOWS.filter(x=>!existingShows.has(norm(x)));
  if(addMovies.length||addShows.length)L.change(s=>{
   for(const m of addMovies)s.library.push({
