@@ -83,11 +83,22 @@ function syncPage(){
   window.MOBookCovers?.enhance(read);
  }
 }
+function decemberWeek(){
+ if(activeMonth()!=='2026-12')return '';
+ const db=L.load(),days=[1,2,3,4,5,6,0],start=window.MORewatch?.decemberShows||[];
+ const cards=days.map((d,i)=>{
+  const show=db.library.find(x=>x.type==='show'&&x.id===db.tvRotation?.[String(d)])||
+   db.library.find(x=>x.type==='show'&&x.title.toLowerCase()===String(start[i]?.title||'').toLowerCase());
+  const title=show?.title||start[i]?.title||'Choose a show';
+  return '<a class="mo-december-show" href="./library.html?tab=tv"><div class="mo-tv-poster" data-mo-media="show" data-title="'+es(title)+'"><span class="mo-tv-fallback">▣</span></div><span class="mo-december-day">'+names[d]+(d===new Date().getDay()?' · Today':'')+'</span><strong>'+es(title)+'</strong></a>';
+ }).join('');
+ return '<section class="mo-december-week"><div class="mo-panel-head"><div><span class="mo-kicker">DECEMBER 2026 · SEVEN SHOWS</span><h3>Your old-school TV week</h3><p>One show each day. Continue episodes until it’s finished.</p></div><a class="life-btn tiny" href="./library.html?tab=tv">Manage rotation ↗</a></div><div class="mo-december-show-rail">'+cards+'</div></section>';
+}
 function render(){const day=names[new Date().getDay()];
  dock.innerHTML='<div class="mo-today-heading"><span class="mo-kicker">MY LIBRARY · '+day.toUpperCase()+'</span><h2>Something good, already picked.</h2><p>Your show, your book, and a movie if you feel like it. No endless browsing.</p></div>'+
  '<div class="mo-today-feature"><div class="mo-today-card mo-today-show"><div class="mo-card-emblem">▣</div>'+showCard()+'</div>'+
  '<div class="mo-today-card mo-today-book"><div class="mo-card-emblem">✧</div>'+booksHtml()+'</div>'+
- '<div class="mo-today-card mo-today-film"><div class="mo-card-emblem">▶</div>'+movieCard()+'</div></div>';window.MOBookCovers?.enhance(dock);window.MOMediaArt?.enhance(dock);syncPage();
+ '<div class="mo-today-card mo-today-film"><div class="mo-card-emblem">▶</div>'+movieCard()+'</div></div>'+decemberWeek();window.MOBookCovers?.enhance(dock);window.MOMediaArt?.enhance(dock);syncPage();
 }
 function changeMovie(action){
  if(activeMonth()==='2026-12'){if(action==='pick'){window.MORewatch?.pick();render()}return}
