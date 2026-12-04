@@ -74,3 +74,40 @@ body[data-mo-page=travel] .mo-page-hero{background:linear-gradient(135deg,#2e414
 @media(min-width:620px){.life-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mo-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mo-module-nav{overflow-x:visible;flex-wrap:wrap}.life-calendar{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:375px){.life-shell{padding:15px 12px 125px}.life-title{font-size:38px}.life-hero{padding:20px}.mo-card{padding:12px}.mo-module-nav a{font-size:10px;padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){.life-card,.life-btn{transition:none!important}}
+
+/* Adventures: editorial monthly selection board */
+.mo-adventure-board{margin:20px 0 30px}
+.mo-board-lead{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 20px;background:linear-gradient(130deg,#354734,#1b271f);border:1px solid #667e60;border-radius:22px}
+.mo-board-lead h2{font-size:clamp(25px,6vw,34px);letter-spacing:-1.2px;line-height:1.1;margin:0 0 8px}
+.mo-board-lead p{font-size:13px;color:#d2dbc9;line-height:1.65;margin:0}
+.mo-board-count{font:900 30px/1 Montserrat,Arial,sans-serif;color:#dfc28c;white-space:nowrap}
+.mo-board-tabs{display:flex;gap:7px;overflow:auto;scroll-snap-type:x mandatory;padding:14px 0 10px}
+.mo-board-tabs button{white-space:nowrap;padding:11px 13px;background:#20271f;border:1px solid #56604f;border-radius:11px;color:#d5dccc;font-size:12px;font-weight:750;min-height:44px}
+.mo-board-tabs button[aria-selected=true]{background:#d9c99f;border-color:#d9c99f;color:#22281f}
+.mo-board-note{background:#3e3525;border:1px solid #887345;color:#ecd8b3;font-size:12px;padding:11px;border-radius:10px}
+.mo-board-category{margin:22px 0}
+.mo-board-category h3{font-size:21px;line-height:1.1;margin:0;font-weight:800}
+.mo-board-category .mo-panel-head small{color:#c6cfbe;font-size:11px}
+.mo-board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0}
+.mo-adventure-card{min-width:0;overflow:hidden;background:#202920;border:1px solid #495b48;border-radius:17px;display:flex;flex-direction:column;transition:border .15s}
+.mo-adventure-card.chosen{border-color:#d1b479;box-shadow:0 0 0 1px #ad925955}
+.mo-adventure-photo{position:relative;height:132px;display:flex;align-items:flex-end;justify-content:flex-end;background:linear-gradient(145deg,#45523c,#22332a);overflow:hidden;isolation:isolate;padding:11px}
+.mo-adventure-photo:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,#0d150ddf,transparent);z-index:-1}
+.mo-adventure-photo:before{content:"";width:150px;height:150px;border:1px solid #d5c8984f;position:absolute;top:-85px;right:-55px;transform:rotate(25deg);z-index:-1}
+.mo-adventure-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.8) saturate(.78)}
+.mo-adventure-letter{position:absolute;top:10px;left:11px;background:#141914bc;border:1px solid #c1af7c80;border-radius:7px;font-weight:850;padding:4px 8px;color:#efddb4}
+.mo-adventure-place{position:relative;font-size:9px;text-align:right;letter-spacing:1px;color:#fff1d6;text-shadow:0 1px 6px #000}
+.mo-adventure-body{padding:13px;display:flex;flex-direction:column;flex:1}
+.mo-adventure-body h4{font-size:16px;line-height:1.2;letter-spacing:-.4px;margin:0 0 7px}
+.mo-adventure-body p{font-size:12px;color:#cad3c8;margin:0 0 10px;line-height:1.55;flex:1}
+.mo-adventure-facts{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+.mo-adventure-facts span{display:inline-block;color:#dfd4b8;background:#354031;border-radius:7px;padding:4px 6px;font-size:10px}
+.mo-adventure-card .life-btn{width:100%;padding:9px 8px;font-size:11px;min-height:41px}
+.mo-board-selected{background:#283427;border:1px solid #647456;border-radius:15px;padding:15px;margin:12px 0 3px;display:grid;gap:10px}
+.mo-board-selected.empty{color:#b8c7b4;font-size:12px;border-style:dashed}
+.mo-board-selected h4{font-size:17px;margin:0}
+.mo-board-selected small{color:#c6d3bf}
+.mo-board-selected label{font-size:12px;color:#e0dfc9;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mo-board-selected input{min-height:42px;flex:1;min-width:140px;background:#1a251b;color:#f7ede2;border:1px solid #78826d;border-radius:10px;padding:8px}
+@media(max-width:385px){.mo-board-grid{gap:8px}.mo-adventure-photo{height:114px}.mo-adventure-body{padding:10px}.mo-adventure-body h4{font-size:14px}.mo-board-count{display:none}.mo-adventure-facts span{font-size:9px}}
+@media(min-width:660px){.mo-board-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mo-adventure-photo{height:130px}}
