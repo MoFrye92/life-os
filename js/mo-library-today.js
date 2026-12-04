@@ -41,7 +41,7 @@ function book(){
    const picks=state?.challenge?.length?state.challenge:titles.map(t=>seed.find(x=>x.title===t)?.id).filter(Boolean);
    monthBook=all.find(x=>x.id===picks[idx])||null;
   }
-  return {current:active||monthBook,active:!!active,month:monthBook,monthName:monthName()};
+  return {current:month==='2026-12'?(monthBook||active):(active||monthBook),active:month==='2026-12'?((monthBook||active)?.status==='active'):!!active,month:monthBook,monthName:monthName()};
  }catch{return {current:null,active:false,month:null,monthName:monthName()}}
 }
 function booksHtml(){
