@@ -71,6 +71,7 @@ function monthlyMovieId(){
  try{return JSON.parse(localStorage.getItem('moos_movie_months_v1')||'{}')?.[activeMonth()]||''}catch{return ''}
 }
 function selectedMovie(){
+ if(activeMonth()==='2026-12'){const R=window.MORewatch;return R?.selected()||(R?.collection().length?R.pick():null)}
  const pool=movieList(),monthId=monthlyMovieId();let manual='';
  try{manual=localStorage.getItem(MOVIE_KEY)||''}catch{}
  return L.load().library.find(x=>x.type==='movie'&&x.id===monthId)||pool.find(x=>x.id===manual)||null;
@@ -88,9 +89,9 @@ function cover(book){
 }
 function filmHTML(){
  const m=selectedMovie();
- if(!m)return '<div class="mo-home-content"><h3>Choose your monthly movie</h3><p>Pick one film for '+monthLabel()+' from your 50-film collection.</p></div><div class="mo-home-acts"><a class="mo-home-link mo-home-primary" href="./pages/library.html?tab=movies">Choose monthly movie</a></div>';
+ if(!m)return '<div class="mo-home-content"><h3>December rewatch movies</h3><p>Your movie choices come from films already saved as Watched or Safe. Open your original list on this device to add more.</p></div><div class="mo-home-acts"><a class="mo-home-link mo-home-primary" href="./pages/watching.html">My Safe Movies</a></div>';
  return '<div class="mo-home-content"><div class="mo-home-media-row"><div class="mo-home-poster" data-mo-media="movie" data-title="'+esc(m.title)+'" data-wiki="'+esc(m.wiki||'')+'" data-year="'+esc(m.year||'')+'">▶</div><div><h3>'+esc(m.title)+'</h3><p>'+esc(m.genre||'Movie')+(m.year?' · '+esc(m.year):'')+'</p></div></div></div>'+
- '<div class="mo-home-acts">'+(m.status==='completed'?'<span class="mo-home-status">✓ Watched this month</span>':'')+'<button type="button" class="mo-home-primary" data-home-action="pick-movie">Choose another</button><a class="mo-home-link" href="./pages/library.html?tab=movies">Monthly movies</a></div>';
+ '<div class="mo-home-acts">'+(activeMonth()==='2026-12'?'<span class="mo-home-status">Familiar rewatch</span>':m.status==='completed'?'<span class="mo-home-status">✓ Watched this month</span>':'')+'<button type="button" class="mo-home-primary" data-home-action="pick-movie">'+(activeMonth()==='2026-12'?'🎲 Another rewatch':'Choose another')+'</button><a class="mo-home-link" href="./pages/library.html?tab=movies">Monthly movies</a></div>';
 }
 function bookHTML(){
  const {book,active}=bookNow();
@@ -123,7 +124,7 @@ function mount(){
  '<div class="mo-home-media-grid">'+
  '<article class="mo-home-media tv"><span class="mo-home-art-symbol">▣</span><span class="mo-home-category">TV · '+weekdays[new Date().getDay()]+'</span>'+showHTML()+'</article>'+
  '<article class="mo-home-media book"><span class="mo-home-art-symbol">✦</span><span class="mo-home-category">Book of the Month</span>'+bookHTML()+'</article>'+
- '<article class="mo-home-media movie"><span class="mo-home-art-symbol">▶</span><span class="mo-home-category">Movie of the Month</span>'+filmHTML()+'</article>'+
+ '<article class="mo-home-media movie"><span class="mo-home-art-symbol">▶</span><span class="mo-home-category">'+(activeMonth()==='2026-12'?'December · Rewatch Roulette':'Movie of the Month')+'</span>'+filmHTML()+'</article>'+
  '</div><p class="mo-home-note">These use your My Library and Bookshelf records. Nothing is marked watched or finished until you log it.</p>';
  window.MOBookCovers?.enhance(section);window.MOMediaArt?.enhance(section);
 }
@@ -138,6 +139,7 @@ function nextEpisode(id){
  mount();
 }
 function pickAgain(){
+ if(activeMonth()==='2026-12'){window.MORewatch?.pick();mount();return}
  const list=movieList();
  if(!list.length)return;
  const prior=selectedMovie()?.id;
