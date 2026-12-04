@@ -53,11 +53,12 @@ function monthLabel(){
 }
 function bookNow(){
  const {rows,challenge}=bookRows(),active=rows.find(x=>x.status==='active');
- if(active)return {book:active,active:true};
  const key=activeMonth();
+ if(key!=='2026-12'&&active)return {book:active,active:true};
  if(key==='2026-12'){
   let chosen='';try{chosen=localStorage.getItem('moos_bookshelf_december_2026_v1')||''}catch{}
-  return {book:rows.find(x=>x.id===chosen)||null,active:false};
+  const monthly=rows.find(x=>x.id===chosen)||null;
+  return {book:monthly||active||null,active:monthly?.status==='active'||(!monthly&&!!active)};
  }
  const titles=['Why Am I Like This?','The Wedding People','Welcome to AuDHD',"How Y'all Doing?",'Finlay Donovan Is Killing It','Finding Me','Worthy','Black Girls Must Die Exhausted','Think Faster, Talk Smarter','10 Rules for the Perfect Murder','Black AF History','I Will Teach You to Be Rich'];
  const idx=Math.max(0,Number(key.slice(5,7))-1);
