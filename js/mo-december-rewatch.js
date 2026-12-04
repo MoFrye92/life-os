@@ -57,5 +57,37 @@
   const selectedMovie=selected(),rows=collection();
   return {selected:selectedMovie,count:rows.length,rows};
  }
- window.MORewatch={collection,selected,pick,detail,escape:esc};
+ const decemberShows=[
+  {title:'Game of Thrones',rewatch:true},
+  {title:"The Handmaid's Tale",rewatch:true},
+  {title:'Matlock',rewatch:true},
+  {title:'Will Trent',rewatch:false},
+  {title:"It's Always Sunny in Philadelphia",rewatch:false},
+  {title:'Tracker',rewatch:false},
+  {title:'Paradise',rewatch:false}
+ ];
+ const days=[1,2,3,4,5,6,0]; // Monday through Sunday as in the saved choices file
+ function ensureShows(){
+  const L=window.MOLife;if(!L)return;
+  const db=L.load();
+  const found=new Set(db.library.filter(x=>x.type==='show').map(x=>normalize(x.title)));
+  const missing=decemberShows.filter(x=>!found.has(normalize(x.title)));
+  const needsRotation=!Object.values(db.tvRotation||{}).some(Boolean);
+  if(!missing.length&&!needsRotation)return;
+  L.change(state=>{
+   for(const show of missing){
+    state.library.push({id:L.uid(),title:show.title,type:'show',status:'queue',season:1,episode:1,
+     watchedEpisodes:0,newToMe:!show.rewatch,rewatch:show.rewatch});
+   }
+   if(needsRotation){
+    for(let i=0;i<decemberShows.length;i++){
+     const show=state.library.find(x=>x.type==='show'&&normalize(x.title)===normalize(decemberShows[i].title));
+     if(show)state.tvRotation[String(days[i])]=show.id;
+    }
+   }
+  });
+ }
+ ensureShows();
+
+ window.MORewatch={collection,selected,pick,detail,escape:esc,decemberShows,ensureShows};
 })();
