@@ -26,6 +26,7 @@
     const value=e.target.value;
     const map=load();if(value)map[selected]=value;else delete map[selected];
     if(!persist(map))return;
+    window.dispatchEvent(new Event('mo:monthly-change'));
     try{if(selected===actual){if(value)localStorage.setItem('moos_movie_pick_v1',value);else localStorage.removeItem('moos_movie_pick_v1')}}catch{}
     render();
    }
