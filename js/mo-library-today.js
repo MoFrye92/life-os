@@ -6,7 +6,7 @@ const es=L.esc;
 const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const old=document.querySelector('.tail-library-start');if(old)old.remove();
  document.querySelector('.tail-book-shelf')?.remove();
- const starterShows=['Game of Thrones',"The Handmaid's Tale",'Matlock','Will Trent',"It's Always Sunny in Philadelphia",'Tracker','Paradise','The Big Bang Theory','Abbott Elementary','This Is Us'];
+ const starterShows=['Game of Thrones',"The Handmaid's Tale",'Matlock','Will Trent',"It's Always Sunny in Philadelphia",'Tracker','Paradise','The Big Bang Theory','Abbott Elementary','This Is Us','The Rookie','9-1-1'];
  const present=new Set(L.load().library.filter(x=>x.type==='show').map(x=>x.title.toLowerCase()));
  if(starterShows.some(t=>!present.has(t.toLowerCase())))L.change(db=>{for(const title of starterShows){if(present.has(title.toLowerCase()))continue;db.library.push({id:L.uid(),type:'show',title,status:'queue',season:1,episode:1,watchedEpisodes:0,newToMe:false});present.add(title.toLowerCase());}});
  // Use seven named shows as a starting weekly lineup only when no days have been assigned.
