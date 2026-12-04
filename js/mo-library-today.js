@@ -20,13 +20,23 @@ const dock=document.createElement('section');dock.className='mo-today-library';
 const tabs=document.querySelector('.life-tabs');tabs?.before(dock);
 let chosenMovie='';try{chosenMovie=localStorage.getItem('moos_movie_pick_v1')||''}catch(e){}
 function book(){
- try{const b=JSON.parse(localStorage.getItem('moos_bookshelf_v1')||'null');
- const all=[...seed,...(b?.extras||[])].map(x=>({...x,...(b?.overrides?.[x.id]||{})}));
- return all.find(x=>x.status==='active')||null;}catch{return null}
+ try{
+  const state=JSON.parse(localStorage.getItem('moos_bookshelf_v1')||'null');
+  const all=[...seed,...(state?.extras||[])].map(x=>({...x,...(state?.overrides?.[x.id]||{})}));
+  const active=all.find(x=>x.status==='active');
+  const date=new Date(),monthIndex=date.getFullYear()<2027?0:date.getFullYear()>2027?11:date.getMonth();
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const picks=state?.challenge?.length?state.challenge:seed.filter(x=>['Why Am I Like This?','The Wedding People','Welcome to AuDHD',"How Y'all Doing?",'Finlay Donovan Is Killing It','Finding Me','Worthy','Black Girls Must Die Exhausted','Think Faster, Talk Smarter','10 Rules for the Perfect Murder','Black AF History','I Will Teach You to Be Rich'].includes(x.title)).map(x=>x.id);
+  const month=all.find(x=>x.id===picks[monthIndex])||null;
+  return {current:active||month,active:!!active,month,monthName:months[monthIndex]};
+ }catch{return {current:null,active:false,month:null,monthName:'January'}}
 }
 function booksHtml(){
- const x=book();if(!x)return '<div class="mo-today-body"><span class="mo-kicker">CURRENT BOOK</span><h3>Your next chapter</h3><p>Choose one book to read or listen to, at your pace.</p><a href="./bookshelf.html" class="life-btn primary">Open Bookshelf ↗</a></div>';
- return '<div class="mo-today-body"><span class="mo-kicker">CURRENT BOOK</span><div class="mo-today-reading"><div class="books-cover" data-title="'+es(x.title)+'" data-author="'+es(x.author||'')+'">'+es((x.title||'BK').slice(0,2).toUpperCase())+'</div><div><h3>'+es(x.title)+'</h3><p>'+es(x.author||'')+' · '+(Number(x.chapter)||0)+' chapters completed</p><a href="./bookshelf.html" class="life-btn primary">Continue reading ↗</a></div></div></div>';
+ const {current:x,active,monthName}=book();
+ if(!x)return '<div class="mo-today-body"><span class="mo-kicker">YOUR READING YEAR</span><h3>Choose a book</h3><p>Explore your book categories and 2027 picks.</p><a href="./bookshelf.html" class="life-btn primary">Open Bookshelf ↗</a></div>';
+ return '<div class="mo-today-body"><span class="mo-kicker">'+(active?'CURRENT BOOK':monthName.toUpperCase()+' · BOOK OF THE MONTH')+'</span>'+
+ '<div class="mo-today-reading"><div class="books-cover" data-title="'+es(x.title)+'" data-author="'+es(x.author||'')+'">'+es((x.title||'BK').slice(0,2).toUpperCase())+'</div>'+
+ '<div><h3>'+es(x.title)+'</h3><p>'+es(x.author||'')+(active?' · '+(Number(x.chapter)||0)+' chapters completed':' · Suggested 2027 pick')+'</p><a href="./bookshelf.html" class="life-btn primary">'+(active?'Continue book':'See book of the month')+' ↗</a></div></div></div>';
 }
 function moviePool(){return L.load().library.filter(x=>x.type==='movie'&&x.status==='queue'&&(x.newToMe||x.fromCurated))}
 function movieCard(){
