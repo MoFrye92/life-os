@@ -1,0 +1,100 @@
+/* MO OS 2027 screen schedule. Scoped styles; Today routine and other modules unchanged. */
+:root{--mos-gold:#E6A300;--mos-olive:#7D7905;--mos-cream:#F9E9D2;--mos-line:#4b4734}
+.mo-entertainment{color:var(--mos-cream);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mo-entertainment *,.mo-today-entertainment *{box-sizing:border-box}
+.mo-entertainment button,.mo-entertainment select,.mo-entertainment input{font:inherit}
+.mo-entertainment button{cursor:pointer}
+.mo-entertainment button:focus-visible,.mo-entertainment a:focus-visible,.mo-today-entertainment a:focus-visible{outline:2px solid var(--mos-gold);outline-offset:2px}
+.mo-screen-kicker{font-size:10px;font-weight:800;letter-spacing:1.25px;color:var(--mos-gold);margin:0 0 12px}
+.mo-muted{font-size:12px;color:#B5B1A4;line-height:1.55;margin:9px 0 14px}
+.mo-tv-card{display:flex;gap:13px;padding:13px;background:linear-gradient(125deg,#302e18,#191913 70%);border:1px solid #8c832b;border-radius:16px}
+.mo-tv-poster{background:linear-gradient(150deg,#474025,#282925);width:109px;min-width:109px;min-height:157px;border-radius:10px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.mo-tv-poster span{font-size:19px;font-weight:800;letter-spacing:-1px;line-height:1.1;text-align:center;color:var(--mos-gold);opacity:.6}
+.mo-tv-poster img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.mo-tv-copy{flex:1;min-width:0}.mo-tv-copy h3{font-size:21px;line-height:1.1;margin:0 0 8px;letter-spacing:-.6px}
+.mo-tv-copy p{font-size:12px;line-height:1.4;color:#d2d0c8;margin:5px 0}
+.mo-tv-meta{font-size:12px;font-weight:700;margin:8px 0 4px}
+.mo-progress{height:8px;background:#444437;border-radius:99px;overflow:hidden;margin:8px 0}
+.mo-progress span{display:block;height:100%;background:linear-gradient(90deg,#99911e,#E6A300);border-radius:inherit;max-width:100%}
+.mo-tv-copy .mo-tv-sub{font-size:11px;color:#bdbbad}.mo-small-link{display:inline-block;text-decoration:underline;color:var(--mos-gold);font-size:12px;margin-top:6px}
+.mo-tv-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+.mo-tv-buttons button,.mo-tv-manage button{border:1px solid #5c5837;border-radius:10px;background:#24251e;color:var(--mos-cream);padding:10px 11px;min-height:43px;font-size:12px;font-weight:800}
+.mo-tv-buttons .mo-main-button{background:var(--mos-olive);border-color:var(--mos-olive);color:white;flex:1 1 160px;font-size:13px}
+.mo-tv-buttons button:disabled{opacity:.45}
+.mo-tv-manage{background:#1b1b17;border:1px solid #37362e;border-radius:13px;padding:13px;margin:10px 0}
+.mo-tv-manage>label{display:block;font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--mos-gold);margin-bottom:6px}
+.mo-tv-manage select,.mo-tv-manage input{color:var(--mos-cream);background:#282820;border:1px solid #56513c;border-radius:9px;padding:10px;max-width:100%;min-height:43px}
+.mo-tv-manage>#tv-show-select{width:100%;font-size:14px}
+.mo-tv-manage details{margin-top:11px}.mo-tv-manage summary{font-size:12px;color:var(--mos-gold);cursor:pointer;padding:7px 0}
+.mo-tv-fields{display:flex;flex-wrap:wrap;gap:7px;align-items:end;margin:12px 0}
+.mo-tv-fields label{font-size:11px;display:flex;flex-direction:column;gap:5px}
+.mo-tv-fields label select{min-width:82px}
+.mo-tv-manage .mo-count-label{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.mo-tv-manage .mo-count-label input{width:100%}
+.mo-skip-state{padding:10px;background:#333012;border:1px solid #57501c;border-radius:10px;color:#F9E9D2;font-size:12px;margin:10px 0}
+.mo-skip-state button{border:0;background:transparent;text-decoration:underline;color:var(--mos-gold)}
+.mo-second-heading,.mo-movie-heading h3,.mo-movie-subhead h3{font-size:20px;letter-spacing:-.5px;margin:24px 0 8px}
+.mo-day-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.mo-day-chip{display:flex;flex-direction:column;text-align:left;gap:3px;min-width:0;border:1px solid #37362e;border-radius:12px;padding:10px 11px;min-height:82px;background:#20201d;color:var(--mos-cream)}
+.mo-day-chip span{font-size:10px;letter-spacing:1px;color:var(--mos-gold);font-weight:800}
+.mo-day-chip strong{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.mo-day-chip small{font-size:11px;color:#b5b1a4}
+.mo-day-chip.is-today{border:1px solid var(--mos-gold);background:#343018}
+.mo-movie-hero{background:linear-gradient(130deg,#3a3512,#1c1c14);border:1px solid #777021;border-radius:15px;padding:17px;margin:10px 0 19px}
+.mo-movie-hero-row{display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mo-movie-hero-row strong{font-size:28px;line-height:1.1}
+.mo-movie-hero-row strong span{font-size:14px;font-weight:500;color:#bbb6a3}
+.mo-movie-hero-row small{font-size:11px;color:#d3ceb6}
+.mo-movie-hero p{font-size:12px;color:#d5d1be;margin:7px 0 0}
+.mo-movie-heading p{font-size:12px;color:#a9a69f}
+.mo-genre-switch{display:flex;gap:8px;overflow-x:auto;padding:8px 0 13px;scrollbar-width:thin}
+.mo-genre-switch button{white-space:nowrap;border:1px solid #6c6115;color:var(--mos-cream);background:#20201a;border-radius:20px;padding:9px 12px;font-size:12px;min-height:39px}
+.mo-genre-switch button.active{background:var(--mos-olive);color:white;border-color:var(--mos-olive)}
+.mo-movie-subhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mo-movie-subhead h3{margin:8px 0 12px;color:var(--mos-gold)}.mo-movie-subhead span{font-size:11px;color:#b7b3a4}
+.mo-movie-list{display:flex;flex-direction:column;gap:11px}
+.mo-film-card{display:flex;align-items:stretch;gap:11px;border:1px solid #514e3d;background:#1a1a17;border-radius:14px;padding:10px;min-width:0}
+.mo-film-card.mo-current-week{border-color:var(--mos-gold);box-shadow:0 0 0 1px #5d511d}
+.mo-film-poster{width:105px;flex:0 0 105px;min-height:145px;position:relative;overflow:hidden;background:linear-gradient(135deg,#4b3b26,#33301d,#283534);border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:end}
+.mo-film-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mo-film-poster strong,.mo-film-poster .mo-poster-type{position:relative;z-index:1;text-shadow:0 2px 7px #000}
+.mo-film-poster strong{font-size:14px;line-height:1.08;overflow-wrap:anywhere}
+.mo-poster-type{color:#ffdf65;font-size:9px;font-weight:800;margin-bottom:9px;text-transform:uppercase}
+.mo-film-info{min-width:0;flex:1;display:flex;flex-direction:column}
+.mo-film-upper{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px;font-size:10px;letter-spacing:.3px;color:var(--mos-gold)}
+.mo-film-upper b{font-size:9px;background:#504313;color:#fff;padding:3px 6px;border-radius:9px}
+.mo-film-info h3{font-size:17px;line-height:1.12;margin:7px 0 4px}
+.mo-film-details{font-size:11px;color:#bcb8a8;margin:0 0 5px}
+.mo-film-summary{font-size:12px;line-height:1.38;margin:3px 0 8px;flex:1;color:#d7d3c8}
+.mo-film-links{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0}
+.mo-film-links a{font-size:11px;color:var(--mos-gold);text-underline-offset:2px}
+.mo-film-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:7px}
+.mo-film-actions button{font-size:11px;min-height:36px;border-radius:8px;padding:7px 11px;border:1px solid var(--mos-olive);background:var(--mos-olive);color:white}
+.mo-film-actions button.mo-outline{background:transparent;border-color:#675e2d;color:var(--mos-cream)}
+.mo-done-tag{font-size:11px;color:#e2c35b}
+.mo-movie-hint{font-size:11px;color:#aba89d;line-height:1.55;margin:18px 0}
+.mo-movies-enhanced .tail-film-section{display:none!important}
+.mo-tracker-ready #tv-panel > #today-show,.mo-tracker-ready #tv-panel > #rotation,.mo-tracker-ready #tv-panel > #tv-queue{display:none!important}
+.mo-tracker-ready #tv-panel > .tv-starter-note{display:none!important}
+.mo-today-entertainment{margin:20px 0}
+.mo-today-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mo-today-pick{text-decoration:none;color:#F9E9D2;background:#1b1b17;border:1px solid #504a26;border-radius:12px;display:flex;align-items:flex-start;padding:12px;gap:8px;min-width:0}
+.mo-pick-icon{font-size:22px;line-height:1.1;flex:none}
+.mo-today-pick>span:nth-child(2){min-width:0;flex:1}
+.mo-today-pick small{display:block;font-size:9px;letter-spacing:.5px;font-weight:800;color:#E6A300}
+.mo-today-pick strong{font-size:13px;display:block;margin:5px 0;line-height:1.25;overflow-wrap:anywhere}
+.mo-today-pick em{font-style:normal;color:#ACACAC;font-size:11px;line-height:1.3;display:block}
+.mo-today-pick>b{font-size:13px;color:#E6A300}
+.life-nav{padding:5px 5px calc(6px + env(safe-area-inset-bottom));gap:1px}
+.life-nav a{font-size:9px;min-height:40px;padding:4px 1px;gap:2px}
+.life-nav a span:first-child{font-size:15px}
+.v3-bottom-nav{min-height:60px;padding:4px 6px calc(5px + env(safe-area-inset-bottom))}
+.v3-nav-item{font-size:9px;gap:2px;padding:5px 0 3px}
+.v3-nav-item .v3-icon{width:17px;height:17px}
+@media(max-width:430px){.mo-today-picks{grid-template-columns:1fr}.mo-today-pick{align-items:center}.mo-film-poster{width:95px;flex-basis:95px}.mo-film-card{gap:9px}.mo-film-info h3{font-size:15px}.mo-tv-poster{width:96px;min-width:96px;min-height:137px}.mo-tv-copy h3{font-size:18px}}
+@media(min-width:620px){.mo-day-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mo-today-picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.mo-entertainment *{scroll-behavior:auto!important}}
+
+/* The new entertainment interfaces replace duplicate legacy lists only on these tabs. */
+.mo-tracker-ready .tail-library-start{display:none!important}
+.mo-tracker-ready:has(.life-tab[data-tab="tv"][aria-selected="true"]) .life-panel:has(#library-list){display:none!important}
