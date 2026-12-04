@@ -34,6 +34,18 @@ try{
   db.overrides[bookId]={...old,status:'completed',completedDate:'',readBefore2027:true};
  }
  localStorage.setItem(KEY,JSON.stringify(db));
+ const core=window.MOLife;
+ if(core?.change){
+  core.change(legacy=>{
+   if(!Array.isArray(legacy.library))return;
+   for(const title of read){
+    let book=legacy.library.find(x=>x.type==='book'&&String(x.title||'').toLowerCase()===title.toLowerCase());
+    if(!book){book={id:core.uid(),type:'book',title,status:'completed',completedDate:'',progress:100};legacy.library.push(book);}
+    else {book.status='completed';book.completedDate='';book.progress=100;}
+   }
+   if(Array.isArray(legacy.experiences))legacy.experiences=legacy.experiences.filter(x=>!(x.category==='book'&&read.some(t=>String(x.title||'').toLowerCase()===t.toLowerCase())));
+  });
+ }
  localStorage.setItem(MIGRATION,'done');
 }catch(e){/* Never discard a person's existing saved progress if storage is unavailable. */}
 })();
