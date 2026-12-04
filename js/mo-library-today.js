@@ -52,11 +52,21 @@ function showCard(){
  return '<div class="mo-today-body"><span class="mo-kicker">'+names[day].toUpperCase()+' · TONIGHT’S SHOW</span><div class="mo-mini-media"><div class="mo-mini-poster" data-mo-media="show" data-title="'+es(s.title)+'">▣</div><div><h3>'+es(s.title)+'</h3><p>'+(done?'Finished this show. Choose the next series.':'Next: Season '+(Number(s.season)||1)+' · Episode '+(Number(s.episode)||1))+'</p></div></div>'+
  (done?'<button type="button" data-mo-nav="tv" class="life-btn primary">Change rotation ↗</button>':'<button class="life-btn primary" type="button" data-action="episode" data-id="'+es(s.id)+'">✓ Watched · Next Episode</button>')+'</div>';
 }
+function syncPage(){
+ const tab=new URLSearchParams(location.search).get('tab')||'today';
+ dock.hidden=tab!=='today';
+ const read=document.getElementById('mo-read-pick');
+ if(read){
+  const {month,monthName}=book();
+  read.innerHTML=month?'<div class="mo-reading-preview"><div class="books-cover" data-title="'+es(month.title)+'" data-author="'+es(month.author||'')+'">'+es(month.title.slice(0,2))+'</div><div><span class="mo-kicker">'+monthName.toUpperCase()+' 2027 · BOOK OF THE MONTH</span><h3>'+es(month.title)+'</h3><p>'+es(month.author||'')+'</p><a class="life-btn primary" href="./bookshelf.html">Browse books by category ↗</a></div></div>':'';
+  window.MOBookCovers?.enhance(read);
+ }
+}
 function render(){const day=names[new Date().getDay()];
  dock.innerHTML='<div class="mo-today-heading"><span class="mo-kicker">MY LIBRARY · '+day.toUpperCase()+'</span><h2>Something good, already picked.</h2><p>Your show, your book, and a movie if you feel like it. No endless browsing.</p></div>'+
  '<div class="mo-today-feature"><div class="mo-today-card mo-today-show"><div class="mo-card-emblem">▣</div>'+showCard()+'</div>'+
  '<div class="mo-today-card mo-today-book"><div class="mo-card-emblem">✧</div>'+booksHtml()+'</div>'+
- '<div class="mo-today-card mo-today-film"><div class="mo-card-emblem">▶</div>'+movieCard()+'</div></div>';window.MOBookCovers?.enhance(dock);window.MOMediaArt?.enhance(dock);
+ '<div class="mo-today-card mo-today-film"><div class="mo-card-emblem">▶</div>'+movieCard()+'</div></div>';window.MOBookCovers?.enhance(dock);window.MOMediaArt?.enhance(dock);syncPage();
 }
 function changeMovie(action){
  const movie=L.load().library.find(x=>x.id===chosenMovie);
@@ -69,5 +79,7 @@ function changeMovie(action){
 dock.addEventListener('click',e=>{const nav=e.target.closest('[data-mo-nav]');if(nav){document.querySelector('[data-tab="'+nav.dataset.moNav+'"]')?.click();$('today-show')?.scrollIntoView({block:'center',behavior:'smooth'});return}
  const action=e.target.closest('[data-mo-movie]');if(action)changeMovie(action.dataset.moMovie);});
 window.addEventListener('mo:change',()=>setTimeout(render,0));
+document.addEventListener('click',e=>{if(e.target.closest('[data-tab]'))queueMicrotask(syncPage)});
+window.addEventListener('popstate',syncPage);
 render();
 })();
