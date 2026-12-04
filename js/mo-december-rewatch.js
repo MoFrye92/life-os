@@ -98,14 +98,15 @@
  ensureShows();
  function importExplicitWatched(){
   const L=window.MOLife;if(!L)return;
-  const flag='moos_original_watched_import_v1';
-  try{if(localStorage.getItem(flag)==='done')return}catch{}
+  const flag='moos_original_watched_import_v2';
+  const imported=new Set(Array.isArray(json(flag))?json(flag):[]);
   const raw=json(HISTORY)||{},source=new Map(oldCatalog().filter(x=>x.type==='movie').map(x=>[x.id,x]));
   for(const custom of Array.isArray(raw.custom)?raw.custom:[])if(custom.type==='movie')source.set(custom.id,custom);
-  const watched=(Array.isArray(raw.watched)?raw.watched:[]).map(id=>source.get(id)).filter(Boolean);
-  if(!watched.length){try{localStorage.setItem(flag,'done')}catch{}return}
+  const fresh=(Array.isArray(raw.watched)?raw.watched:[])
+   .filter(id=>!imported.has(id)&&source.has(id)).map(id=>({id,m:source.get(id)}));
+  if(!fresh.length)return;
   L.change(db=>{
-   for(const m of watched){
+   for(const {m} of fresh){
     const entry=db.library.find(x=>x.type==='movie'&&normalize(x.title)===normalize(m.title));
     if(entry){
      if(entry.status==='queue'||entry.status==='wishlist'){
@@ -119,7 +120,8 @@
     }
    }
   });
-  try{localStorage.setItem(flag,'done')}catch{}
+  for(const {id} of fresh)imported.add(id);
+  try{localStorage.setItem(flag,JSON.stringify([...imported]))}catch{}
  }
  importExplicitWatched();
 
