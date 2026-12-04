@@ -12,9 +12,9 @@ const saved=c=>L.load().settings.plans?.[key(c.month,c.kind)]==='mo-board-'+c.id
 const record=c=>L.load().experiences.find(x=>x.id==='mo-board-'+c.id);
 function render(){
  const period=data.find(x=>x.month===month),db=L.load();
- board.innerHTML='<div class="mo-december-test"><div><span class="mo-kicker">DECEMBER 2026 · TEST RUN</span><h2>Start with December.</h2><p>Pick one solo date and one weekend adventure as a practice run. These do not count toward your 2027 goals.</p></div><button type="button" class="life-btn gold" data-month="2026-12">December Test ↗</button></div>'+'<div class="mo-board-lead"><div><span class="mo-kicker">YOUR MONTHLY ADVENTURE BOARD</span><h2>Choose something worth doing.</h2><p>One solo date. One weekend adventure. Four real options each. Choose first, schedule when you feel ready.</p></div><span class="mo-board-count">04 × 02</span></div>'+
+ board.innerHTML='<div class="mo-board-lead"><div><span class="mo-kicker">YOUR MONTHLY ADVENTURE BOARD</span><h2>Choose something worth doing.</h2><p>One solo date. One weekend adventure. Four real options each. Choose first, schedule when you feel ready.</p></div><span class="mo-board-count">04 × 02</span></div>'+
  '<div class="mo-board-tabs" role="tablist" aria-label="Adventure months">'+data.map(m=>'<button type="button" data-month="'+m.month+'" aria-selected="'+(m.month===month)+'">'+m.title+'</button>').join('')+'</div>'+
- (month==='2026-12'?'<p class="mo-board-note">Practice month. December experiences will not count toward 2027.</p>':'')+
+ 
  ['solo','weekend'].map(kind=>'<div class="mo-board-category"><div class="mo-panel-head"><h3>'+(kind==='solo'?'Your solo date':'Your weekend adventure')+'</h3><small>Choose one · 4 options</small></div><div class="mo-board-grid">'+period.items.filter(x=>x.kind===kind).map(card).join('')+'</div>'+selection(period.month,kind,db)+'</div>').join('');
  decoratePhotos();
 }
