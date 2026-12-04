@@ -6,29 +6,35 @@
  // Film queue should already be full on first visit; never overwrite existing records.
  function ensureMovies(){
   const db=L.load(),canonical=x=>normalize(x);
-  const existing=new Map(db.library.filter(x=>x.type==='movie').map(x=>[canonical(x.title),x]));
-  const needsUpdate=C.movies.some(m=>{
-   const x=existing.get(canonical(m.title));
-   return !x||!x.fromCurated||x.genre!==m.genre||!x.wiki||!x.year;
-  })||!db.settings.curatedFiftyInstalled;
-  if(!needsUpdate)return;
-  // Repair existing records by title. Do not recreate or reset user watched/history flags.
-  L.change(s=>{
-   const old=new Map(s.library.filter(x=>x.type==='movie').map(x=>[canonical(x.title),x]));
-   for(const m of C.movies){
-    const x=old.get(canonical(m.title));
-    if(x){
-     x.fromCurated=true;
-     x.genre=m.genre; // a canonical genre prevents missing sections, e.g. Black Film.
+  const films=db.library.filter(x=>x.type==='movie');
+  const byTitle=new Map(films.map(x=>[canonical(x.title),x]));
+  // Never repopulate deleted suggestions or replace a user's approved movie selection.
+  // Only reconcile metadata for exact existing matches, once.
+  const NEEDS='movieCatalogMetadataSafeV1';
+  if(!db.settings[NEEDS]){
+   L.change(state=>{
+    for(const m of C.movies){
+     const x=state.library.find(y=>y.type==='movie'&&canonical(y.title)===canonical(m.title));
+     if(!x)continue;
+     if(!x.fromCurated)x.fromCurated=true;
+     if(!x.genre||canonical(x.genre)===canonical(m.genre))x.genre=m.genre;
      if(!x.year)x.year=m.year;
      if(!x.wiki)x.wiki=m.wiki;
-    }else{
-     const entry={id:L.uid(),type:'movie',title:m.title,genre:m.genre,year:m.year,wiki:m.wiki,status:'queue',
-      newToMe:true,fromCurated:true,rating:'',notes:'',completedDate:''};
-     s.library.push(entry);old.set(canonical(m.title),entry);
     }
+    state.settings[NEEDS]=true;
+   });
+  }
+  if(db.settings.curatedFiftyInstalled)return;
+  // Initial setup only. Never re-add suggestions after the user has made edits.
+  L.change(state=>{
+   const existing=new Set(state.library.filter(x=>x.type==='movie').map(x=>canonical(x.title)));
+   for(const m of C.movies){
+    if(existing.has(canonical(m.title)))continue;
+    state.library.push({id:L.uid(),type:'movie',title:m.title,genre:m.genre,year:m.year,wiki:m.wiki,
+     status:'queue',newToMe:true,fromCurated:true,rating:'',notes:'',completedDate:''});
+    existing.add(canonical(m.title));
    }
-   s.settings.curatedFiftyInstalled=true;
+   state.settings.curatedFiftyInstalled=true;
   });
  }
  if(page==='library.html')ensureMovies();
