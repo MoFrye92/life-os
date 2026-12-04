@@ -18,7 +18,7 @@ function render(){
   const state=done.length?'Complete':next.length?'Scheduled':'Open';
   return '<div class="life-month"><span class="mo-eyebrow">'+name+'</span><div class="mo-stat">'+done.length+' <small>/ 1</small></div>'+
    '<small>'+state+' · '+next.length+' scheduled</small>'+(done[0]?'<small>✓ '+L.esc(done[0].title)+'</small>':next[0]?'<small>→ '+L.esc(next[0].title)+'</small>':'')+
-   '<a class="life-btn tiny" href="./adventures.html?board='+date+'">Pick adventure ↗</a></div>';
+   '<a class="life-btn tiny" href="./adventures.html?'+(yr===2027&&i<3?'board=':'month=')+date+'">Pick adventure ↗</a></div>';
  }).join('');
  $('travel-quarters').innerHTML=Array.from({length:4},(_,i)=>{
   const quarter=x=>Math.ceil(Number(String(x.date).slice(5,7))/3)===i+1;
