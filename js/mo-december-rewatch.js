@@ -69,23 +69,31 @@
  const days=[1,2,3,4,5,6,0]; // Monday through Sunday as in the saved choices file
  function ensureShows(){
   const L=window.MOLife;if(!L)return;
-  const db=L.load();
-  const found=new Set(db.library.filter(x=>x.type==='show').map(x=>normalize(x.title)));
+  const db=L.load(),rotation=db.tvRotation||{},entries=Object.entries(rotation);
+  const existing=db.library.filter(x=>x.type==='show');
+  const found=new Set(existing.map(x=>normalize(x.title)));
   const missing=decemberShows.filter(x=>!found.has(normalize(x.title)));
-  const needsRotation=!Object.values(db.tvRotation||{}).some(Boolean);
-  if(!missing.length&&!needsRotation)return;
-  L.change(state=>{
-   for(const show of missing){
-    state.library.push({id:L.uid(),title:show.title,type:'show',status:'queue',season:1,episode:1,
-     watchedEpisodes:0,newToMe:!show.rewatch,rewatch:show.rewatch});
-   }
-   if(needsRotation){
-    for(let i=0;i<decemberShows.length;i++){
-     const show=state.library.find(x=>x.type==='show'&&normalize(x.title)===normalize(decemberShows[i].title));
-     if(show)state.tvRotation[String(days[i])]=show.id;
+  const isOldAuto=!localStorage.getItem('moos_december_tv_order_checked_v1')&&entries.length===7&&
+   decemberShows.every((show,i)=>{
+    const assigned=existing.find(x=>x.id===rotation[String(i)]);
+    return assigned&&normalize(assigned.title)===normalize(show.title);
+   });
+  const empty=!entries.some(([,id])=>!!id);
+  if(missing.length||empty||isOldAuto){
+   L.change(state=>{
+    for(const show of missing){
+     state.library.push({id:L.uid(),title:show.title,type:'show',status:'queue',season:1,episode:1,
+      watchedEpisodes:0,newToMe:!show.rewatch,rewatch:show.rewatch});
     }
-   }
-  });
+    if(empty||isOldAuto){
+     for(let i=0;i<decemberShows.length;i++){
+      const show=state.library.find(x=>x.type==='show'&&normalize(x.title)===normalize(decemberShows[i].title));
+      if(show)state.tvRotation[String(days[i])]=show.id;
+     }
+    }
+   });
+  }
+  try{localStorage.setItem('moos_december_tv_order_checked_v1','done')}catch{}
  }
  ensureShows();
 
