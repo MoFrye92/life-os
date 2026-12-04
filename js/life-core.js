@@ -33,7 +33,7 @@
  function goalCount(db,tag,yr){const matches=completed(db,tag,yr);if(tag==='new-state')return new Set(matches.map(x=>x.state).filter(Boolean)).size;return matches.length;}
  function syncLibrary(item){change(db=>{db.experiences=db.experiences.filter(x=>x.source!=='library'||x.sourceId!==item.id);
    const tag=item.type==='movie'?'movie':item.type==='book'?'book':item.type==='show'?'show':'';
-   if(item.status==='completed'&&tag&&(tag!=='movie'||item.newToMe)){db.experiences.push({id:'lib-'+item.id,source:'library',sourceId:item.id,category:tag,tags:[tag],title:item.title,status:'completed',date:item.completedDate||date(),notes:item.notes||'',rating:item.rating||'',location:'',state:'',country:''});}
+   if(item.status==='completed'&&tag&&(tag==='book'?!item.readBefore2027:!!item.newToMe)){db.experiences.push({id:'lib-'+item.id,source:'library',sourceId:item.id,category:tag,tags:[tag],title:item.title,status:'completed',date:item.completedDate||date(),notes:item.notes||'',rating:item.rating||'',location:'',state:'',country:''});}
  });}
  const opts=(items,selected='')=>items.map(([v,l])=>`<option value="${esc(v)}" ${String(selected)===String(v)?'selected':''}>${esc(l)}</option>`).join('');
  const btn=(txt,action,id='',css='')=>`<button type="button" class="${css}" data-action="${esc(action)}" ${id?`data-id="${esc(id)}"`:''}>${esc(txt)}</button>`;
