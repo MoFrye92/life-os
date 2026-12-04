@@ -60,11 +60,18 @@
  '<div class="film-controls"><label>Category<select id="film-genre"><option value="all">All 10 categories</option>'+[...new Set(C.movies.map(x=>x.genre))].map(x=>'<option value="'+L.esc(x)+'">'+L.esc(x)+'</option>').join('')+'</select></label>'+
  '<label>My shelves<select id="film-shelf-filter"><option value="all">All films</option><option value="queue">Still to watch</option><option value="completed">Watched</option><option value="seen">Seen before</option><option value="favorite">Favorites</option><option value="comfort">Comfort movies</option></select></label>'+
  '<label>Find a movie<input type="search" id="film-search" placeholder="Search titles"></label></div>'+
- '<div class="film-stats" id="film-stats"></div><div id="film-spotlight"></div><div id="film-wall"></div>';
+ '<div class="film-stats" id="film-stats"></div><div id="film-spotlight"></div><div id="film-old-watched"></div><div id="film-wall"></div>';
  host.insertBefore(section,host.firstChild);
  const list=()=>L.load().library.filter(x=>x.type==='movie'&&x.fromCurated);
  const render=()=>{
   const films=list(),genre=$('film-genre').value,shelf=$('film-shelf-filter').value,q=normalize($('film-search').value);
+  const history=window.MORewatch?.collection()||[];
+  const rewatch=$('film-old-watched');
+  if(rewatch){
+   rewatch.innerHTML=history.length?
+    '<details class="mo-safe-film-shelf"><summary>My previously watched & Safe Movies · '+history.length+' titles</summary><p>These are recovered from your original What We Watching? collection and saved Library history. They are not automatically counted as new 2027 discoveries.</p><div class="mo-safe-film-track">'+history.map(x=>'<article class="mo-safe-film-card"><div class="mo-monthly-poster" data-mo-media="movie" data-title="'+L.esc(x.title)+'" data-wiki="'+L.esc(x.wiki||'')+'" data-year="'+L.esc(x.year||'')+'">▶</div><strong>'+L.esc(x.title)+'</strong></article>').join('')+'</div></details>':
+    '<div class="mo-saved-empty">Your original watched movies can be used here automatically when they are saved on this device. <a href="./watching.html">Open My Safe Movies ↗</a></div>';
+  }
   $('film-stats').innerHTML=pill(films.length+' in your collection')+
     pill(films.filter(x=>x.status==='completed').length+' watched')+
     pill(films.filter(x=>x.status==='seen').length+' seen before')+
