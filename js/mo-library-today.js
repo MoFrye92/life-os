@@ -19,31 +19,44 @@ const old=document.querySelector('.tail-library-start');if(old)old.remove();
 const dock=document.createElement('section');dock.className='mo-today-library';
 const tabs=document.querySelector('.life-tabs');tabs?.before(dock);
 let chosenMovie='';try{chosenMovie=localStorage.getItem('moos_movie_pick_v1')||''}catch(e){}
+function activeMonth(){
+ const d=new Date(),year=d.getFullYear(),month=d.getMonth()+1;
+ return year===2026&&month===12?'2026-12':year===2027?'2027-'+String(month).padStart(2,'0'):'2026-12';
+}
+function monthName(){
+ const m=activeMonth();return new Date(Number(m.slice(0,4)),Number(m.slice(5,7))-1,15).toLocaleString('en-US',{month:'long'})+' '+m.slice(0,4);
+}
 function book(){
  try{
   const state=JSON.parse(localStorage.getItem('moos_bookshelf_v1')||'null');
   const all=[...seed,...(state?.extras||[])].map(x=>({...x,...(state?.overrides?.[x.id]||{})}));
   const active=all.find(x=>x.status==='active');
-  const date=new Date(),monthIndex=date.getFullYear()<2027?0:date.getFullYear()>2027?11:date.getMonth();
-  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const monthly=['Why Am I Like This?','The Wedding People','Welcome to AuDHD',"How Y'all Doing?",'Finlay Donovan Is Killing It','Finding Me','Worthy','Black Girls Must Die Exhausted','Think Faster, Talk Smarter','10 Rules for the Perfect Murder','Black AF History','I Will Teach You to Be Rich'];
-  const picks=state?.challenge?.length?state.challenge:monthly.map(t=>seed.find(x=>x.title===t)?.id).filter(Boolean);
-  const month=all.find(x=>x.id===picks[monthIndex])||null;
-  return {current:active||month,active:!!active,month,monthName:months[monthIndex]};
- }catch{return {current:null,active:false,month:null,monthName:'January'}}
+  const month=activeMonth(),idx=Number(month.slice(5,7))-1;
+  let monthBook;
+  if(month==='2026-12'){
+   const id=localStorage.getItem('moos_bookshelf_december_2026_v1')||'';
+   monthBook=all.find(x=>x.id===id)||null;
+  }else{
+   const titles=['Why Am I Like This?','The Wedding People','Welcome to AuDHD',"How Y'all Doing?",'Finlay Donovan Is Killing It','Finding Me','Worthy','Black Girls Must Die Exhausted','Think Faster, Talk Smarter','10 Rules for the Perfect Murder','Black AF History','I Will Teach You to Be Rich'];
+   const picks=state?.challenge?.length?state.challenge:titles.map(t=>seed.find(x=>x.title===t)?.id).filter(Boolean);
+   monthBook=all.find(x=>x.id===picks[idx])||null;
+  }
+  return {current:active||monthBook,active:!!active,month:monthBook,monthName:monthName()};
+ }catch{return {current:null,active:false,month:null,monthName:monthName()}}
 }
 function booksHtml(){
- const {current:x,active,monthName}=book();
- if(!x)return '<div class="mo-today-body"><span class="mo-kicker">YOUR READING YEAR</span><h3>Choose a book</h3><p>Explore your book categories and 2027 picks.</p><a href="./bookshelf.html" class="life-btn primary">Open Bookshelf ↗</a></div>';
- return '<div class="mo-today-body"><span class="mo-kicker">'+(active?'CURRENT BOOK':monthName.toUpperCase()+' · BOOK OF THE MONTH')+'</span>'+
+ const {current:x,active,monthName:label}=book();
+ if(!x)return '<div class="mo-today-body"><span class="mo-kicker">'+label.toUpperCase()+' · BOOK OF THE MONTH</span><h3>Choose your monthly book</h3><p>Your Bookshelf has your owned titles organized by category.</p><a href="./bookshelf.html" class="life-btn primary">Choose a book ↗</a></div>';
+ return '<div class="mo-today-body"><span class="mo-kicker">'+(active?'CURRENT BOOK':label.toUpperCase()+' · BOOK OF THE MONTH')+'</span>'+
  '<div class="mo-today-reading"><div class="books-cover" data-title="'+es(x.title)+'" data-author="'+es(x.author||'')+'">'+es((x.title||'BK').slice(0,2).toUpperCase())+'</div>'+
- '<div><h3>'+es(x.title)+'</h3><p>'+es(x.author||'')+(active?' · '+(Number(x.chapter)||0)+' chapters completed':' · Suggested 2027 pick')+'</p><a href="./bookshelf.html" class="life-btn primary">'+(active?'Continue book':'See book of the month')+' ↗</a></div></div></div>';
+ '<div><h3>'+es(x.title)+'</h3><p>'+es(x.author||'')+(active?' · '+(Number(x.chapter)||0)+' chapters completed':' · Featured this month')+'</p><a href="./bookshelf.html" class="life-btn primary">'+(active?'Continue book':'See monthly book')+' ↗</a></div></div></div>';
 }
 function moviePool(){return L.load().library.filter(x=>x.type==='movie'&&x.status==='queue'&&(x.newToMe||x.fromCurated))}
 function movieCard(){
- const db=L.load(),pick=db.library.find(x=>x.id===chosenMovie&&x.type==='movie'&&x.status==='queue');
- if(!pick)return '<div class="mo-today-body"><span class="mo-kicker">MOVIE PICK</span><h3>Something new tonight?</h3><p>A movie from your unwatched collection, picked without scrolling.</p><button class="life-btn primary" type="button" data-mo-movie="pick">Pick a movie ↗</button></div>';
- return '<div class="mo-today-body"><span class="mo-kicker">YOUR MOVIE PICK</span><div class="mo-mini-media"><div class="mo-mini-poster" data-mo-media="movie" data-title="'+es(pick.title)+'" data-wiki="'+es(pick.wiki||'')+'" data-year="'+es(pick.year||'')+'">▶</div><div><h3>'+es(pick.title)+'</h3><p>'+es(pick.genre||'Film')+'</p></div></div><div class="mo-action-row"><button class="life-btn primary" data-mo-movie="watched" type="button">✓ Watched</button><button class="life-btn" data-mo-movie="seen" type="button">Seen before</button><button class="life-btn" data-mo-movie="pick" type="button">Reroll</button></div></div>';
+ const db=L.load();let monthId='';try{monthId=JSON.parse(localStorage.getItem('moos_movie_months_v1')||'{}')?.[activeMonth()]||''}catch{}
+ const pick=db.library.find(x=>x.id===(monthId||chosenMovie)&&x.type==='movie'&&x.status==='queue');
+ if(!pick)return '<div class="mo-today-body"><span class="mo-kicker">'+monthName().toUpperCase()+' · MOVIE OF THE MONTH</span><h3>Choose a movie</h3><p>Select from the 50-film collection, including Black Film.</p><a class="life-btn primary" href="./library.html?tab=movies">Browse movies ↗</a></div>';
+ return '<div class="mo-today-body"><span class="mo-kicker">'+monthName().toUpperCase()+' · MOVIE OF THE MONTH</span><div class="mo-mini-media"><div class="mo-mini-poster" data-mo-media="movie" data-title="'+es(pick.title)+'" data-wiki="'+es(pick.wiki||'')+'" data-year="'+es(pick.year||'')+'">▶</div><div><h3>'+es(pick.title)+'</h3><p>'+es(pick.genre||'Film')+'</p></div></div><div class="mo-action-row"><button class="life-btn primary" data-mo-movie="watched" type="button">✓ Watched</button><button class="life-btn" data-mo-movie="seen" type="button">Seen before</button><button class="life-btn" data-mo-movie="pick" type="button">Reroll</button></div></div>';
 }
 function showCard(){
  const db=L.load(),day=new Date().getDay(),s=db.library.find(x=>x.id===db.tvRotation?.[String(day)]&&x.type==='show');
@@ -69,7 +82,8 @@ function render(){const day=names[new Date().getDay()];
  '<div class="mo-today-card mo-today-film"><div class="mo-card-emblem">▶</div>'+movieCard()+'</div></div>';window.MOBookCovers?.enhance(dock);window.MOMediaArt?.enhance(dock);syncPage();
 }
 function changeMovie(action){
- const movie=L.load().library.find(x=>x.id===chosenMovie);
+ let id=chosenMovie;try{id=JSON.parse(localStorage.getItem('moos_movie_months_v1')||'{}')?.[activeMonth()]||chosenMovie}catch{}
+ const movie=L.load().library.find(x=>x.id===id);
  if(action==='pick'){const pool=moviePool().filter(x=>x.id!==chosenMovie),list=pool.length?pool:moviePool();
  if(!list.length){chosenMovie='';render();return}chosenMovie=list[Math.floor(Math.random()*list.length)].id;
  try{localStorage.setItem('moos_movie_pick_v1',chosenMovie)}catch(e){}render();return;}
