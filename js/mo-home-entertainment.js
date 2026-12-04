@@ -20,8 +20,7 @@ function primeCatalog(){
  const films=Array.isArray(C?.movies)?C.movies:[];
  const addMovies=films.filter(x=>!existingMovies.has(norm(x.title)));
  const addShows=SHOWS.filter(x=>!existingShows.has(norm(x)));
- if(!addMovies.length&&!addShows.length)return;
- L.change(s=>{
+ if(addMovies.length||addShows.length)L.change(s=>{
   for(const m of addMovies)s.library.push({
    id:L.uid(),type:'movie',title:m.title,year:m.year,genre:m.genre,wiki:m.wiki,
    status:'queue',fromCurated:true,newToMe:true,notes:'',rating:'',completedDate:''
@@ -32,6 +31,11 @@ function primeCatalog(){
   });
   if(films.length)s.settings.curatedFiftyInstalled=true;
  });
+ // Start with the seven shows already selected, without touching user-assigned days.
+ if(!Object.values(L.load().tvRotation||{}).some(Boolean)){
+  const seven=['Game of Thrones',"The Handmaid's Tale",'Matlock','Will Trent',"It's Always Sunny in Philadelphia",'Tracker','Paradise'];
+  L.change(s=>{for(let d=0;d<seven.length;d++){const show=s.library.find(x=>x.type==='show'&&norm(x.title)===norm(seven[d]));if(show)s.tvRotation[String(d)]=show.id;}});
+ }
 }
 function bookRows(){
  let state;try{state=JSON.parse(localStorage.getItem(SHELF_KEY)||'null')}catch{}
