@@ -129,3 +129,29 @@
 .mo-reading-preview .life-btn{margin-top:9px}
 #book-panel .life-muted{font-size:12px}
 @media(max-width:370px){.mo-reading-preview{gap:10px;padding:11px}.mo-reading-preview>.books-cover{min-width:70px;width:70px}}
+
+/* December 2026 + January–December 2027 monthly film picker */
+.mo-monthly-movie{background:linear-gradient(130deg,#334132,#222b24);border:1px solid #738366;border-radius:19px;padding:17px;margin:16px 0 20px}
+.mo-monthly-head h3{margin:5px 0;font-size:clamp(22px,5vw,28px);letter-spacing:-.7px;color:#f2e8d5}
+.mo-monthly-head p{margin:6px 0 12px;color:#ced8c8;font-size:12px;line-height:1.55}
+.mo-monthly-controls{display:grid;grid-template-columns:1fr;gap:9px;margin:10px 0 14px}
+.mo-monthly-controls label{display:block;font-size:11px;color:#e4d4a8;font-weight:700}
+.mo-monthly-controls select{display:block;width:100%;margin-top:5px;min-height:44px;background:#18251d;color:#f1eee2;border:1px solid #788873;border-radius:11px;padding:10px 11px;font-size:13px}
+.mo-monthly-picked{display:flex;align-items:center;gap:13px;margin:13px 0}
+.mo-monthly-poster{display:grid;place-items:center;flex:0 0 91px;width:91px;aspect-ratio:2/3;position:relative;overflow:hidden;background:linear-gradient(130deg,#5d593f,#2c3528);border:1px solid #a99869;border-radius:9px;color:#d8c594;font-size:32px}
+.mo-monthly-poster .mo-media-img{z-index:1}
+.mo-monthly-picked h4{font-size:20px;line-height:1.18;margin:5px 0}
+.mo-monthly-picked p{font-size:12px;color:#c7d3c7;line-height:1.5}
+.mo-monthly-empty{font-size:12px;color:#d1dccf;background:#233026;padding:13px;border:1px dashed #7d8a70;border-radius:10px}
+.mo-monthly-movie>[data-mo-movie-genre]{width:100%;text-align:center;margin-top:6px}
+@media(min-width:640px){.mo-monthly-controls{grid-template-columns:1fr 2fr}}
+
+/* Book feature month switcher incl. December 2026 */
+.books-month-controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 17px}
+.books-month-controls label{flex:1 1 160px;min-width:0}
+.books-month-view-label{display:block;font-size:11px;font-weight:750;letter-spacing:.2px;color:#e2cc9b;line-height:1.35}
+.books-month-controls select{width:100%;font-size:13px;display:block;min-height:42px;border-radius:10px;background:#1c281e;border:1px solid #798c70;color:#f2eadd;padding:9px;margin-top:5px}
+.books-month-placeholder{display:flex;align-items:center;gap:13px;border:1px dashed #a48b56;padding:13px;border-radius:13px}
+.books-month-placeholder .books-cover{width:78px;min-width:78px;font-size:30px}
+.books-month-placeholder h3{font-size:18px;margin:0 0 5px}
+.books-month-placeholder p{font-size:12px;color:#d1ddce;line-height:1.5}
