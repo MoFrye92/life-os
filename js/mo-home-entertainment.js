@@ -43,22 +43,37 @@ function bookRows(){
  const rows=[...B,...(Array.isArray(state?.extras)?state.extras:[])].map(b=>({...b,...(overrides[b.id]||{})}));
  return {rows,challenge:Array.isArray(state?.challenge)&&state.challenge.length?state.challenge:null};
 }
+function activeMonth(){
+ const d=new Date(),year=d.getFullYear(),month=d.getMonth()+1;
+ return year===2026&&month===12?'2026-12':year===2027?'2027-'+String(month).padStart(2,'0'):'2026-12';
+}
+function monthLabel(){
+ const key=activeMonth(),year=key.slice(0,4),m=Number(key.slice(5,7));
+ return new Date(Number(year),m-1,15).toLocaleString('en-US',{month:'long'})+' '+year;
+}
 function bookNow(){
  const {rows,challenge}=bookRows(),active=rows.find(x=>x.status==='active');
  if(active)return {book:active,active:true};
- const order=challenge||rows.filter(x=>x.title==='Why Am I Like This?').map(x=>x.id);
- const next=order.map(id=>rows.find(x=>x.id===id)).find(x=>x&&x.status!=='completed');
- return {book:next||null,active:false};
+ const key=activeMonth();
+ if(key==='2026-12'){
+  let chosen='';try{chosen=localStorage.getItem('moos_bookshelf_december_2026_v1')||''}catch{}
+  return {book:rows.find(x=>x.id===chosen)||null,active:false};
+ }
+ const titles=['Why Am I Like This?','The Wedding People','Welcome to AuDHD',"How Y'all Doing?",'Finlay Donovan Is Killing It','Finding Me','Worthy','Black Girls Must Die Exhausted','Think Faster, Talk Smarter','10 Rules for the Perfect Murder','Black AF History','I Will Teach You to Be Rich'];
+ const idx=Math.max(0,Number(key.slice(5,7))-1);
+ const order=challenge||titles.map(t=>rows.find(x=>x.title===t)?.id).filter(Boolean);
+ return {book:rows.find(x=>x.id===order[idx])||null,active:false};
 }
 function movieList(){
  return L.load().library.filter(x=>x.type==='movie'&&x.status==='queue'&&(x.newToMe||x.fromCurated));
 }
+function monthlyMovieId(){
+ try{return JSON.parse(localStorage.getItem('moos_movie_months_v1')||'{}')?.[activeMonth()]||''}catch{return ''}
+}
 function selectedMovie(){
- const pool=movieList();let id='';
- try{id=localStorage.getItem(MOVIE_KEY)||''}catch{}
- let movie=pool.find(x=>x.id===id)||pool[0];
- if(movie&&movie.id!==id){try{localStorage.setItem(MOVIE_KEY,movie.id)}catch{}}
- return movie||null;
+ const pool=movieList(),monthId=monthlyMovieId();let manual='';
+ try{manual=localStorage.getItem(MOVIE_KEY)||''}catch{}
+ return pool.find(x=>x.id===monthId)||pool.find(x=>x.id===manual)||pool[0]||null;
 }
 function tvNow(){
  const db=L.load(),day=new Date().getDay(),assigned=db.library.find(x=>x.id===db.tvRotation?.[String(day)]&&x.type==='show');
@@ -73,14 +88,14 @@ function cover(book){
 }
 function filmHTML(){
  const m=selectedMovie();
- if(!m)return '<div class="mo-home-content"><h3>Your movie pick</h3><p>Open your 50-film discovery list to choose tonight’s movie.</p></div><div class="mo-home-acts"><a class="mo-home-link mo-home-primary" href="./pages/library.html?tab=movies">Open movies</a></div>';
+ if(!m)return '<div class="mo-home-content"><h3>Choose your monthly movie</h3><p>Pick one film for '+monthLabel()+' from your 50-film collection.</p></div><div class="mo-home-acts"><a class="mo-home-link mo-home-primary" href="./pages/library.html?tab=movies">Choose monthly movie</a></div>';
  return '<div class="mo-home-content"><div class="mo-home-media-row"><div class="mo-home-poster" data-mo-media="movie" data-title="'+esc(m.title)+'" data-wiki="'+esc(m.wiki||'')+'" data-year="'+esc(m.year||'')+'">▶</div><div><h3>'+esc(m.title)+'</h3><p>'+esc(m.genre||'Movie')+(m.year?' · '+esc(m.year):'')+'</p></div></div></div>'+
- '<div class="mo-home-acts"><button type="button" class="mo-home-primary" data-home-action="pick-movie">Another pick</button><a class="mo-home-link" href="./pages/library.html?tab=movies">My movies</a></div>';
+ '<div class="mo-home-acts"><button type="button" class="mo-home-primary" data-home-action="pick-movie">Pick for this month</button><a class="mo-home-link" href="./pages/library.html?tab=movies">Monthly movies</a></div>';
 }
 function bookHTML(){
  const {book,active}=bookNow();
- if(!book)return '<div class="mo-home-content"><h3>Choose your first book</h3><p>Your Bookshelf keeps one active book and all your reading notes together.</p></div><div class="mo-home-acts"><a class="mo-home-link mo-home-primary" href="./pages/bookshelf.html">Open Bookshelf</a></div>';
- return '<div class="mo-home-content"><div class="mo-home-art">'+cover(book)+'<div><h3>'+esc(book.title)+'</h3><p>'+(active?'Currently reading':'Suggested next')+(book.author?' · '+esc(book.author):'')+'</p></div></div></div>'+
+ if(!book)return '<div class="mo-home-content"><h3>Choose your '+monthLabel()+' book</h3><p>One monthly book, one active read at a time.</p></div><div class="mo-home-acts"><a class="mo-home-link mo-home-primary" href="./pages/bookshelf.html">Choose a book</a></div>';
+ return '<div class="mo-home-content"><div class="mo-home-art">'+cover(book)+'<div><h3>'+esc(book.title)+'</h3><p>'+(active?'Currently reading':'Book of the Month')+(book.author?' · '+esc(book.author):'')+'</p></div></div></div>'+
  '<div class="mo-home-acts"><a class="mo-home-link mo-home-primary" href="./pages/bookshelf.html">'+(active?'Continue book':'Choose this book')+'</a></div>';
 }
 function showHTML(){
@@ -95,17 +110,6 @@ function showHTML(){
 }
 function mount(){
  if(!app.querySelector('#my-pages'))return; // Respect the intentionally minimal overwhelmed view.
- let december=$('mo-december-test-home');
- if(!december){
-  december=document.createElement('section');
-  december.id='mo-december-test-home';
-  december.className='mo-december-test';
-  const focus=app.querySelector('.hero');focus?.after(december);
- }
- const plans=L.load().settings.plans||{};
- const count=['solo','weekend'].filter(kind=>Boolean(plans['2026-12-'+kind])).length;
- december.innerHTML='<div><span class="mo-kicker">DECEMBER 2026 · PRACTICE RUN</span><h2>December Test</h2><p>Choose one solo date and one weekend adventure. '+count+' of 2 picked. Practice now, then start your 2027 goals in January.</p></div>'+
- '<a class="life-btn gold" href="./pages/adventures.html?board=2026-12">Open test ↗</a>';
  let section=$('mo-home-entertainment');
  if(!section){
   section=document.createElement('section');section.id='mo-home-entertainment';section.className='mo-home-entertainment';
@@ -115,11 +119,11 @@ function mount(){
   hero.after(section);
  }
  section.innerHTML=
- '<div class="mo-home-head"><div><span class="mo-home-eyebrow">YOUR ENTERTAINMENT · TODAY</span><h2 id="mo-home-media-title">Picked for your downtime.</h2></div><a href="./pages/library.html">Open My Library ↗</a></div>'+
+ '<div class="mo-home-head"><div><span class="mo-home-eyebrow">'+monthLabel().toUpperCase()+' · MY LIBRARY</span><h2 id="mo-home-media-title">Picked for your downtime.</h2></div><a href="./pages/library.html">Open My Library ↗</a></div>'+
  '<div class="mo-home-media-grid">'+
  '<article class="mo-home-media tv"><span class="mo-home-art-symbol">▣</span><span class="mo-home-category">TV · '+weekdays[new Date().getDay()]+'</span>'+showHTML()+'</article>'+
- '<article class="mo-home-media book"><span class="mo-home-art-symbol">✦</span><span class="mo-home-category">My book</span>'+bookHTML()+'</article>'+
- '<article class="mo-home-media movie"><span class="mo-home-art-symbol">▶</span><span class="mo-home-category">Movie pick</span>'+filmHTML()+'</article>'+
+ '<article class="mo-home-media book"><span class="mo-home-art-symbol">✦</span><span class="mo-home-category">Book of the Month</span>'+bookHTML()+'</article>'+
+ '<article class="mo-home-media movie"><span class="mo-home-art-symbol">▶</span><span class="mo-home-category">Movie of the Month</span>'+filmHTML()+'</article>'+
  '</div><p class="mo-home-note">These use your My Library and Bookshelf records. Nothing is marked watched or finished until you log it.</p>';
  window.MOBookCovers?.enhance(section);window.MOMediaArt?.enhance(section);
 }
@@ -140,7 +144,7 @@ function pickAgain(){
  const candidates=list.filter(x=>x.id!==prior);
  const pool=candidates.length?candidates:list;
  const item=pool[Math.floor(Math.random()*pool.length)];
- try{localStorage.setItem(MOVIE_KEY,item.id)}catch{}
+ try{localStorage.setItem(MOVIE_KEY,item.id);const choices=JSON.parse(localStorage.getItem('moos_movie_months_v1')||'{}');choices[activeMonth()]=item.id;localStorage.setItem('moos_movie_months_v1',JSON.stringify(choices))}catch{}
  mount();
 }
 app.addEventListener('click',event=>{
