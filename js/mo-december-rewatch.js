@@ -64,7 +64,7 @@
   {title:'How to Get Away with Murder',rewatch:false},
   {title:'Scandal',rewatch:false},
   {title:'The Hunting Wives',rewatch:false},
-  {title:'The Resident',rewatch:false}
+  {title:'The Residence',rewatch:false}
  ];
  // User-confirmed December lineup, Monday through Sunday, carrying into January.
  // Only the one-time first installation changes weekday assignments; all future edits are respected.
@@ -94,6 +94,24 @@
   }
  }
  ensureShows();
+ function correctSundayShow(){
+  // Fix the earlier MO OS typo for existing devices without altering other weekdays or episode progress.
+  const L=window.MOLife;if(!L)return;
+  const FLAG='moos_residence_sunday_correction_2026_v1';
+  try{if(localStorage.getItem(FLAG)==='done')return}catch{}
+  const db=L.load(),oldId=db.tvRotation?.['0'];
+  const previous=db.library.find(x=>x.id===oldId&&x.type==='show');
+  const shouldCorrect=!oldId||normalize(previous?.title)==='the resident';
+  if(shouldCorrect){
+   L.change(state=>{
+    let next=state.library.find(x=>x.type==='show'&&normalize(x.title)==='the residence');
+    if(!next){next={id:L.uid(),type:'show',title:'The Residence',status:'queue',season:1,episode:1,watchedEpisodes:0,newToMe:false};state.library.push(next)}
+    state.tvRotation['0']=next.id;
+   });
+  }
+  try{localStorage.setItem(FLAG,'done')}catch{}
+ }
+ correctSundayShow();
  function importExplicitWatched(){
   const L=window.MOLife;if(!L)return;
   const flag='moos_original_watched_import_v2';
