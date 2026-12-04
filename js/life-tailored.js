@@ -50,7 +50,7 @@
  function filmWall(){
  const host=$('movie-panel');if(!host)return;
  const section=document.createElement('section');section.className='tail-film-section';
- section.innerHTML='<div class="tail-heading"><div><p class="tail-overline">2027 · YOUR FILM DISCOVERY</p><h3>50 films. Pick a category.</h3><p>Browse posters by genre, keep your favorites and comfort picks, and mark what you have already seen.</p></div><button class="life-btn primary" type="button" id="film-pick">Pick for tonight</button></div>'+
+ section.innerHTML='<div class="tail-heading"><div><p class="tail-overline">YOUR MOVIE LIBRARY · DECEMBER 2026 ONWARD</p><h3>50 films. Pick a category.</h3><p>Browse posters by genre, keep your favorites and comfort picks, and mark what you have already seen.</p></div><button class="life-btn primary" type="button" id="film-pick">Pick for tonight</button></div>'+
  '<div class="film-controls"><label>Category<select id="film-genre"><option value="all">All 10 categories</option>'+[...new Set(C.movies.map(x=>x.genre))].map(x=>'<option value="'+L.esc(x)+'">'+L.esc(x)+'</option>').join('')+'</select></label>'+
  '<label>My shelves<select id="film-shelf-filter"><option value="all">All films</option><option value="queue">Still to watch</option><option value="completed">Watched</option><option value="seen">Seen before</option><option value="favorite">Favorites</option><option value="comfort">Comfort movies</option></select></label>'+
  '<label>Find a movie<input type="search" id="film-search" placeholder="Search titles"></label></div>'+
