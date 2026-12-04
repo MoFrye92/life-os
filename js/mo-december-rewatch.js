@@ -96,6 +96,32 @@
   try{localStorage.setItem('moos_december_tv_order_checked_v1','done')}catch{}
  }
  ensureShows();
+ function importExplicitWatched(){
+  const L=window.MOLife;if(!L)return;
+  const flag='moos_original_watched_import_v1';
+  try{if(localStorage.getItem(flag)==='done')return}catch{}
+  const raw=json(HISTORY)||{},source=new Map(oldCatalog().filter(x=>x.type==='movie').map(x=>[x.id,x]));
+  for(const custom of Array.isArray(raw.custom)?raw.custom:[])if(custom.type==='movie')source.set(custom.id,custom);
+  const watched=(Array.isArray(raw.watched)?raw.watched:[]).map(id=>source.get(id)).filter(Boolean);
+  if(!watched.length){try{localStorage.setItem(flag,'done')}catch{}return}
+  L.change(db=>{
+   for(const m of watched){
+    const entry=db.library.find(x=>x.type==='movie'&&normalize(x.title)===normalize(m.title));
+    if(entry){
+     if(entry.status==='queue'||entry.status==='wishlist'){
+      entry.status='seen';entry.newToMe=false;entry.completedDate='';
+     }
+     if(!entry.wiki&&m.wiki)entry.wiki=m.wiki;
+    }else{
+     db.library.push({id:L.uid(),type:'movie',title:m.title,status:'seen',newToMe:false,
+      genre:(m.tags||[]).includes('Black Stories')?'Black Film':'Previously Watched',year:m.year||'',wiki:m.wiki||'',
+      completedDate:'',notes:'Recovered from my earlier What We Watching? watched list'});
+    }
+   }
+  });
+  try{localStorage.setItem(flag,'done')}catch{}
+ }
+ importExplicitWatched();
 
  window.MORewatch={collection,selected,pick,detail,escape:esc,decemberShows,ensureShows};
 })();
