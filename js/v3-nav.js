@@ -4,10 +4,9 @@
   'use strict';
   const routes = [
     {id:'today', label:'Today', href:'index.html', icon:'home'},
-    {id:'my-life', label:'My Life', href:'my-life.html', icon:'layers'},
-    {id:'discover', label:'Discover', href:'discover.html', icon:'compass'},
-    {id:'vibe', label:'Vibe', href:'vibe.html', icon:'music'},
-    {id:'ceo', label:'CEO Mode', href:'ceo.html', icon:'briefcase'}
+    {id:'world', label:'My World', href:'game.html#world', icon:'layers'},
+    {id:'game', label:'My Game', href:'game.html#game', icon:'compass'},
+    {id:'archive', label:'Archive', href:'game.html#archive', icon:'briefcase'}
   ];
   // Non-interpolated vector paths. No external assets or remote icon services.
   const icons = {
