@@ -53,9 +53,17 @@ function booksHtml(){
 }
 function moviePool(){return L.load().library.filter(x=>x.type==='movie'&&x.status==='queue'&&(x.newToMe||x.fromCurated))}
 function movieCard(){
+ if(activeMonth()==='2026-12'){
+  const R=window.MORewatch,pick=R?.selected()||(R?.collection().length?R.pick():null);
+  if(!pick)return '<div class="mo-today-body"><span class="mo-kicker">DECEMBER 2026 · FAMILIAR MOVIES</span><h3>Your rewatch collection</h3><p>December movies draw only from titles you previously saved as watched or safe, not the new-to-me 50.</p><a class="life-btn primary" href="./watching.html">Open My Safe Movies ↗</a></div>';
+  return '<div class="mo-today-body"><span class="mo-kicker">DECEMBER · REWATCH ROULETTE</span>'+
+   '<div class="mo-mini-media"><div class="mo-mini-poster" data-mo-media="movie" data-title="'+es(pick.title)+'" data-wiki="'+es(pick.wiki||'')+'" data-year="'+es(pick.year||'')+'">▶</div>'+
+   '<div><h3>'+es(pick.title)+'</h3><p>Random familiar movie · '+(R?.collection().length||1)+' saved choices</p></div></div>'+
+   '<div class="mo-action-row"><button class="life-btn primary" data-mo-movie="pick" type="button">🎲 Pick another rewatch</button><a class="life-btn" href="./watching.html">My Safe Movies</a></div></div>';
+ }
  const db=L.load();let monthId='';try{monthId=JSON.parse(localStorage.getItem('moos_movie_months_v1')||'{}')?.[activeMonth()]||''}catch{}
  const pick=db.library.find(x=>x.id===(monthId||chosenMovie)&&x.type==='movie');
- if(!pick)return '<div class="mo-today-body"><span class="mo-kicker">'+monthName().toUpperCase()+' · MOVIE OF THE MONTH</span><h3>Choose a movie</h3><p>Select from the 50-film collection, including Black Film.</p><a class="life-btn primary" href="./library.html?tab=movies">Browse movies ↗</a></div>';
+ if(!pick)return '<div class="mo-today-body"><span class="mo-kicker">'+monthName().toUpperCase()+' · MOVIE OF THE MONTH</span><h3>Choose a movie</h3><p>Select from your 2027 collection, including Black Film.</p><a class="life-btn primary" href="./library.html?tab=movies">Browse movies ↗</a></div>';
  return '<div class="mo-today-body"><span class="mo-kicker">'+monthName().toUpperCase()+' · MOVIE OF THE MONTH</span><div class="mo-mini-media"><div class="mo-mini-poster" data-mo-media="movie" data-title="'+es(pick.title)+'" data-wiki="'+es(pick.wiki||'')+'" data-year="'+es(pick.year||'')+'">▶</div><div><h3>'+es(pick.title)+'</h3><p>'+es(pick.genre||'Film')+'</p></div></div><div class="mo-action-row">'+(pick.status==='queue'?'<button class="life-btn primary" data-mo-movie="watched" type="button">✓ Watched</button><button class="life-btn" data-mo-movie="seen" type="button">Seen before</button>':'<span class="mo-kicker">'+(pick.status==='completed'?'✓ Watched':'Already seen')+'</span>')+'<button class="life-btn" data-mo-movie="pick" type="button">Another film</button></div></div>';
 }
 function showCard(){
@@ -82,6 +90,8 @@ function render(){const day=names[new Date().getDay()];
  '<div class="mo-today-card mo-today-film"><div class="mo-card-emblem">▶</div>'+movieCard()+'</div></div>';window.MOBookCovers?.enhance(dock);window.MOMediaArt?.enhance(dock);syncPage();
 }
 function changeMovie(action){
+ if(activeMonth()==='2026-12'){if(action==='pick'){window.MORewatch?.pick();render()}return}
+
  let id=chosenMovie;try{id=JSON.parse(localStorage.getItem('moos_movie_months_v1')||'{}')?.[activeMonth()]||chosenMovie}catch{}
  const movie=L.load().library.find(x=>x.id===id);
  if(action==='pick'){let prev=chosenMovie;try{prev=JSON.parse(localStorage.getItem('moos_movie_months_v1')||'{}')?.[activeMonth()]||prev}catch{}
@@ -95,6 +105,7 @@ dock.addEventListener('click',e=>{const nav=e.target.closest('[data-mo-nav]');if
  const action=e.target.closest('[data-mo-movie]');if(action)changeMovie(action.dataset.moMovie);});
 window.addEventListener('mo:change',()=>setTimeout(render,0));
 window.addEventListener('mo:monthly-change',render);
+window.addEventListener('mo:december-rewatch',render);
 document.addEventListener('click',e=>{if(e.target.closest('[data-tab]'))queueMicrotask(syncPage)});
 window.addEventListener('popstate',syncPage);
 render();
