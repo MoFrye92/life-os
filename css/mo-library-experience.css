@@ -104,3 +104,19 @@
 .mo-december-test .life-btn{flex:0 0 auto;white-space:nowrap;font-size:11px}
 .mo-december-test .mo-kicker{color:#e0bd83}
 @media(max-width:400px){.mo-december-test{align-items:stretch;flex-direction:column}.mo-december-test .life-btn{align-self:flex-start}}
+
+/* Image layering: allow cover fallback letters underneath lazy-loaded images. */
+.books-cover{position:relative;isolation:isolate}
+.books-cover>img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+.mo-mini-media,.mo-home-media-row{display:flex;align-items:flex-start;gap:10px}
+.mo-mini-media>div:last-child,.mo-home-media-row>div:last-child{min-width:0;flex:1}
+.mo-mini-poster,.mo-home-poster{position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;flex:0 0 64px;width:64px;aspect-ratio:2/3;border-radius:8px;background:linear-gradient(130deg,#596b4d,#293529);border:1px solid #99845e;color:#f2ddaa;font-size:29px}
+.mo-mini-poster .mo-media-img,.mo-home-poster .mo-media-img{z-index:1}
+.mo-today-card .mo-mini-media h3{font-size:18px;line-height:1.16}
+.mo-today-card .mo-mini-media p{font-size:11px}
+.mo-home-poster{flex-basis:57px;width:57px;font-size:24px}
+.mo-home-media-row h3{font-size:15px;line-height:1.17}
+.mo-home-media-row p{font-size:11px}
+.mo-today-show .mo-mini-poster{width:78px;flex-basis:78px}
+.mo-today-film .mo-mini-media,.mo-today-book .mo-today-reading{align-items:flex-start}
+@media(max-width:365px){.mo-mini-poster{width:50px;flex-basis:50px}.mo-home-poster{width:47px;flex-basis:47px}}
