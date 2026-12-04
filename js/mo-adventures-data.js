@@ -1,4 +1,4 @@
-/* MO OS curated adventure board. Costs/transport are planning estimates, not bookings. */
+/* Curated MO OS monthly adventure choices; city images are area context, not specific venue photos. */
 window.MO_ADVENTURE_CHOICES=[
  {
   "month": "2026-12",
@@ -26,7 +26,7 @@ window.MO_ADVENTURE_CHOICES=[
     "cost": "Free–$",
     "transport": "Local",
     "state": "NJ",
-    "wiki": null
+    "wiki": "Camden, New Jersey"
    },
    {
     "id": "2026-12-solo-C",
@@ -50,7 +50,7 @@ window.MO_ADVENTURE_CHOICES=[
     "cost": "Ticket varies",
     "transport": "Local",
     "state": "NJ",
-    "wiki": null
+    "wiki": "Philadelphia"
    },
    {
     "id": "2026-12-weekend-A",
@@ -140,7 +140,7 @@ window.MO_ADVENTURE_CHOICES=[
     "cost": "Free–$",
     "transport": "Local",
     "state": "NJ",
-    "wiki": null
+    "wiki": "Camden, New Jersey"
    },
    {
     "id": "2027-01-solo-D",
@@ -254,7 +254,7 @@ window.MO_ADVENTURE_CHOICES=[
     "cost": "Ticketed",
     "transport": "Local",
     "state": "NJ",
-    "wiki": null
+    "wiki": "Haddon Township, New Jersey"
    },
    {
     "id": "2027-02-weekend-A",
@@ -344,7 +344,7 @@ window.MO_ADVENTURE_CHOICES=[
     "cost": "Free–$$",
     "transport": "Local",
     "state": "NJ",
-    "wiki": null
+    "wiki": "Camden, New Jersey"
    },
    {
     "id": "2027-03-solo-D",
