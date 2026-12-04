@@ -187,3 +187,15 @@ body[data-mo-page=travel] .mo-page-hero{background:linear-gradient(135deg,#2e414
 .v3-page .v3-list-link{border-color:#495847;background:#1d261f}
 .v3-page .v3-list-link:hover{border-color:#9caa81}
 .v3-page .v3-arrow{color:#ddc995}
+
+/* Avoid duplicate editorial introductions on redesigned pages. */
+body[data-mo-page="library"] .life-shell>.life-hero,
+body[data-mo-page="studio"] .life-shell>.life-hero,
+body[data-mo-page="maintenance"] .life-shell>.life-hero,
+body[data-mo-page="adventures"] .life-shell>.life-hero,
+body[data-mo-page="studio"] .tail-studio-start,
+body[data-mo-page="maintenance"] .tail-maintenance-start{display:none!important}
+.mo-today-reading{display:flex;align-items:flex-start;gap:11px}
+.mo-today-reading .books-cover{width:63px;min-width:63px}
+.mo-today-reading h3{font-size:18px}
+.mo-today-reading .life-btn{font-size:11px;padding:8px;min-height:40px}
