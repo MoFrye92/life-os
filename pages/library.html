@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../css/lifestyle.css?v=3.1.0">
 <link rel="stylesheet" href="../css/mo-crest.css?v=4.0.0">
 <link rel="stylesheet" href="../css/bookshelf.css?v=1.0.0">
-<script src="../js/life-core.js?v=3.0.0-six" defer></script>
+<script src="../js/life-core.js?v=4.0.0" defer></script>
 <script src="../js/life-curated.js?v=3.1.0" defer></script>
 <script src="../js/life-private-import.js?v=3.1.0" defer></script>
 <script src="../js/life-tailored.js?v=3.1.0" defer></script>
@@ -27,7 +27,7 @@
 <dialog class="life-modal" id="library-dialog"><button class="life-btn tiny modal-close" id="l-cancel">Close ✕</button><h2>Save to My Library</h2><form id="library-form" class="life-form"><input type="hidden" id="l-id" name="id"><div class="life-field wide"><label for="l-title">Title</label><input id="l-title" name="title" required maxlength="180"></div>
 <div class="life-field"><label for="l-type">Type</label><select id="l-type" name="type"></select></div><div class="life-field"><label for="l-status">Shelf</label><select id="l-status" name="status"></select></div>
 <div class="life-field"><label for="l-genre">Movie category (optional)</label><select name="genre" id="l-genre"></select></div><div class="life-field"><label for="l-rating">Rating (optional)</label><select id="l-rating" name="rating"><option value="">Not rated</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
-<label class="life-checkbox wide"><input type="checkbox" id="l-new-to-me"> New to me (for movie discovery goal)</label>
+<label class="life-checkbox wide"><input type="checkbox" id="l-new-to-me"> New to me (for movie / TV discovery goals)</label>
 <div class="life-field"><label for="l-progress">Reading progress (%, optional)</label><input type="number" min="0" max="100" name="progress" id="l-progress"></div><div class="life-field"><label for="l-artist">Artist / author (optional)</label><input id="l-artist" name="artist" maxlength="150"></div><div class="life-field"><label for="l-season">Season (TV)</label><input type="number" id="l-season" name="season" min="1"></div><div class="life-field"><label for="l-episode">Next episode (TV)</label><input type="number" id="l-episode" name="episode" min="1"></div>
 <div class="life-field"><label for="l-seasonLength">Episodes this season (optional)</label><input type="number" id="l-seasonLength" name="seasonLength" min="0" placeholder="For season rollover"></div><div class="life-field"><label for="l-watchedEpisodes">Episodes watched (TV)</label><input type="number" id="l-watchedEpisodes" name="watchedEpisodes" min="0"></div><div class="life-field"><label for="l-totalEpisodes">Total episodes (optional)</label><input type="number" id="l-totalEpisodes" name="totalEpisodes" min="0"></div>
 <div class="life-field"><label for="l-completedDate">Completion date</label><input type="date" id="l-completedDate" name="completedDate"></div><div class="life-field wide"><label for="l-url">Audible / streaming / Apple Music / game link</label><input id="l-url" name="url" type="url" placeholder="https://..."></div>
