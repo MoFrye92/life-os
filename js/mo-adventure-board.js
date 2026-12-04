@@ -47,9 +47,9 @@ function complete(c){const old=record(c);if(!old)return;if(c.month>L.date().slic
  L.upsert('experiences',{...old,status:'completed',date});render();}
 function exportCalendar(c){const x=record(c);if(!x?.date)return;const date=x.date.replace(/-/g,'');const tomorrow=new Date(x.date+'T12:00:00');tomorrow.setDate(tomorrow.getDate()+1);
  const end=[tomorrow.getFullYear(),String(tomorrow.getMonth()+1).padStart(2,'0'),String(tomorrow.getDate()).padStart(2,'0')].join('');
- const sanitize=s=>String(s||'').replace(/[\\n\\r;]/g,' ').replace(/,/g,'\\\\,');
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MO OS//Adventure//EN','BEGIN:VEVENT','UID:'+x.id+'@mo-os','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\\.\\d{3}/,''),'DTSTART;VALUE=DATE:'+date,'DTEND;VALUE=DATE:'+end,'SUMMARY:'+sanitize(x.title),'DESCRIPTION:'+sanitize(c.description),'END:VEVENT','END:VCALENDAR'];
- const blob=new Blob([lines.join('\\r\\n')],{type:'text/calendar'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mo-os-adventure.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const sanitize=s=>String(s||'').replace(/[\n\r;]/g,' ').replace(/,/g,'\\,');
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MO OS//Adventure//EN','BEGIN:VEVENT','UID:'+x.id+'@mo-os','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART;VALUE=DATE:'+date,'DTEND;VALUE=DATE:'+end,'SUMMARY:'+sanitize(x.title),'DESCRIPTION:'+sanitize(c.description),'END:VEVENT','END:VCALENDAR'];
+ const blob=new Blob([lines.join('\r\n')],{type:'text/calendar'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mo-os-adventure.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function message(t){let a=document.getElementById('notice');if(a){a.textContent=t;a.hidden=false;}else window.alert(t)}
 board.addEventListener('click',e=>{
