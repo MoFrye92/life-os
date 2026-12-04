@@ -32,6 +32,7 @@
    }
   });
   section.addEventListener('click',e=>{
+   if(e.target.closest('[data-mo-rewatch]')){window.MORewatch?.pick();render();return}
    const btn=e.target.closest('[data-mo-movie-genre]');if(!btn)return;
    document.getElementById('film-genre').value=btn.dataset.moMovieGenre;
    document.getElementById('film-shelf-filter').value='all';
@@ -41,9 +42,24 @@
   });
   render();
  }
+ function renderDecember(section){
+  const R=window.MORewatch,history=R?.detail(),shown=history?.selected||(history?.count?R.pick():null);
+  const count=history?.count||0;
+  section.innerHTML='<div class="mo-monthly-head"><div><span class="mo-kicker">DECEMBER 2026 · REWATCH ROTATION</span><h3>Movies you already know and love.</h3>'+
+  '<p>December is for random picks from your previously watched and Safe Movies collections. Your 2027 new-to-me films stay separate.</p></div></div>'+
+  '<div class="mo-monthly-controls"><label>Month<select id="mo-movie-month">'+months.map(m=>'<option value="'+m.id+'" '+(m.id===selected?'selected':'')+'>'+m.name+'</option>').join('')+'</select></label></div>'+
+  (shown?'<div class="mo-monthly-picked"><div class="mo-monthly-poster" data-mo-media="movie" data-title="'+esc(shown.title)+'" data-wiki="'+esc(shown.wiki||'')+'" data-year="'+esc(shown.year||'')+'">▶</div>'+
+   '<div><span class="mo-kicker">YOUR DECEMBER REWATCH</span><h4>'+esc(shown.title)+'</h4><p>Random from '+count+' saved already-watched or safe movies</p></div></div>'+
+   '<div class="mo-action-row"><button type="button" class="life-btn gold" data-mo-rewatch="reroll">🎲 Another familiar movie</button><a class="life-btn" href="./watching.html">My Safe Movies ↗</a></div>':
+   '<p class="mo-monthly-empty">No previously watched movies are saved in this browser yet. Open your original What We Watching? collection on this device and mark the ones you already know. MO OS will use those, not the 2027 discovery list.</p>'+
+   '<a class="life-btn primary" href="./watching.html">Open my saved movie collection ↗</a>')+
+   '<p class="life-hint">From your original What We Watching? Watched and Safe Movies shelves, plus previously completed or seen titles in My Library. No watch history is changed by this random picker.</p>';
+  window.MOMediaArt?.enhance(section);
+ }
  function render(){
   const section=document.getElementById('mo-monthly-movies');if(!section)return;
   const saved=load();const db=L.load();
+  if(selected==='2026-12'){renderDecember(section);return;}
   const all=db.library.filter(x=>x.type==='movie'&&x.fromCurated);
   const chosen=all.find(x=>x.id===saved[selected])||null;
   section.innerHTML='<div class="mo-monthly-head"><div><span class="mo-kicker">MOVIE OF THE MONTH</span><h3>A movie to look forward to.</h3><p>Pick a film for each month, starting December 2026. You can watch as many other movies as you want.</p></div></div>'+
@@ -56,4 +72,5 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  window.addEventListener('mo:change',()=>{if(document.getElementById('mo-monthly-movies'))render()});
+ window.addEventListener('mo:december-rewatch',()=>{if(document.getElementById('mo-monthly-movies')&&selected==='2026-12')render()});
 })();
