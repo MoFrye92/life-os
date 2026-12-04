@@ -139,3 +139,51 @@ body[data-mo-page=travel] .mo-page-hero{background:linear-gradient(135deg,#2e414
 .mo-travel-cycle{margin:14px 0;padding:18px;border-radius:16px;background:linear-gradient(145deg,#2a3c3c,#1c2623);border:1px solid #59706b}
 .mo-travel-cycle .mo-stat{margin-top:8px}
 .mo-travel-cycle .mo-stat small{font-size:14px;line-height:1.4}
+
+/* The Studio */
+.mo-studio-front .mo-page-hero{margin-top:12px}
+.mo-studio-shortcut{display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:#f2ede3;cursor:pointer;min-height:145px}
+.mo-studio-shortcut span{font-size:29px;color:#e0c68f;line-height:1.2;margin-bottom:10px}
+.mo-studio-shortcut strong{font-size:15px}
+.mo-studio-shortcut:focus-visible{border-color:#e0c68f}
+#mo-studio-workbench,#mo-studio-vault{scroll-margin-top:15px}
+.mo-work-row{border-top:1px solid #54614d;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:13px 0;flex-wrap:wrap}
+.mo-work-row:first-child{border-top:0}
+.mo-work-row>div:first-child{flex:1 1 230px}
+.mo-work-row strong{font-size:15px}
+.mo-work-row small{display:block;color:#b5c5b5;font-size:11px;margin-top:4px}
+.mo-work-row p{color:#cfd7ca;font-size:12px;line-height:1.5;margin:8px 0 0}
+.mo-work-row b{color:#d6c08a}
+.mo-work-row .mo-action-row{margin:0;align-items:flex-start}
+.mo-idea-form{display:flex;gap:8px;margin:13px 0}
+.mo-idea-form input{flex:1;min-width:0;background:#172019;border:1px solid #697561;border-radius:10px;padding:12px;color:#f2ede3}
+.mo-extra-tools{padding:12px;border-radius:13px;background:#212a22;border:1px solid #586251;margin:14px 0}
+.mo-extra-tools summary,.mo-care-legacy summary{cursor:pointer;font-size:12px;color:#dfd6b6;font-weight:800;padding:6px}
+.mo-extra-tools .life-grid{margin:12px 0}
+.mo-care-legacy{margin:18px 0;border:1px solid #4f604d;border-radius:12px;padding:10px 13px;background:#202a22}
+
+/* Maintenance */
+.mo-maintenance-dashboard{margin-bottom:24px}
+.mo-maintenance-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mo-maintenance-stats .mo-card{padding:12px 9px}
+.mo-maintenance-stats .mo-stat{font-size:29px}
+.mo-maintenance-stats .mo-card small{font-size:10px}
+.mo-care-categories{display:flex;gap:7px;overflow:auto;padding:4px 0 14px}
+.mo-care-categories button{background:#283128;color:#d3dccc;border:1px solid #566551;border-radius:25px;padding:9px 12px;font-size:11px;min-height:42px;white-space:nowrap}
+.mo-care-categories button[aria-pressed=true]{background:#ded4b7;color:#21261f;border-color:#ded4b7;font-weight:800}
+.mo-care-row{padding:17px 15px;background:#202a23;border:1px solid #4b5e4a;border-radius:14px;margin:9px 0}
+.mo-care-row h3{font-size:17px;margin:5px 0}
+.mo-care-row p,.mo-care-row small{font-size:12px;color:#cbd4c9;line-height:1.6;margin:4px 0}
+.mo-care-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.mo-care-actions .life-btn{font-size:11px;padding:7px 10px}
+.mo-care-row .mo-eyebrow{color:#dac389}
+#mo-care-suggestions{margin-bottom:4px}
+@media(max-width:400px){.mo-studio-shortcut{min-height:120px}.mo-studio-shortcut span{margin-bottom:5px}.mo-care-actions .life-btn{flex:1 1 37%}}
+/* Keep hub pages visually related to the lifestyle pages */
+.v3-page{background:#111311;color:#f2ede3}
+.v3-page .v3-feature{background:linear-gradient(132deg,#394733,#232b23)!important;border:1px solid #657559!important;box-shadow:0 18px 35px #0508063a}
+.v3-page .v3-button.primary{background:#f2ede3;color:#161e17}
+.v3-page .v3-eyebrow,.v3-page .v3-section-eyebrow{color:#d8bf8b}
+.v3-page .v3-list-link{border-color:#495847;background:#1d261f}
+.v3-page .v3-list-link:hover{border-color:#9caa81}
+.v3-page .v3-arrow{color:#ddc995}
