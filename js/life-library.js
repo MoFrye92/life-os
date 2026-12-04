@@ -50,4 +50,5 @@
  $('album-week').onchange=e=>{L.change(db=>db.settings.albumWeek=e.target.value);render();};
  $('random-title').onclick=()=>{const arr=all().filter(x=>x.type===typeOf[tab]&&x.status!=='completed');if(!arr.length){L.feedback('Add a title to your list first.');return;}const item=arr[Math.floor(Math.random()*arr.length)];L.feedback('Your pick: '+item.title);};
  $('apple-music').href='https://music.apple.com/us/search';$('set-mood').href='./music.html';$('old-watching').href='./watching.html';
+ window.addEventListener('mo:change',()=>render());
  render();})();
