@@ -1,0 +1,76 @@
+/* MO OS | Crest Edition — shared visual system, 2026-12
+   Family palette: Onyx #171717 / Olive #777C58 / Stone #AFAFAF / Bone #F2EDE3 / Brass #AD9259
+   Design values: REBEL • INSPIRE • CREATE • EVOLVE
+   All interactions remain plain HTML/CSS/vanilla JS and work with GitHub Pages. */
+:root{--bg:#111311;--panel:#20251f;--olive:#777c58;--cream:#f2ede3;--gold:#ad9259;--gray:#b6b8ae;--line:#40483e;--onyx:#171717;--bone:#f2ede3;--brass:#ad9259;--stone:#afafaf;--crest-moss:#303a2e;--crest-shadow:0 18px 45px #080d0890;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:#111311;color:var(--bone)}
+.life-shell{width:min(100%,760px);padding:20px 18px 132px}
+.life-top{padding:3px 0 17px;border-bottom:1px solid #525d4a77}
+.wordmark,.v3-wordmark{font-family:Montserrat,Arial,sans-serif;font-weight:900;letter-spacing:-1.7px}
+.wordmark span,.v3-wordmark span,.life-title em{color:var(--brass)}
+.life-top .back{color:#d1bf95;font-size:11px;letter-spacing:1px}
+.life-eyebrow,.v3-eyebrow,.life-section,.tail-overline{color:#c9b47d;letter-spacing:2px}
+.life-title{font:700 clamp(38px,9vw,58px)/1.03 Montserrat,Arial,sans-serif;letter-spacing:-2.8px;margin-top:4px}
+.life-lead{max-width:550px;font-size:15px;color:#d1d4c9;line-height:1.65}
+.life-hero{border:1px solid #727b5b66;background:radial-gradient(circle at 100% 0%,#69734b52,transparent 48%),linear-gradient(120deg,#303b30,#1a211c);padding:27px 23px;border-radius:24px;box-shadow:var(--crest-shadow);position:relative;overflow:hidden}
+.life-hero:after{content:"";width:148px;height:148px;position:absolute;right:-75px;bottom:-85px;border:1px solid #d4c49b40;border-radius:50%;pointer-events:none}
+.life-hero small{color:#d0c092}
+.life-hero h2{font-size:clamp(26px,7vw,38px);font-weight:760;letter-spacing:-1.1px}
+.life-hero p{color:#e4e8dd;line-height:1.65;max-width:530px}
+.life-panel,.life-card,.books-main{background:linear-gradient(145deg,#242b24,#1a1e1b);border:1px solid #4d584a;border-radius:19px;box-shadow:0 8px 28px #090e0a35}
+.life-panel{padding:18px;margin:15px 0}
+.life-panel h2{font-family:Montserrat,Arial,sans-serif;font-weight:750;color:#f2ede3}
+.life-card{padding:16px;transition:transform .14s ease,border-color .14s ease}
+.life-card:hover{border-color:#8b956f;transform:translateY(-1px)}
+.life-card .big{color:#e1c58d}
+.life-panel .life-muted,.life-card small,.life-foot,.life-hint,.life-small,.life-row small{color:#bdc5b9}
+.life-btn,.life-tab,.books-tabs button{border-radius:12px;transition:background .15s ease,border .15s ease;min-height:44px}
+.life-btn{background:#30382f;color:#f2ede3;border:1px solid #64705e}
+.life-btn.primary{background:#f2ede3;border-color:#f2ede3;color:#152016}
+.life-btn.gold{background:#ad9259;border-color:#ad9259;color:#161812}
+.life-btn:hover,.life-tab:hover{border-color:#c1ad7c}
+.life-btn:active{transform:translateY(1px)}
+.life-tab{background:#283028;border-color:#445342;color:#cdd5c9}
+.life-tab[aria-selected=true],.life-tab.active{background:#606d4e;border-color:#94a47b;color:#fff}
+.life-pill,.tail-pill{background:#384334;color:#f1dfb4}
+.life-progress{background:#4a5445}.life-progress>span{background:linear-gradient(90deg,#9ba681,#cbb078)}
+.life-modal{background:#20271f;border:1px solid #8a967b}
+.life-field input,.life-field select,.life-field textarea,.life-panel input,.life-panel select,.books-filters input,.books-filters select{background:#1d241e;color:#f3f0e6;border-color:#687660}
+.life-nav{background:#141c17f7;border-color:#536149;backdrop-filter:blur(18px)}
+.life-nav a.active{background:#47543d;color:#fff}
+.life-nav a.active span:first-child{color:#dac38b}
+body :focus-visible{outline:2px solid #e8cf97;outline-offset:3px}
+.mo-brandline{margin:20px 0 14px;display:flex;align-items:center;gap:10px;color:#c6d0bb;font-size:10px;font-weight:750;letter-spacing:2px;text-transform:uppercase}
+.mo-brandline:before{content:"";display:block;width:11px;height:11px;background:var(--brass);transform:rotate(45deg);border:1px solid #f2ede333}
+.mo-brandline span{color:#c9b57c}
+.mo-module-nav{display:flex;gap:8px;overflow-x:auto;padding:2px 0 15px;margin:3px 0 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#66725c transparent}
+.mo-module-nav a{flex:0 0 auto;scroll-snap-align:start;min-height:40px;display:flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;color:#d6dcd0;border:1px solid #4f584b;background:#212820;border-radius:100px;font-size:11px;letter-spacing:.1px;font-weight:750;padding:10px 12px}
+.mo-module-nav a[aria-current=page]{color:#171b16;background:#e1d3b5;border-color:#e1d3b5}
+.mo-pledge{margin:35px auto 0;text-align:center;display:flex;justify-content:center;gap:8px;align-items:center;color:#aeb9a8;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;flex-wrap:wrap}
+.mo-pledge b{color:#cbb27a;font-weight:650}
+.mo-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mo-kicker{display:block;color:#d6bd88;font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;margin:0 0 9px}
+.mo-page-hero{border-radius:23px;padding:22px;margin:15px 0;background:linear-gradient(135deg,#31402f,#1d241f);border:1px solid #657659}
+.mo-page-hero h2{font-size:clamp(25px,7vw,38px);margin:5px 0;line-height:1.08}
+.mo-page-hero p{font-size:13px;color:#ccd5c8;line-height:1.6}
+.mo-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.mo-card{border-radius:17px;padding:16px;border:1px solid #576350;background:#222b23;min-width:0}
+.mo-card strong{display:block;font-size:15px;line-height:1.3}
+.mo-card small{display:block;color:#c1c9b9;line-height:1.5;margin-top:6px}
+.mo-stat{font-size:clamp(25px,8vw,38px);font-weight:800;line-height:1.1;color:#e8d4a6}
+.mo-action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.mo-action-row .life-btn{flex:1 1 auto}
+.mo-faded{color:#b3bdb0}
+.mo-hidden{display:none!important}
+.mo-eyebrow{text-transform:uppercase;letter-spacing:1.3px;font-size:10px;font-weight:800;color:#dbc391}
+.mo-soft-divider{border:0;border-top:1px solid #66725b5c;margin:18px 0}
+body[data-mo-page=studio] .mo-page-hero{background:linear-gradient(135deg,#39423c,#1b2721)}
+body[data-mo-page=library] .mo-page-hero{background:linear-gradient(135deg,#474032,#26251f)}
+body[data-mo-page=maintenance] .mo-page-hero{background:linear-gradient(135deg,#303a2d,#202720)}
+body[data-mo-page=adventures] .mo-page-hero{background:linear-gradient(135deg,#374537,#212a24)}
+body[data-mo-page=chapter] .mo-page-hero{background:linear-gradient(135deg,#443f2d,#23271f)}
+body[data-mo-page=travel] .mo-page-hero{background:linear-gradient(135deg,#2e4141,#1e2826)}
+@media(min-width:620px){.life-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mo-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mo-module-nav{overflow-x:visible;flex-wrap:wrap}.life-calendar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:375px){.life-shell{padding:15px 12px 125px}.life-title{font-size:38px}.life-hero{padding:20px}.mo-card{padding:12px}.mo-module-nav a{font-size:10px;padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.life-card,.life-btn{transition:none!important}}
