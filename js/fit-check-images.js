@@ -17,7 +17,7 @@ window.MO_FIT_CHECK_IMAGES = {
   "casual-cold-01": "https://gomez.hu/upload/product/129/16-11-202109583.jpg",
   "casual-cold-02": "https://i.pinimg.com/originals/83/4e/24/834e242debfbd69a0120c314c6543247.jpg",
   "casual-cold-03": "https://cms.brnstc.de/product_images/680x930_retina/cpro/media/images/product/25/9/100299964816000_1_1758864367221.jpg",
-  "casual-cold-04": "https://shop.mango.com/assets/rcs/pics/static/T1/fotos/outfit/S/17061248_99-99999999_01.jpg?imdensity=1&imwidth=2048&ts=1760000691284",
+  "casual-cold-04": "https://www.mytheresa.com/image/1094/1238/100/13/P00830471_b1.jpg",
   "casual-cold-05": "https://megapx-assets.dcard.tw/images/e901ba1a-4a3b-4ff6-9980-92fa59ec7bee/640.jpeg",
   "work-hot-01": "https://images.hugoboss.com/is/image/boss/hbna50553813_001_300?align=1%2C1&fit=crop%2C1&wid=1376",
   "work-hot-02": "https://www.wessi.com/cdn/shop/files/polo-yaka-orme-kisa-kollu-erkek-gomlek--456e.jpg?v=1723638521&width=540",
