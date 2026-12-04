@@ -70,7 +70,7 @@ function cover(book){
 function filmHTML(){
  const m=selectedMovie();
  if(!m)return '<div class="mo-home-content"><h3>Your movie pick</h3><p>Open your 50-film discovery list to choose tonight’s movie.</p></div><div class="mo-home-acts"><a class="mo-home-link mo-home-primary" href="./pages/library.html?tab=movies">Open movies</a></div>';
- return '<div class="mo-home-content"><h3>'+esc(m.title)+'</h3><p>'+esc(m.genre||'Movie')+(m.year?' · '+esc(m.year):'')+'</p></div>'+
+ return '<div class="mo-home-content"><div class="mo-home-media-row"><div class="mo-home-poster" data-mo-media="movie" data-title="'+esc(m.title)+'" data-wiki="'+esc(m.wiki||'')+'" data-year="'+esc(m.year||'')+'">▶</div><div><h3>'+esc(m.title)+'</h3><p>'+esc(m.genre||'Movie')+(m.year?' · '+esc(m.year):'')+'</p></div></div></div>'+
  '<div class="mo-home-acts"><button type="button" class="mo-home-primary" data-home-action="pick-movie">Another pick</button><a class="mo-home-link" href="./pages/library.html?tab=movies">My movies</a></div>';
 }
 function bookHTML(){
@@ -86,11 +86,22 @@ function showHTML(){
  '<div class="mo-home-acts"><a class="mo-home-link mo-home-primary" href="./pages/library.html?tab=tv">Set today’s show</a></div>';
  if(assigned.status==='completed')return '<div class="mo-home-content"><h3>'+esc(assigned.title)+'</h3><p>Series marked finished. Choose the next one for '+weekdays[day]+'.</p></div><div class="mo-home-acts"><a class="mo-home-link mo-home-primary" href="./pages/library.html?tab=tv">Change show</a></div>';
  const season=Math.max(1,Number(assigned.season)||1),episode=Math.max(1,Number(assigned.episode)||1);
- return '<div class="mo-home-content"><h3>'+esc(assigned.title)+'</h3><p>Next: Season '+season+' · Episode '+episode+'</p></div>'+
+ return '<div class="mo-home-content"><div class="mo-home-media-row"><div class="mo-home-poster" data-mo-media="show" data-title="'+esc(assigned.title)+'">▣</div><div><h3>'+esc(assigned.title)+'</h3><p>Next: Season '+season+' · Episode '+episode+'</p></div></div></div>'+
  '<div class="mo-home-acts"><button type="button" class="mo-home-primary" data-home-action="next-episode" data-show="'+esc(assigned.id)+'">✓ Next episode</button><a class="mo-home-link" href="./pages/library.html?tab=tv">TV rotation</a></div>';
 }
 function mount(){
  if(!app.querySelector('#my-pages'))return; // Respect the intentionally minimal overwhelmed view.
+ let december=$('mo-december-test-home');
+ if(!december){
+  december=document.createElement('section');
+  december.id='mo-december-test-home';
+  december.className='mo-december-test';
+  const focus=app.querySelector('.hero');focus?.after(december);
+ }
+ const plans=L.load().settings.plans||{};
+ const count=['solo','weekend'].filter(kind=>Boolean(plans['2026-12-'+kind])).length;
+ december.innerHTML='<div><span class="mo-kicker">DECEMBER 2026 · PRACTICE RUN</span><h2>December Test</h2><p>Choose one solo date and one weekend adventure. '+count+' of 2 picked. Practice now, then start your 2027 goals in January.</p></div>'+
+ '<a class="life-btn gold" href="./pages/adventures.html?board=2026-12">Open test ↗</a>';
  let section=$('mo-home-entertainment');
  if(!section){
   section=document.createElement('section');section.id='mo-home-entertainment';section.className='mo-home-entertainment';
@@ -106,7 +117,7 @@ function mount(){
  '<article class="mo-home-media book"><span class="mo-home-art-symbol">✦</span><span class="mo-home-category">My book</span>'+bookHTML()+'</article>'+
  '<article class="mo-home-media movie"><span class="mo-home-art-symbol">▶</span><span class="mo-home-category">Movie pick</span>'+filmHTML()+'</article>'+
  '</div><p class="mo-home-note">These use your My Library and Bookshelf records. Nothing is marked watched or finished until you log it.</p>';
- window.MOBookCovers?.enhance(section);
+ window.MOBookCovers?.enhance(section);window.MOMediaArt?.enhance(section);
 }
 function nextEpisode(id){
  const show=L.load().library.find(x=>x.id===id&&x.type==='show');
