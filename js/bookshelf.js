@@ -3,7 +3,7 @@ const KEY='moos_bookshelf_v1', $=id=>document.getElementById(id),L=window.MOLife
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
-const suggestions=['Why Am I Like This?','The Wedding People','Welcome to AuDHD',"How Y'all Doing?",'Finlay Donovan Is Killing It','Born a Crime','Worthy','Black Girls Must Die Exhausted','Think Faster, Talk Smarter','A Simple Favor','Black AF History','I Will Teach You to Be Rich'];
+const suggestions=['Why Am I Like This?','The Wedding People','Welcome to AuDHD',"How Y'all Doing?",'Finlay Donovan Is Killing It','Finding Me','Worthy','Black Girls Must Die Exhausted','Think Faster, Talk Smarter','10 Rules for the Perfect Murder','Black AF History','I Will Teach You to Be Rich'];
 function load(){try{let v=JSON.parse(localStorage.getItem(KEY));return v&&typeof v==='object'?{overrides:v.overrides||{},extras:Array.isArray(v.extras)?v.extras:[],challenge:Array.isArray(v.challenge)?v.challenge:initialChallenge()}:initial();}catch(e){return initial();}}
 function initialChallenge(){return suggestions.map(t=>seed.find(x=>norm(t)===norm(x.title))?.id).filter(Boolean)}
 function initial(){return {overrides:{},extras:[],challenge:initialChallenge()}}
