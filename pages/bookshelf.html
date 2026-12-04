@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0d0d"><title>Between the Pages | MO OS</title>
+<link rel="stylesheet" href="../css/lifestyle.css?v=3.1.0"><link rel="stylesheet" href="../css/bookshelf.css?v=1.0.0">
+<script src="../js/life-core.js?v=3.0.0-six" defer></script><script src="../js/books-data.js?v=1.0.1" defer></script><script src="../js/bookshelf.js?v=1.0.0" defer></script>
+</head><body><main class="life-shell bookshelf">
+<header class="life-top"><a href="../index.html" class="wordmark">MO OS<span>.</span></a><a class="back" href="./library.html?tab=reading">← MY LIBRARY</a></header>
+<p class="life-eyebrow">MO OS / MY LIBRARY / BOOKS</p><h1 class="life-title">Between the pages<em>.</em></h1><p class="life-lead">One book at a time. Every story has a place.</p>
+<section class="books-feature">
+<div class="books-feature-top"><span class="books-eyebrow">YOUR CURRENT CHAPTER</span><span id="book-goal-count" class="books-count">0 / 12 · 2027</span></div>
+<div id="book-active"></div>
+</section>
+<div class="books-stats" id="books-stats"></div>
+<div class="books-tabs" role="tablist" aria-label="Bookshelf views">
+<button type="button" data-view="all" aria-selected="true">My books</button><button type="button" data-view="series">Series</button><button type="button" data-view="missing">To get</button><button type="button" data-view="challenge">2027 picks</button><button type="button" data-view="finished">Finished</button></div>
+<section class="life-panel books-main">
+<div class="books-toolbar"><div><h2 id="books-heading">My books</h2><p id="books-subtitle" class="life-muted"></p></div><button id="new-book" class="life-btn primary" type="button">+ Add</button></div>
+<div class="books-filters"><label class="books-search"><span class="visually-hidden">Search books</span><input type="search" id="book-search" placeholder="Search titles, authors, series…" autocomplete="off"></label><select id="book-genre" aria-label="Filter category"><option value="">All categories</option></select><select id="book-status-filter" aria-label="Filter status"><option value="">All statuses</option><option value="queue">Want to read</option><option value="active">Reading</option><option value="completed">Finished</option><option value="paused">Paused</option></select></div>
+<p class="life-hint">“In Audible” means visible in your screenshots, not necessarily unread. “To get” is a suggested missing series title. Update each book as you go.</p>
+<div id="books-result" aria-live="polite"></div>
+</section>
+<div class="books-utility"><button class="life-btn" type="button" id="books-export">Export my tracker</button><label class="life-btn" for="books-import">Import backup<input id="books-import" type="file" accept="application/json" hidden></label></div>
+<p id="books-message" class="life-message" role="status" hidden></p><p class="life-foot">Made for your 2027 discovery year. Your reading progress stays on this device unless you export it.</p>
+</main>
+<dialog class="life-modal book-dialog" id="book-dialog"><button class="life-btn tiny modal-close" id="book-close" type="button">Close ✕</button><h2 id="book-dialog-title">Book details</h2><form id="book-form" class="life-form">
+<input type="hidden" id="edit-id">
+<div class="life-field wide"><label for="edit-title">Title</label><input id="edit-title" maxlength="180" required></div>
+<div class="life-field wide"><label for="edit-author">Author</label><input id="edit-author" maxlength="150"></div>
+<div class="life-field"><label for="edit-genre">Category</label><select id="edit-genre"></select></div>
+<div class="life-field"><label for="edit-status">Reading status</label><select id="edit-status"><option value="queue">Want to read</option><option value="active">Currently reading</option><option value="paused">Paused</option><option value="completed">Finished</option></select></div>
+<div class="life-field"><label for="edit-series">Series (optional)</label><input id="edit-series" maxlength="150"></div>
+<div class="life-field"><label for="edit-number">Series order (optional)</label><input id="edit-number" type="number" min="0" step="1"></div>
+<label class="life-checkbox wide"><input id="edit-owned" type="checkbox"> I have this title (Audible, print or ebook)</label>
+<label class="life-checkbox wide"><input id="edit-challenge" type="checkbox"> Include in 2027 reading picks</label>
+<div class="life-field"><label for="edit-chapter">Chapters completed</label><input id="edit-chapter" type="number" min="0" step="1"></div>
+<div class="life-field"><label for="edit-total">Total chapters (optional)</label><input id="edit-total" type="number" min="0" step="1"></div>
+<div class="life-field wide"><label for="edit-notes">My notes · one area per book</label><textarea id="edit-notes" rows="5" maxlength="5000" placeholder="Your thoughts, highlights, a quote, or what you want to remember."></textarea></div>
+<div class="life-field wide"><label for="edit-url">Audible or reading link (optional)</label><input id="edit-url" type="url" placeholder="https://..."></div>
+<div class="life-field wide"><label for="edit-cover">Cover photo URL (optional)</label><input id="edit-cover" type="url" placeholder="https://..."></div>
+<button class="life-btn primary" type="submit">Save book</button></form>
+</dialog>
+<nav class="life-nav" aria-label="Primary navigation"><a href="../index.html">⌂<span>Today</span></a><a href="../my-life.html">◇<span>My Life</span></a><a href="../discover.html">◎<span>Discover</span></a><a class="active" href="../vibe.html">♫<span>Vibe</span></a><a href="../ceo.html">▣<span>CEO</span></a></nav>
+</body></html>
