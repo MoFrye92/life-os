@@ -18,7 +18,7 @@ Values: **REBEL · INSPIRE · CREATE · EVOLVE**. Motto: **Built Different. Toge
 | Adventures | `pages/adventures.html` | December 2026 onward monthly adventure choices |
 | 1-3-3 Lifestyle | `pages/133-lifestyle.html` | 1 weekend/month, 3 out-of-state/quarter, 3 international/2027–2029 |
 | The Studio | `pages/studio.html` | Creative Roulette, Workbench, Idea Vault |
-| My Library | `pages/library.html` | Today-first TV by weekday, movie and book by month (beginning December 2026) |
+| My Library | `pages/library.html` | Today-first seven-show TV rotation, December 2026 familiar-film roulette, new-film picks for 2027 and monthly books |
 | Bookshelf | `pages/bookshelf.html` | Owned books, December 2026 book selection, 2027 twelve-book plan and one active book |
 | Maintenance | `pages/maintenance.html` | Optional recurring self-care, last done and gentle upcoming reminders |
 
@@ -32,7 +32,8 @@ Values: **REBEL · INSPIRE · CREATE · EVOLVE**. Motto: **Built Different. Toge
 - `js/mo-travel-progress.js` derives scheduled and completed travel counts from shared experience records.
 - `js/mo-studio-workbench.js` stores quick ideas and reuses the shared Studio projects.
 - `js/mo-library-today.js` displays the weekday TV lineup and this month's movie and book.
-- `js/mo-monthly-movies.js` stores featured movies by month from December 2026 through December 2027 and includes the original Black Film category.
+- `js/mo-december-rewatch.js` reads Watched and Safe Movies from the older What We Watching? localStorage; it does not invent watched titles. It restores seven selected shows on empty week rotation and imports explicitly watched movie status safely.
+- `js/mo-monthly-movies.js` uses only that previous-watches pool for December 2026, then monthly new-film selections for January–December 2027. User-selected films and previously watched statuses are never overwritten by automatic recommendation re-seeding.
 - `js/mo-maintenance-dashboard.js` adds the approved four-area care tracker.
 - `js/books-data.js` includes a curated initial collection and unowned series continuations.
 
@@ -51,7 +52,7 @@ Place images are looked up from accurately named Wikipedia pages and omitted whe
 1. Open `pages/adventures.html` on iPhone. Choose one solo and one weekend experience. Save a date, then see it under 1-3-3.
 2. In 1-3-3, confirm scheduled and completed counts are separate and international shows 2027–2029.
 3. In Studio, add an idea, promote it to a project, record a next step and resume it.
-4. In Library, check the Black Film category (five curated titles), assign a show to a weekday, and tap Next Episode. Pick December 2026's monthly movie. In Bookshelf, choose December's book without affecting the 2027 plan.
+4. In Library, check the seven December shows and the December rewatch roulette. Random picks must come only from previously watched or Safe Movies, not from 2027 discovery. Verify older Watched entries appear as Seen Before without altering 2027 goal counts. In Bookshelf, choose December's book without affecting the 2027 plan.
 5. In Maintenance, add a recurring grooming item, mark done, and see its next date.
 6. Check mobile navigation, focus states, readability and saved progress after refresh.
 
