@@ -40,12 +40,14 @@
  if(page==='library.html')ensureMovies();
  const movieCount=()=>L.load().library.filter(x=>x.type==='movie'&&x.fromCurated);
  const pill=(t)=>'<span class="tail-pill">'+L.esc(t)+'</span>';
+ const savedGenres=[...new Set(C.movies.map(x=>x.genre))];
+ const filmGenre=x=>savedGenres.find(g=>normalize(g)===normalize(x.genre||''))||x.genre||'Other';
  const wallColors=['#43402c','#362d21','#223d3b','#543829','#383048','#464023','#283b3a','#422c30','#394331','#4c372c'];
  const colorFor=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return wallColors[h%wallColors.length]};
  function movieCard(item){
  const title=L.esc(item.title),completed=item.status==='completed',seen=item.status==='seen',favorite=!!item.favorite,comfort=!!item.comfort;
  return '<article class="film-tile" data-film="'+L.esc(item.id)+'"><div class="film-art" data-mo-media="movie" data-title="'+title+'" data-wiki="'+L.esc(item.wiki||'')+'" data-year="'+L.esc(item.year||'')+'" style="--art:'+colorFor(item.title)+'">'+
- '<span class="film-year">'+L.esc(item.year||'')+'</span><div class="film-title">'+title+'</div><small>'+L.esc(item.genre||'FILM')+'</small>'+
+ '<span class="film-year">'+L.esc(item.year||'')+'</span><div class="film-title">'+title+'</div><small>'+L.esc(filmGenre(item))+'</small>'+
  (completed?'<span class="film-done">WATCHED ✓</span>':seen?'<span class="film-done">SEEN BEFORE</span>':'')+'</div>'+
  '<div class="film-info"><strong>'+title+'</strong><div class="film-actions">'+
  (!completed&&!seen?'<button data-film-action="watched" data-id="'+L.esc(item.id)+'">✓ Watched</button><button data-film-action="seen" data-id="'+L.esc(item.id)+'">Seen before</button>':'<button data-film-action="undo" data-id="'+L.esc(item.id)+'">Back to queue</button>')+
@@ -56,13 +58,13 @@
  function filmWall(){
  const host=$('movie-panel');if(!host)return;
  const section=document.createElement('section');section.className='tail-film-section';
- section.innerHTML='<div class="tail-heading"><div><p class="tail-overline">YOUR MOVIE LIBRARY · DECEMBER 2026 ONWARD</p><h3>50 films. Pick a category.</h3><p>Browse posters by genre, keep your favorites and comfort picks, and mark what you have already seen.</p></div><button class="life-btn primary" type="button" id="film-pick">Pick for tonight</button></div>'+
+ section.innerHTML='<div class="tail-heading"><div><p class="tail-overline">YOUR MOVIE LIBRARY · DECEMBER 2026 ONWARD</p><h3>Your movies, by category.</h3><p>Browse posters by genre, keep your favorites and comfort picks, and mark what you have already seen.</p></div><button class="life-btn primary" type="button" id="film-pick">Pick for tonight</button></div>'+
  '<div class="film-controls"><label>Category<select id="film-genre"><option value="all">All 10 categories</option>'+[...new Set(C.movies.map(x=>x.genre))].map(x=>'<option value="'+L.esc(x)+'">'+L.esc(x)+'</option>').join('')+'</select></label>'+
  '<label>My shelves<select id="film-shelf-filter"><option value="all">All films</option><option value="queue">Still to watch</option><option value="completed">Watched</option><option value="seen">Seen before</option><option value="favorite">Favorites</option><option value="comfort">Comfort movies</option></select></label>'+
  '<label>Find a movie<input type="search" id="film-search" placeholder="Search titles"></label></div>'+
  '<div class="film-stats" id="film-stats"></div><div id="film-spotlight"></div><div id="film-old-watched"></div><div id="film-wall"></div>';
  host.insertBefore(section,host.firstChild);
- const list=()=>L.load().library.filter(x=>x.type==='movie'&&x.fromCurated);
+ const list=()=>L.load().library.filter(x=>x.type==='movie');
  const render=()=>{
   const films=list(),genre=$('film-genre').value,shelf=$('film-shelf-filter').value,q=normalize($('film-search').value);
   const history=window.MORewatch?.collection()||[];
@@ -76,11 +78,11 @@
     pill(films.filter(x=>x.status==='completed').length+' watched')+
     pill(films.filter(x=>x.status==='seen').length+' seen before')+
     pill(films.filter(x=>x.status==='queue').length+' to explore');
-  const rows=films.filter(x=>(genre==='all'||x.genre===genre)&&normalize(x.title).includes(q)&&
+  const rows=films.filter(x=>(genre==='all'||filmGenre(x)===genre)&&normalize(x.title).includes(q)&&
    (shelf==='all'||(shelf==='favorite'?x.favorite:shelf==='comfort'?x.comfort:x.status===shelf)));
-  const groups=genre==='all'&&shelf==='all'&&!q?[...new Set(C.movies.map(x=>x.genre))]:[];
+  const groups=genre==='all'&&shelf==='all'&&!q?[...new Set([...savedGenres,...films.map(filmGenre)])]:[];
   $('film-wall').innerHTML=rows.length?
-   (groups.length?groups.map(g=>'<section class="mo-film-category"><div class="mo-panel-head"><h4>'+L.esc(g)+'</h4><small>'+rows.filter(x=>x.genre===g).length+' films</small></div><div class="film-wall">'+rows.filter(x=>x.genre===g).map(movieCard).join('')+'</div></section>').join(''):'<div class="film-wall">'+rows.map(movieCard).join('')+'</div>'):
+   (groups.length?groups.map(g=>'<section class="mo-film-category"><div class="mo-panel-head"><h4>'+L.esc(g)+'</h4><small>'+rows.filter(x=>filmGenre(x)===g).length+' films</small></div><div class="film-wall">'+rows.filter(x=>x.genre===g).map(movieCard).join('')+'</div></section>').join(''):'<div class="film-wall">'+rows.map(movieCard).join('')+'</div>'):
     L.noData('No movies match. Clear a filter to see your collection.');
   window.MOMediaArt?.enhance(host);
  };
