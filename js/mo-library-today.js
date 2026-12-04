@@ -54,7 +54,7 @@ function booksHtml(){
 function moviePool(){return L.load().library.filter(x=>x.type==='movie'&&x.status==='queue'&&(x.newToMe||x.fromCurated))}
 function movieCard(){
  const db=L.load();let monthId='';try{monthId=JSON.parse(localStorage.getItem('moos_movie_months_v1')||'{}')?.[activeMonth()]||''}catch{}
- const pick=db.library.find(x=>x.id===(monthId||chosenMovie)&&x.type==='movie'&&x.status==='queue');
+ const pick=db.library.find(x=>x.id===(monthId||chosenMovie)&&x.type==='movie');
  if(!pick)return '<div class="mo-today-body"><span class="mo-kicker">'+monthName().toUpperCase()+' · MOVIE OF THE MONTH</span><h3>Choose a movie</h3><p>Select from the 50-film collection, including Black Film.</p><a class="life-btn primary" href="./library.html?tab=movies">Browse movies ↗</a></div>';
  return '<div class="mo-today-body"><span class="mo-kicker">'+monthName().toUpperCase()+' · MOVIE OF THE MONTH</span><div class="mo-mini-media"><div class="mo-mini-poster" data-mo-media="movie" data-title="'+es(pick.title)+'" data-wiki="'+es(pick.wiki||'')+'" data-year="'+es(pick.year||'')+'">▶</div><div><h3>'+es(pick.title)+'</h3><p>'+es(pick.genre||'Film')+'</p></div></div><div class="mo-action-row"><button class="life-btn primary" data-mo-movie="watched" type="button">✓ Watched</button><button class="life-btn" data-mo-movie="seen" type="button">Seen before</button><button class="life-btn" data-mo-movie="pick" type="button">Reroll</button></div></div>';
 }
@@ -84,7 +84,8 @@ function render(){const day=names[new Date().getDay()];
 function changeMovie(action){
  let id=chosenMovie;try{id=JSON.parse(localStorage.getItem('moos_movie_months_v1')||'{}')?.[activeMonth()]||chosenMovie}catch{}
  const movie=L.load().library.find(x=>x.id===id);
- if(action==='pick'){const pool=moviePool().filter(x=>x.id!==chosenMovie),list=pool.length?pool:moviePool();
+ if(action==='pick'){let prev=chosenMovie;try{prev=JSON.parse(localStorage.getItem('moos_movie_months_v1')||'{}')?.[activeMonth()]||prev}catch{}
+ const pool=moviePool().filter(x=>x.id!==prev),list=pool.length?pool:moviePool();
  if(!list.length){chosenMovie='';render();return}chosenMovie=list[Math.floor(Math.random()*list.length)].id;
  try{localStorage.setItem('moos_movie_pick_v1',chosenMovie)}catch(e){}render();return;}
  if(!movie)return;
