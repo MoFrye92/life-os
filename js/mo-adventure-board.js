@@ -30,7 +30,7 @@ function selection(month,kind,db){
  const x=record(c)||{},status=x.status==='completed'?'Completed':x.status==='planned'&&x.date?'Scheduled':'Chosen';
  return '<div class="mo-board-selected"><div><span class="mo-kicker">'+status.toUpperCase()+'</span><h4>'+esc(c.name)+'</h4><small>'+(x.date?'Date: '+esc(x.date):'No date needed yet')+'</small></div>'+
  '<label>Adventure date <input type="date" data-date="'+esc(c.id)+'" value="'+esc(x.date||'')+'"></label>'+
- '<div class="mo-action-row"><button type="button" class="life-btn" data-schedule="'+esc(c.id)+'">Save date</button><button type="button" class="life-btn gold" data-complete="'+esc(c.id)+'" '+(x.status==='completed'?'disabled':'')+'>✓ Mark complete</button><button type="button" class="life-btn" data-clear="'+esc(c.id)+'">Change pick</button></div></div>';
+ '<div class="mo-action-row"><button type="button" class="life-btn" data-schedule="'+esc(c.id)+'">Save date</button>'+(x.date?'<button type="button" class="life-btn" data-calendar="'+esc(c.id)+'">Calendar file ↗</button>':'')+'<button type="button" class="life-btn gold" data-complete="'+esc(c.id)+'" '+(x.status==='completed'?'disabled':'')+'>✓ Mark complete</button><button type="button" class="life-btn" data-clear="'+esc(c.id)+'">Change pick</button></div></div>';
 }
 function choose(c){
  const id='mo-board-'+c.id,old=record(c);
@@ -45,11 +45,18 @@ function schedule(c){const date=dateField(c.id);if(!date){message('Select a date
 function complete(c){const old=record(c);if(!old)return;if(c.month>L.date().slice(0,7)&&!dateField(c.id)&&!old.date){message('This is a future-month adventure. Save a date when you go, then mark it complete.');return}let date=dateField(c.id)||old.date||L.date();
  if(date>L.date()){message('Completion dates cannot be in the future. Save it as scheduled instead.');return}
  L.upsert('experiences',{...old,status:'completed',date});render();}
+function exportCalendar(c){const x=record(c);if(!x?.date)return;const date=x.date.replace(/-/g,'');const tomorrow=new Date(x.date+'T12:00:00');tomorrow.setDate(tomorrow.getDate()+1);
+ const end=[tomorrow.getFullYear(),String(tomorrow.getMonth()+1).padStart(2,'0'),String(tomorrow.getDate()).padStart(2,'0')].join('');
+ const sanitize=s=>String(s||'').replace(/[\\n\\r;]/g,' ').replace(/,/g,'\\\\,');
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MO OS//Adventure//EN','BEGIN:VEVENT','UID:'+x.id+'@mo-os','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\\.\\d{3}/,''),'DTSTART;VALUE=DATE:'+date,'DTEND;VALUE=DATE:'+end,'SUMMARY:'+sanitize(x.title),'DESCRIPTION:'+sanitize(c.description),'END:VEVENT','END:VCALENDAR'];
+ const blob=new Blob([lines.join('\\r\\n')],{type:'text/calendar'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mo-os-adventure.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function message(t){let a=document.getElementById('notice');if(a){a.textContent=t;a.hidden=false;}else window.alert(t)}
 board.addEventListener('click',e=>{
  const m=e.target.closest('[data-month]');if(m){month=m.dataset.month;render();return}
  const chosen=e.target.closest('[data-choose]');if(chosen){choose(lookup[chosen.dataset.choose]);return}
  const scheduleBtn=e.target.closest('[data-schedule]');if(scheduleBtn){schedule(lookup[scheduleBtn.dataset.schedule]);return}
+ const calendar=e.target.closest('[data-calendar]');if(calendar){exportCalendar(lookup[calendar.dataset.calendar]);return}
  const done=e.target.closest('[data-complete]');if(done){complete(lookup[done.dataset.complete]);return}
  const clear=e.target.closest('[data-clear]');if(clear){const c=lookup[clear.dataset.clear];L.change(db=>{delete db.settings.plans[key(c.month,c.kind)];});render();}
 });
