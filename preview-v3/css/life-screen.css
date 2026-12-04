@@ -98,3 +98,5 @@
 /* The new entertainment interfaces replace duplicate legacy lists only on these tabs. */
 .mo-tracker-ready .tail-library-start{display:none!important}
 .mo-tracker-ready:has(.life-tab[data-tab="tv"][aria-selected="true"]) .life-panel:has(#library-list){display:none!important}
+
+.mo-tv-link-line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:7px}.mo-tv-link-line span{font-size:10px;color:#c1bda9}.mo-tv-link-line .mo-small-link{font-size:11px;margin-top:0}
