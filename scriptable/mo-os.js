@@ -1,4 +1,4 @@
-// MO OS companion v3.7 — keep installed script name "MO OS". No credentials or personal data included.
+// MO OS companion v3.7.1 — keep installed script name "MO OS". No credentials or personal data included.
 const WORLD="https://mofrye92.github.io/life-os/game.html";
 const LAUNCH="scriptable:///run?scriptName=MO%20OS&world=1";
 const CHAT="https://chatgpt.com/";
@@ -75,7 +75,50 @@ function field(col,label,value,url){
   const a=col.addStack();a.layoutVertically();if(url)a.url=url;
   txt(a,label.toUpperCase(),8,c.sage,true);txt(a,value||"Not saved",12,c.ink,true);col.addSpacer(5);
 }
+// Large home screen layout; existing connection, data and routes are unchanged.
+function largeWidget(result,d){
+  const w=new ListWidget();w.backgroundColor=c.bg;w.setPadding(14,13,14,13);w.url=launch("today");
+  const s=result.save,b=totals(s),info=dayData(s,d),p=info.p,block=currentBlock(d,info);
+  const screen=Device.screenSize(),width=Math.max(236,Math.min(330,Math.min(screen.width,screen.height)-84)),gap=8,half=Math.floor((width-gap)/2);
+  const tileColor=new Color("#222B22");
+  function card(parent,label,value,url,wide=half,accent=false){
+    const a=parent.addStack();a.layoutVertically();a.size=new Size(wide,0);a.backgroundColor=tileColor;a.cornerRadius=10;a.setPadding(5,8,5,8);a.url=url;
+    txt(a,label.toUpperCase(),9,accent?c.gold:c.sage,true);
+    txt(a,value||"Not saved",13,c.ink,true,1);return a
+  }
+  function pair(a,b){
+    const row=w.addStack();row.layoutHorizontally();card(row,...a);row.addSpacer(gap);card(row,...b);row.addSpacer();
+  }
+  function sectionGap(){w.addSpacer()}
+  const head=w.addStack();head.centerAlignContent();txt(head,"MO OS.",25,c.ink,true);head.addSpacer();
+  const points=head.addStack();points.layoutVertically();const lp=txt(points,b?b.lp+" LP":"LP —",17,c.gold,true);lp.rightAlignText();const xp=txt(points,level(s,b?.xp),10,c.sage,true);xp.rightAlignText();
+  w.addSpacer(4);txt(w,d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}).toUpperCase()+" · "+(p.focus||"Today"),10,c.sage,true);
+  sectionGap();
+  const hero=w.addStack();hero.layoutVertically();hero.size=new Size(width,0);hero.backgroundColor=c.panel;hero.cornerRadius=12;hero.setPadding(8,10,8,10);hero.url=launch("today");
+  txt(hero,s?"CURRENT TIME BLOCK":"PRIVATE CONNECTION",9,c.gold,true);txt(hero,s?block.now:"Open MO OS to connect",19,c.ink,true);if(s)txt(hero,"Next · "+block.next,11,c.sage);
+  sectionGap();
+  pair(["Fit Check",p.outfitTitle||p.outfit,launch("outfits")],["TV today",p.television,launch("tv-guide")]);
+  w.addSpacer(6);
+  pair(["Household",p.household,shortcut("MO OS Household")],["Movement",p.movement,shortcut("MO OS Movement")]);
+  w.addSpacer(6);
+  pair(["Reading",p.book,launch("books")],["Enjoyment",p.enjoyment,privateLink(s,"studio")]);
+  w.addSpacer(6);
+  pair(["Extra",p.extra||"Optional reset",privateLink(s,"gamemaster")],["Dinner",p.dinner,launch("meals")]);
+  sectionGap();
+  pair(["Breakfast",p.breakfast,launch("meals")],["Lunch",p.lunch,launch("meals")]);
+  sectionGap();
+  card(w,"Movie of the week",info.movie,launch("movies"),width,true);
+  sectionGap();
+  const links=w.addStack();links.layoutHorizontally();const bw=Math.floor((width-12)/3);
+  for(const [i,label,url] of [[0,"Today",launch("today")],[1,"Game Master",privateLink(s,"gamemaster")],[2,"Safe Mode",privateLink(s,"safemode")]]){
+    if(i)links.addSpacer(6);const a=links.addStack();a.layoutVertically();a.size=new Size(bw,0);a.cornerRadius=9;a.backgroundColor=c.panel;a.setPadding(8,4,8,4);a.url=url;txt(a,label,11,c.ink,true).centerAlignText()
+  }
+  w.addSpacer(5);const count=Array.isArray(info.record?.completed)?new Set(info.record.completed).size:null;
+  txt(w,[result.state,count===null?"":count+" recorded activities"].filter(Boolean).join(" · "),9,c.sage);
+  w.refreshAfterDate=new Date(Date.now()+30*60*1000);return w
+}
 function widget(result,family=config.widgetFamily||"large",d=new Date()){
+  if(family==="large"||family==="extraLarge")return largeWidget(result,d);
   const w=new ListWidget();w.backgroundColor=c.bg;w.setPadding(12,13,12,13);w.url=launch("today");
   const s=result.save,b=totals(s),info=dayData(s,d),p=info.p,block=currentBlock(d,info);
   const head=w.addStack();head.centerAlignContent();txt(head,"MO OS.",20,c.ink,true);head.addSpacer();
@@ -87,21 +130,7 @@ function widget(result,family=config.widgetFamily||"large",d=new Date()){
   if(s)txt(now,"Next · "+block.next,9,c.sage);
   if(family==="small"){w.addSpacer();txt(w,result.state,8,c.sage);w.refreshAfterDate=new Date(Date.now()+30*60*1000);return w}
   w.addSpacer(6);
-  if(family==="large"){
-    const grid=w.addStack(),left=grid.addStack();left.layoutVertically();left.size=new Size(0,0);
-    field(left,"Fit Check",p.outfitTitle||p.outfit,launch("outfits"));
-    field(left,"Dinner",p.dinner,launch("meals"));
-    field(left,"Household",p.household,shortcut("MO OS Household"));
-    field(left,"Extra",p.extra||"Optional reset",privateLink(s,"gamemaster"));
-    grid.addSpacer(12);const right=grid.addStack();right.layoutVertically();
-    field(right,"TV today",p.television,launch("tv-guide"));
-    field(right,"Reading",p.book,launch("books"));
-    field(right,"Movement",p.movement,shortcut("MO OS Movement"));
-    field(right,"Enjoyment",p.enjoyment,privateLink(s,"studio"));
-    const movie=w.addStack();movie.layoutVertically();movie.url=launch("movies");txt(movie,"MOVIE OF THE WEEK",8,c.gold,true);txt(movie,info.movie,12,c.ink,true);w.addSpacer(6);
-  }else{
-    const grid=w.addStack(),left=grid.addStack();left.layoutVertically();field(left,"Dinner",p.dinner,launch("meals"));grid.addSpacer(10);const right=grid.addStack();right.layoutVertically();field(right,"TV",p.television,launch("tv-guide"));
-  }
+  const grid=w.addStack(),left=grid.addStack();left.layoutVertically();field(left,"Dinner",p.dinner,launch("meals"));grid.addSpacer(10);const right=grid.addStack();right.layoutVertically();field(right,"TV",p.television,launch("tv-guide"));
   const links=w.addStack();button(links,"Today",launch("today"));links.addSpacer(5);button(links,"Game Master",privateLink(s,"gamemaster"));links.addSpacer(5);button(links,"Safe Mode",privateLink(s,"safemode"));
   w.addSpacer(3);const count=Array.isArray(info.record?.completed)?new Set(info.record.completed).size:null;
   txt(w,[result.state,count===null?"":count+" recorded activities"].filter(Boolean).join(" · "),8,c.sage);
@@ -120,7 +149,11 @@ async function openWorld(route="world"){
   if(result.save){const ok=await view.evaluateJavaScript("window.MOReceivePrivateSave("+JSON.stringify(result.save)+","+JSON.stringify(result.state)+")");if(!ok)throw Error("Private data validation failed")}
   await view.present(true)
 }
-if(config.runsInWidget){Script.setWidget(widget(await refresh()))}
+if(config.runsInWidget){
+  // Large is the dedicated MO OS Home Screen layout. Optional widget parameter: small or medium.
+  const param=String(args.widgetParameter||"").trim().toLowerCase();
+  Script.setWidget(widget(await refresh(),["small","medium"].includes(param)?param:"large"))
+}
 else{
   try{
     if(args.queryParameters.world==="1")await openWorld(args.queryParameters.route||"world");
